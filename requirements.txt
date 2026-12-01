@@ -1,0 +1,9 @@
+# Öğrenci 1 (veri, değerlendirme, istatistik). Sürümler pilotta sabitlenecek.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+Pillow>=10.0
+PyYAML>=6.0
+pytest>=8.0
+# Öğrenci 2 ve Öğrenci 3 bağımlılıkları (opencv-python, torch, transformers,
+# bitsandbytes, gradio) kendi dallarında eklenecek.

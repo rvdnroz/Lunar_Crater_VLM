@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Sanal ortam (C05)
+.venv/
+venv/
+
+# Veri ve sonuçlar Git dışında tutulur (C05). Gerekirse .gitkeep ile klasör yapısı korunur.
+data/**
+!data/**/
+!data/**/.gitkeep
+results/**
+!results/**/
+!results/**/.gitkeep
+
+# Model ağırlıkları
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+checkpoints/
+
+# Gizli bilgiler
+.env
+*.key
+
+# Araştırma önerisi (kişisel/kurumsal bilgi içerir)
+TUBITAK_2209A_Arastirma_Onerisi_Nihai*.pdf
+TUBITAK_2209A_Arastirma_Onerisi_Nihai*.docx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
