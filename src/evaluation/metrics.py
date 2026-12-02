@@ -3,7 +3,7 @@
 Görüntü düzeyinde ``evaluate_image`` tek bir arayüzdür: VLM yanıtları ve K1
 dedektör çıktıları aynı fonksiyondan geçer (D23).
 
-Boş küme kuralları (P06 kararına kadar GEÇİCİ, ``EMPTY_POLICY`` ile değiştirilebilir):
+Boş küme kuralları (P06, karar K5 — docs/EXPERIMENT_PROTOCOL.md):
 
 * Referans ve tahmin ikisi de boş → precision = recall = F1 = 1.
 * Tahmin boş, referans dolu → precision tanımsız (NaN), recall = 0, F1 = 0.
@@ -34,6 +34,8 @@ from .matching import MatchResult, match_center, match_iou, match_soft
 NAN = float("nan")
 EMPTY_POLICY = {"both_empty_score": 1.0}
 PARSE_FAILURE_POLICIES = ("empty", "exclude")
+SIZE_REF_TOP_K = 3                  # Karar K2: boyut sorusu referansı = en büyük 3 krater
+SMALL_DIAMETER_PX = (8.0, 16.0)     # Karar K4: küçük krater alt grubu (çap, px)
 
 
 # ---------------------------------------------------------------------------
@@ -165,9 +167,9 @@ def evaluate_image(
 
     Args:
         ref_px: (M,3) referans daireleri, piksel.
-        pred_px: (N,3) daire ya da (N,2) merkez tahminleri, piksel. Konum sorusu
-            yalnızca merkez döndürdüğünden (N,2) için otomatik ``"center"``
-            eşleştirmesi kullanılır (P01 kararına kadar GEÇİCİ).
+        pred_px: (N,3) daire ya da (N,2) merkez tahminleri, piksel. Karar K1 (P01):
+            konum sorusu yarıçap da ister; birincil ölçüt IoU. Yarıçapsız (N,2)
+            yanıtlar ikincil olarak ``"center"`` eşleştirmesiyle değerlendirilir.
         pred_count: sayım sorusunun yanıtı. Verilmezse ``len(pred_px)`` kullanılır.
         parse_failed: yanıt ayrıştırılamadıysa True.
         parse_failure_policy: ``"empty"`` (birincil) veya ``"exclude"`` (ikincil).
@@ -175,7 +177,7 @@ def evaluate_image(
         evidence_px: modele verilen aday geometrisi (B2/B3/K2), (M,3) piksel →
             kopyalama oranı yumuşak eşleşmeyle hesaplanır.
         ref_top_k: verilirse referans yalnızca en büyük ``k`` kraterle sınırlanır
-            (boyut sorusu için seçenek; hangi tanımın kullanılacağı danışman kararı).
+            (boyut sorusu, karar K2: ``SIZE_REF_TOP_K = 3``).
         **match_kwargs: ``iou_threshold``, ``threshold_before_assignment``,
             ``center_factor``, ``radius_tolerance``, ``max_distance_factor``.
     """
@@ -315,3 +317,47 @@ def evaluate_many(
         kwargs = {k: v for k, v in row.items() if k not in id_keys}
         out.append({**ids, **fn(**kwargs)})
     return pd.DataFrame(out)
+
+
+# ---------------------------------------------------------------------------
+# Alt gruplar (D28, karar K4)
+# ---------------------------------------------------------------------------
+
+def crater_subgroups(ref_px: np.ndarray, small_range: tuple[float, float] = SMALL_DIAMETER_PX) -> dict[str, np.ndarray]:
+    """Referans kraterleri için alt grup maskeleri.
+
+    * ``small``: çap ``small_range`` aralığında (uçlar dahil).
+    * ``overlapping``: başka bir referans daireyle kesişen (merkez uzaklığı < r1 + r2).
+    """
+    ref = _as_circles(ref_px)
+    d = 2 * ref[:, 2]
+    small = (d >= small_range[0]) & (d <= small_range[1])
+    if len(ref) > 1:
+        dist = np.hypot(ref[:, None, 0] - ref[None, :, 0], ref[:, None, 1] - ref[None, :, 1])
+        touch = dist < (ref[:, None, 2] + ref[None, :, 2])
+        np.fill_diagonal(touch, False)
+        overlapping = touch.any(axis=1)
+    else:
+        overlapping = np.zeros(len(ref), dtype=bool)
+    return {"small": small, "large": ~small, "overlapping": overlapping, "isolated": ~overlapping}
+
+
+def subgroup_recall_counts(ref_px: np.ndarray, pred_px: np.ndarray | None, method: str = "iou", **kw: Any) -> dict[str, int]:
+    """Her alt grup için referans sayısı ve eşleşen (bulunan) referans sayısı.
+
+    Dönüş: ``{"n_small": .., "tp_small": .., "n_overlapping": .., ...}``.
+    Alt grup recall'u = toplam tp / toplam n (görüntüler havuzlanarak).
+    """
+    ref = _as_circles(ref_px)
+    pred = np.zeros((0, 3)) if pred_px is None or np.size(pred_px) == 0 else np.atleast_2d(np.asarray(pred_px, float))
+    if method in ("iou", "soft") and pred.shape[1] < 3:
+        method = "center"
+    m = _match(pred, ref, method, **kw)
+    found = np.zeros(len(ref), dtype=bool)
+    for _, ri in m.pairs:
+        found[ri] = True
+    out: dict[str, int] = {}
+    for name, mask in crater_subgroups(ref).items():
+        out[f"n_{name}"] = int(mask.sum())
+        out[f"tp_{name}"] = int((mask & found).sum())
+    return out

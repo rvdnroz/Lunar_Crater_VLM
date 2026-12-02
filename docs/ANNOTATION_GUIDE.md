@@ -1,6 +1,6 @@
 # Etiketleme Protokolü (D08)
 
-**Sürüm:** 0.2
+**Sürüm:** 0.3
 **Sorumlu:** Öğrenci 1 / proje yürütücüsü
 **Etiketleyici:** Yalnızca proje yürütücüsü. Etiketleme ekip içinde bölünmez.
 
@@ -80,7 +80,7 @@ Dönüştürücü her kaydı ortak şemaya göre doğrular (`crater_count`, 0–
 ## 6. Kör tekrar etiketleme (D11, D12)
 
 1. `select_blind_repeat(test_ids, n=30, seed=2209)` ile en az 30 görüntü seçilir. Seçim listesi `data/metadata/blind_repeat_ids.txt` dosyasına yazılır.
-2. Tekrar oturumu ilk etiketlemenin bitişinden **en az 7 gün sonra**, farklı bir oturumda yapılır.
+2. Tekrar, ilk etiketlemeden **ayrı bir oturumda** yapılır. (v0.1'deki 7 günlük bekleme v0.3'te kaldırıldı. Kısa aralık bellek etkisiyle tutarlılığı artırabilir; bu durum raporda sınırlılık olarak belirtilir.)
 3. İlk etiketler tekrar sırasında açılmaz. Tekrar **Auto Label kullanılmadan, elle** yapılır: ayrı bir Roboflow projesinde ya da LabelMe ile. Aynı modelin önerileri kullanılırsa tutarlılık yapay olarak yüksek çıkar. Tekrar etiketleri ayrı klasöre (`labelme_repeat` ya da `roboflow_repeat`) kaydedilir.
 4. Tutarlılık `annotation_agreement` ile ölçülür: IoU ≥ 0,5 ile bire bir eşleşme, oran = 2·eşleşen / (n₁ + n₂). Havuzlanmış oran `pooled_agreement` ile hesaplanır. **Hedef ≥ 0,80.**
 5. Hedefin altında kalınırsa uyuşmazlıklar türüne göre (küçük, silik, örtüşen, kenar) sınıflandırılır. İlgili kural netleştirilir, protokol sürümü artırılır ve etkilenen görüntüler yeni kurala göre düzeltilir. Ham ilk ve tekrar etiketleri silinmez.
@@ -90,6 +90,7 @@ Dönüştürücü her kaydı ortak şemaya göre doğrular (`crater_count`, 0–
 
 - Yalnızca coğrafi koordinatı ve ölçeği bilinen görüntülerde, etiketleme **bittikten sonra** yapılır.
 - Katalog yardımcı kaynaktır. Manuel etiketler esas alınır ve katalog farkı nedeniyle etiket değiştirilmez. Farklar not edilir.
+- **Sonuç (2026-12-02):** Uygulanamadı. LUCID görüntülerinin projeksiyonu ve parça konumları belgelenmemiş; ayrıntılar `docs/PROGRESS.md` (D13).
 
 ## 8. Çıktılar ve sürümleme
 
@@ -109,3 +110,4 @@ Her dosya `schema_version` alanı taşır. Nihai deneylerden önce etiketler don
 |---|---|---|
 | 0.1 | 2026-12-01 | İlk taslak. Küçük krater eşiği ve silik krater kuralı pilotta doğrulanacak. |
 | 0.2 | 2026-12-02 | Pilot: 10 görüntü LabelMe ile elle etiketlendi. Çokgenler daireye uyduruldu; kenara yaslanan çokgenlerde uydurmanın bozulduğu görüldü. Elle etiketleme 150 görüntü için çok uzun bulundu. Birincil referans Roboflow Auto Label önerileri ve yürütücü incelemesiyle üretildi (§1.1). Kör tekrar elle yapılacak. 8 px eşiği korundu. |
+| 0.3 | 2026-12-02 | Kör tekrar için 7 günlük bekleme kaldırıldı; ayrı oturum yeterli (D11'in plandaki tanımı). |

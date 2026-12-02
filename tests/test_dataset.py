@@ -258,3 +258,14 @@ def test_yolo_import_and_compare(tmp_path):
     assert r1[0]["crater_count"] == 2 and r2[0]["image_id"] == "a"
     row = compare(r1, r2).iloc[0]
     assert (row.kept, row.deleted, row.added) == (1, 1, 1)
+
+
+def test_agreement_report():
+    from src.dataset.agreement_report import agreement_table, pooled
+
+    first = {"a": build_geometry_record("a", 100, 100, [(20, 20, 5), (60, 60, 20), (80, 20, 6)])}
+    rep = {"a": build_geometry_record("a", 100, 100, [(20.5, 20, 5), (60, 61, 20)])}
+    df = agreement_table(first, rep)
+    r = df.iloc[0]
+    assert (r.matched, r.unmatched_first, r.unmatched_repeat, r.unmatched_first_small) == (2, 1, 0, 1)
+    assert pooled(df) == pytest.approx(0.8)

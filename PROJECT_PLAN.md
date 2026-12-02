@@ -35,39 +35,39 @@ Olumsuz sonuçlar da geçerli araştırma çıktısıdır. B0'a göre iyileşme 
 ## 3. Öğrenci 1 — Veri ve bilimsel değerlendirme
 
 ### 3.1 Veri seti hazırlama
-- [ ] D01 — LUCID veri setini temin et, erişim ve lisans koşullarını kaydet.
-- [ ] D02 — Görüntü, açıklama, soru-cevap ve metadata yapısını incele; geometrik etiket bulunup bulunmadığını doğrula.
-- [ ] D03 — Yayımlanan eğitim/değerlendirme ayrımlarını ve görüntü kimliklerini karşılaştır; veri sızıntısı durumunu kaydet.
-- [ ] D04 — Krater yoğunluğu ve aydınlatma koşullarına göre katmanlı örnekleme planı oluştur.
-- [ ] D05 — 10 pilot görüntü ve en az 150 nihai değerlendirme görüntüsü seç; ayarlama görüntülerini nihai testten ayır.
-- [ ] D06 — Görüntü kimlikleri, boyutları, kaynakları, katmanları ve eğitimde görülme durumunu manifest dosyasına kaydet.
+- [x] D01 — LUCID veri setini temin et, erişim ve lisans koşullarını kaydet.
+- [x] D02 — Görüntü, açıklama, soru-cevap ve metadata yapısını incele; geometrik etiket bulunup bulunmadığını doğrula.
+- [x] D03 — Yayımlanan eğitim/değerlendirme ayrımlarını ve görüntü kimliklerini karşılaştır; veri sızıntısı durumunu kaydet.
+- [x] D04 — Krater yoğunluğu ve aydınlatma koşullarına göre katmanlı örnekleme planı oluştur.
+- [x] D05 — 10 pilot görüntü ve en az 150 nihai değerlendirme görüntüsü seç; ayarlama görüntülerini nihai testten ayır.
+- [x] D06 — Görüntü kimlikleri, boyutları, kaynakları, katmanları ve eğitimde görülme durumunu manifest dosyasına kaydet.
 
 ### 3.2 Etiketleme (proje yürütücüsü)
-- [ ] D07 — CVAT veya LabelMe kur.
-- [ ] D08 — Krater sınırı, küçük/silik/örtüşen ve görüntü kenarındaki kraterler için etiketleme protokolü oluştur.
-- [ ] D09 — 10 görüntülük pilot etiketlemeyi gerçekleştir; gerçek süre ve krater yoğunluğunu ölç.
-- [ ] D10 — 150 görüntünün krater merkezlerini ve yarıçaplarını etiketle.
+- [x] D07 — CVAT veya LabelMe kur.
+- [x] D08 — Krater sınırı, küçük/silik/örtüşen ve görüntü kenarındaki kraterler için etiketleme protokolü oluştur.
+- [x] D09 — 10 görüntülük pilot etiketlemeyi gerçekleştir; gerçek süre ve krater yoğunluğunu ölç.
+- [x] D10 — 150 görüntünün krater merkezlerini ve yarıçaplarını etiketle.
 - [ ] D11 — Rastgele seçilmiş en az 30 görüntüyü farklı oturumda, ilk etiketlere bakmadan yeniden etiketle.
 - [ ] D12 — IoU ≥ 0,5 ile tekrarlar arası eşleşmeyi ölç; hedef en az %80; uyuşmazlıkları protokole göre çöz ve kaydet.
-- [ ] D13 — Coğrafi koordinatı bulunan uygun görüntüleri Robbins kataloğuyla çapraz kontrol et; manuel etiketleri esas al.
-- [ ] D14 — Referans etiketleri ve oracle geometrisini ortak JSON biçimine aktar; doğrula ve sürümle.
+- [x] D13 — Coğrafi koordinatı bulunan uygun görüntüleri Robbins kataloğuyla çapraz kontrol et; manuel etiketleri esas al.
+- [x] D14 — Referans etiketleri ve oracle geometrisini ortak JSON biçimine aktar; doğrula ve sürümle.
 
 ### 3.3 Değerlendirme modülü
-- [ ] D15 — Analitik daire IoU fonksiyonunu geliştir ve birim testlerini yaz.
-- [ ] D16 — Macar algoritması ile bire bir eşleştirme ve IoU ≥ 0,5 eşiğini uygula.
-- [ ] D17 — Yumuşak eşleşmeyi uygula: merkez uzaklığı ≤ 0,25 × referans yarıçapı; yarıçap bağıl farkı ≤ %25.
-- [ ] D18 — Sayım MAE, precision, recall ve F1 fonksiyonlarını yaz.
-- [ ] D19 — Eşleşen kraterlerde yarıçap bağıl hatasını hesapla.
-- [ ] D20 — Halüsinasyon oranını, görüntü düzeyinde ikili göstergesini ve toplam oranı hesapla; tahminsiz görüntülerde oranı tanımsız kaydet.
+- [x] D15 — Analitik daire IoU fonksiyonunu geliştir ve birim testlerini yaz.
+- [x] D16 — Macar algoritması ile bire bir eşleştirme ve IoU ≥ 0,5 eşiğini uygula.
+- [x] D17 — Yumuşak eşleşmeyi uygula: merkez uzaklığı ≤ 0,25 × referans yarıçapı; yarıçap bağıl farkı ≤ %25.
+- [x] D18 — Sayım MAE, precision, recall ve F1 fonksiyonlarını yaz.
+- [x] D19 — Eşleşen kraterlerde yarıçap bağıl hatasını hesapla.
+- [x] D20 — Halüsinasyon oranını, görüntü düzeyinde ikili göstergesini ve toplam oranı hesapla; tahminsiz görüntülerde oranı tanımsız kaydet.
 - [ ] D21 — B2, B3 ve K2 için kopyalama oranını hesapla; merkez eşleşmesi tanımını pilotta kesinleştir.
-- [ ] D22 — Ayrıştırılamayan yanıtların dahil edildiği birincil ve dışlandığı ikincil analizleri uygula.
+- [x] D22 — Ayrıştırılamayan yanıtların dahil edildiği birincil ve dışlandığı ikincil analizleri uygula.
 - [ ] D23 — K1 dedektör sonuçlarını ve model sonuçlarını aynı değerlendirme arayüzünden geçir.
 
 ### 3.4 İstatistik ve hata analizi
-- [ ] D24 — Görüntü düzeyinde eşleştirilmiş Wilcoxon işaretli sıra testini uygula.
-- [ ] D25 — İkili halüsinasyon göstergesi için McNemar testini uygula.
-- [ ] D26 — Dokuz doğrulayıcı test için Holm düzeltmesini uygula (α = 0,05).
-- [ ] D27 — Görüntü düzeyinde 1.000 bootstrap örneklemesiyle %95 güven aralıkları ve uygun etki büyüklükleri hesapla.
+- [x] D24 — Görüntü düzeyinde eşleştirilmiş Wilcoxon işaretli sıra testini uygula.
+- [x] D25 — İkili halüsinasyon göstergesi için McNemar testini uygula.
+- [x] D26 — Dokuz doğrulayıcı test için Holm düzeltmesini uygula (α = 0,05).
+- [x] D27 — Görüntü düzeyinde 1.000 bootstrap örneklemesiyle %95 güven aralıkları ve uygun etki büyüklükleri hesapla.
 - [ ] D28 — Küçük ve örtüşen krater alt grupları, hata tipleri, K1/K2 ve B3/B3-T keşfedici karşılaştırmalarını yap.
 - [ ] D29 — Öğrenci 3 ile morfoloji hakem rubriğini oluştur ve sonuçları değerlendir.
 - [ ] D30 — Sonuç tablolarını, grafikleri, analiz betiklerini ve kalite kontrol kayıtlarını teslim et.
@@ -222,7 +222,7 @@ K1, K2, B3-T ve krater alt grupları keşfedicidir. Morfoloji açıklamaları 0�
 {"craters": [{"x": 0.25, "y": 0.42, "r": 0.08}]}
 ```
 
-İkinci örnek önerideki konum sorusudur; üçüncü örnek boyut sorusudur (en büyük üç krater, daha az varsa mevcut kraterler). Konum sorusuna `r` eklenmesi ya da farklı eşleştirme ölçütü kullanılması danışman kararı gerektirir. Boyut yanıtındaki örnek tek kraterlidir ve şemayı gösterir.
+İkinci örnek önerideki konum sorusudur; üçüncü örnek boyut sorusudur (en büyük üç krater, daha az varsa mevcut kraterler). Karar K1 (docs/EXPERIMENT_PROTOCOL.md): konum sorusu da `x, y, r` ister; birincil ölçüt daire IoU, yarıçapsız yanıtlar merkez eşleşmesiyle ikincil değerlendirilir. Boyut yanıtındaki örnek tek kraterlidir ve şemayı gösterir.
 
 Deney kayıtlarının benzersiz anahtarı: `run_id + image_id + question_type`. JSONL kayıtlarında `condition`, `geometry_source`, `model_version`, `prompt_version`, `raw_response`, `parsed_response`, `parse_status`, `attempt`, `latency_ms`, `config_hash` ve hata bilgileri tutulur. Ham çıktılar üzerine yazılmaz.
 
@@ -359,12 +359,12 @@ Pilot başarı ölçütü performans artışı değil; modelin çalışması, or
 
 ## 12. Danışmanla karara bağlanacak konular
 
-- [ ] P01 — Konum sorusu yalnızca x/y döndürüyor, daire IoU için r gerekiyor. Konum şemasına r eklemek veya ayrı merkez metriği belirlemek seçeneklerini değerlendir; tüm koşullara aynı karar uygulansın.
-- [ ] P02 — B1 yalnızca görsel işaret içermeli; önerinin 2.6 bölümündeki metinsel geometri ifadesiyle çelişkiyi gider.
+- [x] P01 — Konum sorusu yalnızca x/y döndürüyor, daire IoU için r gerekiyor. Konum şemasına r eklemek veya ayrı merkez metriği belirlemek seçeneklerini değerlendir; tüm koşullara aynı karar uygulansın.
+- [x] P02 — B1 yalnızca görsel işaret içermeli; önerinin 2.6 bölümündeki metinsel geometri ifadesiyle çelişkiyi gider.
 - [ ] P03 — Pilot/geliştirme ve nihai test görüntülerini ayır; Hough, prompt ve diğer ayarları test sonuçlarına bakarak değiştirme.
 - [ ] P04 — Bozulmuş geometri parametrelerini ve kopyalama eşleşme ölçütünü kesinleştir.
 - [ ] P05 — B3 mozaiği, K2 görüntüsüz/nötr görüntü uygulaması ve K1'in morfoloji için uygulanamazlığını kayda geçir.
-- [ ] P06 — Boş referans/tahmin durumlarında F1 ve ayrıştırma hatası kurallarını, eşleştirme algoritmasının eşik uygulamasını netleştir.
+- [x] P06 — Boş referans/tahmin durumlarında F1 ve ayrıştırma hatası kurallarını, eşleştirme algoritmasının eşik uygulamasını netleştir.
 - [ ] P07 — Hakem rubriği, alt grup tanımları ve eğitim verisi sızıntısı belirsizliklerini protokole ekle.
 - [ ] P08 — Nihai deneylerden önce protokolü ve konfigürasyonları sürümleyerek dondur.
 
