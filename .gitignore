@@ -11,6 +11,12 @@ venv/
 data/**
 !data/**/
 !data/**/.gitkeep
+# Küçük, sürümlenmesi gereken seçim kayıtları (D06, P08)
+!data/metadata/dataset_manifest.csv
+!data/metadata/blind_repeat_ids.txt
+!data/metadata/selection_info.json
+!data/annotations/annotations.json
+!data/annotations/roboflow/*.txt
 results/**
 !results/**/
 !results/**/.gitkeep

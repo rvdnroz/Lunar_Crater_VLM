@@ -1,0 +1,21 @@
+{
+  "seed": 2209,
+  "source": "https://huggingface.co/datasets/pcvlab/lucid (CC BY 4.0)",
+  "pool_size": 20000,
+  "excluded_blank": 2,
+  "excluded_shares_tile_with_unseen": 651,
+  "seen_candidates_one_per_tile": 1550,
+  "illumination_shadow_cutpoints": [
+    0.043466996173469385,
+    0.11411830357142858
+  ],
+  "density_map": {
+    "sparse": "low",
+    "neutral": "medium",
+    "dense": "high"
+  },
+  "n_test_unseen": 50,
+  "n_test_seen": 100,
+  "n_pilot": 10,
+  "n_blind_repeat": 30
+}

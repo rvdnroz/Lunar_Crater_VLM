@@ -189,3 +189,72 @@ def test_illumination_features():
     img[:5] = 200
     f = illumination_features(img)
     assert f["shadow_fraction"] == 0.5 and f["mean"] == 100
+
+
+def test_fit_circle_and_polygon_conversion():
+    import math
+
+    from src.dataset.annotation_utils import fit_circle
+
+    pts = [(50 + 10 * math.cos(t), 40 + 10 * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 7, endpoint=False)]
+    np.testing.assert_allclose(fit_circle(pts), (50, 40, 10), atol=1e-9)
+    # Görüntü kenarındaki (x=0) çerçeve noktaları atılır
+    arc = [(5 + 10 * math.cos(t), 40 + 10 * math.sin(t)) for t in np.linspace(-1.2, 1.2, 6)]
+    np.testing.assert_allclose(fit_circle(arc + [(0, 30), (0, 50)], 100, 100), (5, 40, 10), atol=1e-9)
+    assert fit_circle([(1, 1), (2, 2)]) is None
+    assert fit_circle([(1, 1), (2, 2), (3, 3)]) is None  # doğrusal
+    data = {"imagePath": r"..\..\pilot\img_a.png", "imageWidth": 100, "imageHeight": 100, "shapes": [
+        {"label": "crater", "shape_type": "polygon", "points": pts},
+        {"label": "crater", "shape_type": "polygon", "points": [(-20 + 10 * math.cos(t), 40 + 10 * math.sin(t)) for t in np.linspace(-1, 1, 5)]},
+    ]}
+    rec = from_labelme(data)
+    assert rec["image_id"] == "img_a" and rec["crater_count"] == 1  # merkezi dışarıdaki alınmaz
+    assert from_labelme(data, allow_polygons=False)["crater_count"] == 0
+
+
+def test_annotation_qc_flags():
+    from src.dataset.annotation_qc import qc_labelme
+
+    data = {"imageWidth": 100, "imageHeight": 100, "shapes": [
+        {"label": "crater", "shape_type": "circle", "points": [[50, 50], [53, 50]]},       # çap 6 < 8
+        {"label": "krater", "shape_type": "circle", "points": [[20, 20], [26, 20]]},       # yanlış etiket
+        {"label": "crater", "shape_type": "circle", "points": [[-3, 50], [7, 50]]},        # merkez dışarıda
+        {"label": "crater", "shape_type": "circle", "points": [[80, 80], [90, 80]]},
+        {"label": "crater", "shape_type": "circle", "points": [[80.5, 80], [90.5, 80]]},   # mükerrer
+    ]}
+    codes = {(i["idx"], i["code"]) for i in qc_labelme(data)}
+    assert {(1, "too_small"), (2, "bad_label"), (3, "center_outside"), (4, "duplicate")} <= codes
+
+
+def test_labelme_to_coco(tmp_path):
+    from src.dataset.export_coco import labelme_dir_to_coco
+
+    Image.new("L", (100, 100)).save(tmp_path / "a.png")
+    data = {"imageWidth": 100, "imageHeight": 100, "shapes": [
+        {"label": "crater", "shape_type": "circle", "points": [[50, 50], [60, 50]]},
+        {"label": "crater", "shape_type": "circle", "points": [[5, 50], [15, 50]]},           # kenarda, kırpılır
+        {"label": "crater", "shape_type": "circle", "points": [[50, 50], [52, 50]]},           # çok küçük
+        {"label": "crater_uncertain", "shape_type": "circle", "points": [[20, 20], [30, 20]]},
+    ]}
+    (tmp_path / "a.json").write_text(json.dumps(data), encoding="utf-8")
+    coco = labelme_dir_to_coco(tmp_path, tmp_path)
+    assert [a["bbox"] for a in coco["annotations"]] == [[40, 40, 20, 20], [0, 40, 15, 20]]
+    assert len(labelme_dir_to_coco(tmp_path, tmp_path, ("crater", "crater_uncertain"))["annotations"]) == 3
+
+
+def test_yolo_import_and_compare(tmp_path):
+    from src.dataset.import_yolo import box_to_circle, compare, yolo_dir_to_records
+
+    assert box_to_circle(40, 40, 60, 60, 100, 100) == (50, 50, 10)
+    assert box_to_circle(0, 40, 15, 60, 100, 100) == (5, 50, 10)      # sol kenarda kırpılmış
+    assert box_to_circle(0, 40, 8, 60, 100, 100) is None              # merkez dışarıda
+    Image.new("L", (100, 100)).save(tmp_path / "a.png")
+    raw, rev = tmp_path / "raw", tmp_path / "rev"
+    raw.mkdir(); rev.mkdir()
+    (raw / "classes.txt").write_text("crater\nboulder\n")
+    (raw / "a.txt").write_text("0 0.5 0.5 0.2 0.2\n1 0.2 0.2 0.1 0.1\n0 0.8 0.8 0.1 0.1\n")
+    (rev / "a_png.rf.abc.txt").write_text("0 0.5 0.5 0.2 0.2\n0 0.3 0.7 0.12 0.12\n")
+    r1, r2 = yolo_dir_to_records(raw, tmp_path), yolo_dir_to_records(rev, tmp_path)
+    assert r1[0]["crater_count"] == 2 and r2[0]["image_id"] == "a"
+    row = compare(r1, r2).iloc[0]
+    assert (row.kept, row.deleted, row.added) == (1, 1, 1)

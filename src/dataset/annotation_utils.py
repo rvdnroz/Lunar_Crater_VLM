@@ -166,25 +166,68 @@ def _is_finite_number(v: Any) -> bool:
 # Etiketleme aracı dönüşümleri
 # ---------------------------------------------------------------------------
 
-def from_labelme(data: Mapping[str, Any], image_id: str | None = None, label: str | None = "crater") -> dict[str, Any]:
+def fit_circle(points: Iterable[Iterable[float]], width: int | None = None, height: int | None = None, border_tol: float = 1.0) -> tuple[float, float, float] | None:
+    """Kenar noktalarına en küçük kareler (Kasa) daire uydurur.
+
+    ``width``/``height`` verilirse görüntü sınırı üzerindeki noktalar (çerçeveyi
+    izleyen noktalar, krater kenarı değil) atılır. 3'ten az nokta kalırsa veya
+    noktalar doğrusal ise None döner.
+    """
+    p = np.asarray(list(points), dtype=float).reshape(-1, 2)
+    if width is not None and height is not None:
+        on_border = (p[:, 0] <= border_tol) | (p[:, 0] >= width - border_tol) | (p[:, 1] <= border_tol) | (p[:, 1] >= height - border_tol)
+        p = p[~on_border]
+    if len(p) < 3:
+        return None
+    a = np.column_stack([2 * p[:, 0], 2 * p[:, 1], np.ones(len(p))])
+    b = (p**2).sum(axis=1)
+    sol, *_ = np.linalg.lstsq(a, b, rcond=None)
+    cx, cy, c = sol
+    r2 = c + cx**2 + cy**2
+    if not np.isfinite(r2) or r2 <= 0 or np.linalg.matrix_rank(a) < 3:
+        return None
+    return float(cx), float(cy), float(math.sqrt(r2))
+
+
+def shape_to_circle(shape: Mapping[str, Any], width: int, height: int) -> tuple[float, float, float] | None:
+    """LabelMe şeklini daireye çevirir: ``circle`` doğrudan, ``polygon`` daire uydurmayla."""
+    pts = shape.get("points", [])
+    if shape.get("shape_type") == "circle" and len(pts) >= 2:
+        (cx, cy), (px, py) = pts[:2]
+        r = math.hypot(px - cx, py - cy)
+        return (float(cx), float(cy), float(r)) if r > 0 else None
+    if shape.get("shape_type") == "polygon":
+        return fit_circle(pts, width, height)
+    return None
+
+
+def from_labelme(
+    data: Mapping[str, Any],
+    image_id: str | None = None,
+    label: str | None = "crater",
+    allow_polygons: bool = True,
+) -> dict[str, Any]:
     """LabelMe JSON → oracle geometri kaydı.
 
     LabelMe ``circle`` şekli iki nokta tutar: merkez ve çember üzerindeki bir nokta.
-    ``label`` None ise tüm daireler alınır. Daire olmayan şekiller atlanır.
+    Protokol daire ister; ``allow_polygons=True`` ise kenarı izleyen çokgenlere
+    daire uydurulur (``fit_circle``). Merkezi görüntü dışında kalan uydurulmuş
+    daireler protokol gereği alınmaz. ``label`` None ise tüm etiketler alınır.
     """
     width, height = int(data["imageWidth"]), int(data["imageHeight"])
     if image_id is None:
-        image_id = Path(str(data.get("imagePath", ""))).stem
+        image_id = Path(str(data.get("imagePath", "")).replace("\\", "/")).stem
     circles = []
     for shape in data.get("shapes", []):
-        if shape.get("shape_type") != "circle":
-            continue
         if label is not None and shape.get("label") != label:
             continue
-        (cx, cy), (px, py) = shape["points"][:2]
-        r = math.hypot(px - cx, py - cy)
-        if r > 0:
-            circles.append((cx, cy, r))
+        if shape.get("shape_type") == "polygon" and not allow_polygons:
+            continue
+        c = shape_to_circle(shape, width, height)
+        if c is None:
+            continue
+        if 0 <= c[0] <= width and 0 <= c[1] <= height:
+            circles.append(c)
     return build_geometry_record(image_id, width, height, circles, "oracle")
 
 
@@ -297,4 +340,4 @@ if __name__ == "__main__":  # pragma: no cover - küçük CLI
     if args.cvat_xml:
         recs.extend(from_cvat_xml(args.cvat_xml))
     save_records(recs, args.out, annotator_session=args.annotator_session)
-    print(f"{len(recs)} kayıt yazıldı → {args.out}")
+    print(f"{len(recs)} kayıt yazıldı -> {args.out}")
