@@ -1,0 +1,11 @@
+image_id,geometry_source,included,parse_failed,method,n_ref,n_pred,pred_count,count_abs_error,tp,fp,fn,precision,recall,f1,mean_iou,radius_rel_error_mean,n_hallucinated,hallucination_rate,hallucination_any,copy_rate,center_error_sum_px
+N06.900_E26.000_r00_c00,hough,True,False,iou,2,0,0.0,2.0,0,0,2,,0.0,0.0,,,0,,False,,0.0
+N06.900_W46.000_r03_c11,hough,True,False,iou,4,0,0.0,4.0,0,0,4,,0.0,0.0,,,0,,False,,0.0
+N17.700_E170.000_r04_c01,hough,True,False,iou,6,2,2.0,4.0,0,2,6,0.0,0.0,0.0,,,2,1.0,True,,0.0
+N25.800_E44.000_r01_c06,hough,True,False,iou,29,0,0.0,29.0,0,0,29,,0.0,0.0,,,0,,False,,0.0
+N31.200_E152.000_r01_c09,hough,True,False,iou,13,2,2.0,11.0,0,2,13,0.0,0.0,0.0,,,2,1.0,True,,0.0
+N31.200_E39.500_r03_c10,hough,True,False,iou,5,1,1.0,4.0,0,1,5,0.0,0.0,0.0,,,1,1.0,True,,0.0
+S01.200_E35.000_r04_c04,hough,True,False,iou,14,4,4.0,10.0,4,0,10,1.0,0.2857142857142857,0.4444444444444444,0.6686198528446695,0.11616609072047443,0,0.0,False,,16.6043791905235
+S03.900_E165.500_r00_c07,hough,True,False,iou,2,5,5.0,3.0,0,5,2,0.0,0.0,0.0,,,5,1.0,True,,0.0
+S03.900_W01.000_r03_c02,hough,True,False,iou,1,0,0.0,1.0,0,0,1,,0.0,0.0,,,0,,False,,0.0
+S12.000_W46.000_r01_c00,hough,True,False,iou,2,0,0.0,2.0,0,0,2,,0.0,0.0,,,0,,False,,0.0

@@ -7,5 +7,6 @@ Pillow>=10.0
 matplotlib>=3.8
 PyYAML>=6.0
 pytest>=8.0
-# Öğrenci 2 ve Öğrenci 3 bağımlılıkları (opencv-python, torch, transformers,
-# bitsandbytes, gradio) kendi dallarında eklenecek.
+# Öğrenci 2 (görüntü işleme, OpenCV pencere desteği gerekmiyor).
+opencv-python-headless>=4.8,<5
+# Öğrenci 3 bağımlılıkları kendi dalında eklenecek.

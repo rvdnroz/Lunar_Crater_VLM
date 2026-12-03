@@ -1,0 +1,36 @@
+{
+  "image_id": "N06.900_W46.000_r03_c11",
+  "source": "data/pilot/N06.900_W46.000_r03_c11.png",
+  "width": 224,
+  "height": 224,
+  "opencv_version": "4.14.0",
+  "parameters": {
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid_size": 8,
+    "gaussian_kernel_size": 5,
+    "gaussian_sigma": 0,
+    "canny_low": 40,
+    "canny_high": 100,
+    "morphology_kernel_size": 3,
+    "morphology_stage": "after_canny"
+  },
+  "canny_l2_gradient": true,
+  "morphology": {
+    "operation": "close",
+    "kernel": "ellipse"
+  },
+  "stage_order": [
+    "gray",
+    "contrast",
+    "denoised",
+    "edges",
+    "closed"
+  ],
+  "stages": {
+    "gray": "gray.png",
+    "contrast": "contrast.png",
+    "denoised": "denoised.png",
+    "edges": "edges.png",
+    "closed": "closed.png"
+  }
+}

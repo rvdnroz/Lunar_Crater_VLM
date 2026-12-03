@@ -1,0 +1,31 @@
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  gaussian_kernel_size: 5
+  gaussian_sigma: 0
+  canny_low: 40
+  canny_high: 100
+  morphology_kernel_size: 3
+  morphology_stage: after_canny
+hough:
+  dp: 1.5
+  min_distance_px: 4
+  min_radius_px: 4
+  max_radius_px: 55
+  edge_tolerance_px: 1.5
+  min_edge_confidence: 0.2
+  duplicate_iou: 0.75
+  gradient_threshold: 80
+  selected_profile: balanced
+  profiles:
+    sensitive: 0.55
+    balanced: 0.65
+    conservative: 0.75
+geometry_corruption:
+  seed: 2209
+  displacement_radius_range: [1.1, 1.5]
+  radius_scale_range: [0.45, 0.65]
+multiscale:
+  tile_size_px: 224
+  max_candidates: 3
+  crop_radius_multipliers: [1.5, 3.0]

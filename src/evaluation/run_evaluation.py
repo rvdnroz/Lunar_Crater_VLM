@@ -46,6 +46,7 @@ from src.dataset.annotation_utils import craters_to_pixels, load_records
 from src.evaluation.metrics import (
     SIZE_REF_TOP_K,
     evaluate_image,
+    largest_k,
     subgroup_recall_counts,
     summarize,
 )
@@ -181,7 +182,7 @@ def evaluate_records(
 
 
 def evaluate_k1(reference: Mapping[str, Mapping[str, Any]], hough: Mapping[str, Mapping[str, Any]]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """K1: Hough adayları doğrudan referansla karşılaştırılır (sayım ve konum)."""
+    """K1: Sayım ve konum için tüm adayları, boyut için en büyük üç adayı karşılaştırır."""
     rows, sub_rows = [], []
     for image_id, ref_rec in reference.items():
         h = hough.get(image_id)
@@ -194,7 +195,8 @@ def evaluate_k1(reference: Mapping[str, Mapping[str, Any]], hough: Mapping[str, 
         rows.append({**base, "question_type": "location", **res_loc})
         res_cnt = evaluate_image(ref, None, pred_count=float(len(pred)))
         rows.append({**base, "question_type": "count", **res_cnt})
-        rows.append({**base, "question_type": "size", **evaluate_image(ref, pred, ref_top_k=SIZE_REF_TOP_K)})
+        size_pred = largest_k(pred, SIZE_REF_TOP_K)
+        rows.append({**base, "question_type": "size", **evaluate_image(ref, size_pred, ref_top_k=SIZE_REF_TOP_K)})
         sub_rows.append({"arm": "K1-hough", "image_id": image_id, **subgroup_recall_counts(ref, pred)})
     return pd.DataFrame(rows), pd.DataFrame(sub_rows)
 

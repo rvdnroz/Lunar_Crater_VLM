@@ -226,7 +226,53 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` henüz oluşturulmadıysa son komut çalışmaz. PyTorch/CUDA ve LLaVA-LE bağımlılıklarının uyumlu sürümleri pilot aşamasında doğrulanıp sabitlenecektir. Model ağırlığı indirme komutları ve gerçek deney CLI seçenekleri uygulama tamamlandığında bu belgeye eklenecektir.
+PyTorch/CUDA ve LLaVA-LE bağımlılıklarının uyumlu sürümleri pilot aşamasında doğrulanıp sabitlenecektir. Model ağırlığı indirme komutları ve gerçek deney CLI seçenekleri uygulama tamamlandığında bu belgeye eklenecektir.
+
+### Pilot ön işleme
+
+Manifestteki pilot PNG'leri `data/pilot/` altına yerleştirdikten ve bağımlılıkları kurduktan sonra proje kökünde çalıştırın:
+
+```bash
+python -m src.vision.preprocessing
+```
+
+Komut yalnızca manifestte `pilot` olarak işaretlenen görüntüleri işler. Tek görüntü için `--image-id` kullanın. Çıktılar `results/preprocessing/pilot/<image_id>/` altında ara PNG'ler ve `parameters.json` olarak saklanır. Ayarlar `configs/detector.yaml` dosyasındadır. Canny öncesi morfolojik kapanışı ayrı bir çıktı dizininde denemek için:
+
+```bash
+python -m src.vision.preprocessing --morphology-stage before_canny --out results/preprocessing/pilot_before_canny
+```
+
+### Pilot Hough karşılaştırması
+
+Manifestteki 10 pilot görüntü ve bunlarla aynı kimliği taşıyan LabelMe JSON dosyalarıyla çalıştırın:
+
+```bash
+python -m experiments.hough_pilot
+```
+
+Etiketlerin varsayılan konumu `data/annotations/labelme_pilot/`. Çıktılar `results/hough_pilot/` altında profil bazında geometri JSON'u, görüntü metrikleri, `comparison.csv` ve piksel koordinatlı `error_cases.csv` olarak kaydedilir. Tek görüntüde sabit profili kullanmak için `src.vision.crater_detector.detect_image(image_id, image, config_path)` çağrılır.
+
+### Pilot geometrik kanıt
+
+Hough karşılaştırmasından sonra çalıştırın:
+
+```bash
+python -m src.vision.geometry_generator
+```
+
+`results/geometry/pilot/` altında oracle, Hough ve bozulmuş geometri JSON dosyaları ile kaynak ve görüntü bazında `marked.png` ve `geometry.txt` üretilir. `comparison.json` üç kaynağın oracle ile geometrik eşleşme metriklerini içerir. Bozulma ayarları `configs/detector.yaml` dosyasındaki `geometry_corruption` bölümünde kayıtlıdır.
+
+### Çok ölçekli pilot girdileri ve K1
+
+Pilot geometrileri hazır olduğunda çalıştırın:
+
+```bash
+python -m experiments.vision_pilot
+```
+
+`results/vision_pilot/` altında koşul, geometri kaynağı ve görüntü kimliğine göre `image.png`, ilgili koşullarda `geometry.txt` ve B3 için `transforms.json` kaydedilir. B3 mozaiğinde solda ham görüntü, sağda yarıçapa göre en büyük üç adayın iki ölçekte işaretli kırpımları bulunur. Geometri metni tüm adayları içerir. Dönüşümler yarı açık piksel kenarı kutularını kullanır. Geometri merkezini mozaik dönüşümüne vermeden önce x ve y koordinatlarına 0,5 eklenir.
+
+`k1.json` sayım, konum ve en büyük üç adayın boyut kayıtlarını içerir. `k1_metrics.csv` ve `k1_subgroups.csv` aynı pilot referansıyla hesaplanır. Entegrasyon için `experiments.conditions.build_condition_input` ve `build_k1_outputs` kullanılabilir.
 
 Planlanan uygulama giriş noktaları (modüller geliştirildikten sonra):
 

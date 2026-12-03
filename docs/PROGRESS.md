@@ -1,5 +1,23 @@
 # İlerleme Kaydı
 
+## 2026-12-03 — Öğrenci 2
+
+- **V01–V05:** OpenCV 4.14.0 ve ortak görüntü okuyucusuyla 10 pilot PNG işlendi. Gri tonlama, CLAHE, Gauss filtresi, Canny ve 3×3 eliptik çekirdekle morfolojik kapanış uygulandı.
+- Kapanışı Canny sonrasında uygulayınca çıktıdaki medyan bağlı kenar bileşeni sayısı 37, önce uygulayınca 176 oldu (8-komşuluk). Medyan kenar pikseli payları sırasıyla %21,77 ve %17,85. Kenar sürekliliği için pilot varsayılanı Canny sonrası kapanış olarak seçildi. Dedektör başarısı ve ayarların sabitlenmesi V07/V11 karşılaştırmasında ele alınacak.
+- Her iki sıra için görüntü başına beş ara PNG ve parametre kaydı doğrulandı. Çıktılar `results/preprocessing/pilot/` ve `results/preprocessing/pilot_before_canny/` altında. Çalıştırma komutları README'de.
+- **V06–V11:** 10 pilot görüntü ve LabelMe referansı kullanıldı. Çapı 8 px altındaki etiketler ve `crater_uncertain` birincil ölçüm dışında tutuldu. Kesin referans sayısı 78. Nihai test görüntüleri ve etiketleri kullanılmadı.
+- Klasik gradyan Hough denemesinde geniş aralık ve iki yarıçap bandı çok sayıda eşleşmeyen aday üretti. Son karşılaştırmada OpenCV `HOUGH_GRADIENT_ALT` kullanıldı. Eşleme, Öğrenci 1'in Macar eşleştirmesi ve IoU ≥ 0,5 kuralıyla yapıldı. Konum hatası, eşleşen çiftlerin piksel cinsinden ortalama Öklid merkez uzaklığıdır.
+- Mikro F1 ile sıralanan üç profil: `balanced` 0,0930 (4,06 px), `conservative` 0,0870 (4,15 px), `sensitive` 0,0642 (4,36 px). Eşit F1 için önce daha düşük merkez hatası, ardından profil adı kullanılır. `balanced` dedektör ayar dosyasında seçildi. 51 adayın 6'sı referansla eşleşti, 72 referans kaçırıldı.
+- Küçük kraterlerin 1/44'ü, örtüşenlerin 1/6'sı eşleşti. Dönüştürülebilen 14 belirsiz/silik etiketten hiçbiri eşleşmedi. Örneğin `N06.900_E26.000_r00_c00` görüntüsünde yaklaşık (170, 11) merkezli küçük krater kaçırıldı ve yaklaşık (31, 194) konumunda eşleşmeyen aday üretildi. Ayrıntılar `results/hough_pilot/error_cases.csv` dosyasında.
+- Kenar güveni, görünür çember çevresinin ham Canny kenarlarına 1,5 px içinde kalan payıdır. IoU ≥ 0,75 olan yinelenen çiftlerde desteği yüksek aday tutulur. En yakın komşu uzaklığı filtrelenmiş aday merkezleri arasında ölçülür ve tek aday için `null` kaydedilir.
+- **Aday toplamları (TP / FP / FN / toplam):** `balanced` 6/45/72/51, `conservative` 4/10/74/14, `sensitive` 7/133/71/140. Mikro precision, recall ve F1 ile birlikte `results/hough_pilot/comparison.csv` dosyasında kayıtlı.
+- **V12–V16:** Üç kaynağın ortak geometri JSON'u, normalize metni ve çember/merkez/kimlik işaretli görüntüsü 10 pilot için üretildi. Oracle ve Hough aynı koordinat sisteminde tutuldu. Bozulmuş kayıt oracle kimliklerini ve aday sayısını korudu.
+- **Bozulma ayarı:** Görüntüye özgü PCG64 akışı (`seed: 2209` ve görüntü kimliğinin SHA-256 özeti). Açı tekdüze 0–2π, merkez kaydırması oracle yarıçapının 1,1–1,5 katı, yarıçap çarpanı 0,45–0,65 aralığında tekdüze. Merkez piksel sınırına kırpılır, çember görüntü kenarını aşabilir. Ayarlar pilot sonrasında `configs/detector.yaml` dosyasına kaydedildi.
+- Pilot geometri mikro F1 sırası oracle 1,000, Hough 0,093, bozulmuş 0,000. Bu ölçüm geometrik eşleşmeye aittir. Bozulmuş girdi oracle aday sayısını taşıdığı için sayım sonucu değerlendirilirken bu özellik dikkate alınacak. P04 kapsamındaki kopyalama ölçütü kararı açık.
+- **V17–V22:** 896×672 px B3 mozaiği oluşturuldu. Ham görüntü sol panele en-boy oranı korunarak yerleşir. Sağda yarıçapa göre ilk üç adayın 1,5r ve 3r yarı genişlikli, 224×224 px işaretli kırpımları bulunur. Görüntü dışı alanlar ve boş hücreler siyah kalır. Geometri metni tüm adayları içerir. Orijinal ve mozaik kutuları, görünür alan ve çift yönlü afin dönüşümler JSON'a kaydedilir.
+- 10 pilot görüntü için oracle, Hough ve bozulmuş kaynaklı B1/B2/B3 girdileri ile Hough B3-T girdileri (`results/vision_pilot/` altında toplam 100 girdi, 30 mozaik) üretildi. K1 sayım ve konumda tüm Hough adaylarını, boyutta en büyük üç adayı kullanır. Pilot K1 için 10 çıktı kaydı ve 30 soru düzeyi metrik satırı üretildi.
+- **Doğrulama:** 71 test geçti. Üç geometri kaynağında kenar kırpımı, çift yönlü dönüşüm, koşul sözleşmeleri, boş aday ve K1 en büyük üç aday kuralı kontrol edildi. B3/B3-T karşılaştırması kırpımlarla birlikte görsel işaretlerin sunum biçimini de değiştirir. Pilot mozaik düzeninin VLM ile doğrulanması entegrasyon aşamasında yapılacak.
+
 ## 2026-12-02: Öğrenci 1
 
 ### D09: Pilot etiketleme

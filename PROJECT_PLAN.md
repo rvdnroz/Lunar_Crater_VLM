@@ -77,34 +77,34 @@ Olumsuz sonuçlar da geçerli araştırma çıktısıdır. B0'a göre iyileşme 
 ## 4. Öğrenci 2 — Görüntü işleme ve geometri
 
 ### 4.1 Ön işleme
-- [ ] V01 — OpenCV ortamını kur; ortak görüntü okuyucusunu kullan.
-- [ ] V02 — Gri tonlama, kontrast iyileştirme ve gürültü azaltma işlemlerini uygula.
-- [ ] V03 — Canny kenar algılamayı uygula.
-- [ ] V04 — Morfolojik işlemleri uygula ve işlem sırasını pilotta belirle.
-- [ ] V05 — Ara görüntüleri ve parametreleri kaydet.
+- [x] V01 — OpenCV ortamını kur; ortak görüntü okuyucusunu kullan.
+- [x] V02 — Gri tonlama, kontrast iyileştirme ve gürültü azaltma işlemlerini uygula.
+- [x] V03 — Canny kenar algılamayı uygula.
+- [x] V04 — Morfolojik işlemleri uygula ve işlem sırasını pilotta belirle.
+- [x] V05 — Ara görüntüleri ve parametreleri kaydet.
 
 ### 4.2 Krater aday üreticisi
-- [ ] V06 — Hough Circle Transform ile aday çemberleri üret.
-- [ ] V07 — En az üç parametre kümesini ayrı geliştirme görüntülerinde karşılaştır; nihai testten önce parametreleri sabitle.
-- [ ] V08 — Tekrarlanan/örtüşen hatalı adayları boyut ve kenar belirginliği ölçütleriyle ele; gerçek örtüşen kraterleri korumaya dikkat et.
-- [ ] V09 — Merkez, yarıçap, kenar güveni ve en yakın komşu uzaklığını hesapla.
-- [ ] V10 — Küçük, silik ve örtüşen kraterlerde hata örneklerini incele.
-- [ ] V11 — Öğrenci 1'in değerlendirme modülüyle aday F1 ve konum hatasını ölç.
+- [x] V06 — Hough Circle Transform ile aday çemberleri üret.
+- [x] V07 — En az üç parametre kümesini ayrı geliştirme görüntülerinde karşılaştır; nihai testten önce parametreleri sabitle.
+- [x] V08 — Tekrarlanan/örtüşen hatalı adayları boyut ve kenar belirginliği ölçütleriyle ele; gerçek örtüşen kraterleri korumaya dikkat et.
+- [x] V09 — Merkez, yarıçap, kenar güveni ve en yakın komşu uzaklığını hesapla.
+- [x] V10 — Küçük, silik ve örtüşen kraterlerde hata örneklerini incele.
+- [x] V11 — Öğrenci 1'in değerlendirme modülüyle aday F1 ve konum hatasını ölç.
 
 ### 4.3 Geometrik kanıt
-- [ ] V12 — Her adaya benzersiz kimlik ver; ortak koordinat sistemine dönüştür.
-- [ ] V13 — İşaretli görüntü (çember, merkez, aday kimliği) oluştur.
-- [ ] V14 — Yapılandırılmış geometri JSON ve metin gösterimini üret.
-- [ ] V15 — Oracle geometrisinden kontrollü yapay konum ve boyut hatalarıyla bozulmuş geometri üret.
-- [ ] V16 — Bozulma dağılımı, büyüklüğü, sınır davranışı ve rastgelelik tohumunu kaydet; pilot sonrası sabitle.
+- [x] V12 — Her adaya benzersiz kimlik ver; ortak koordinat sistemine dönüştür.
+- [x] V13 — İşaretli görüntü (çember, merkez, aday kimliği) oluştur.
+- [x] V14 — Yapılandırılmış geometri JSON ve metin gösterimini üret.
+- [x] V15 — Oracle geometrisinden kontrollü yapay konum ve boyut hatalarıyla bozulmuş geometri üret.
+- [x] V16 — Bozulma dağılımı, büyüklüğü, sınır davranışı ve rastgelelik tohumunu kaydet; pilot sonrası sabitle.
 
 ### 4.4 Çok ölçekli işleme ve kontrol
-- [ ] V17 — Aday çevresinde farklı ölçeklerde kırpımlar oluştur.
-- [ ] V18 — Ham görüntü ve işaretli kırpımları sabit düzenli tek görüntü mozaiğinde birleştir.
-- [ ] V19 — Kırpım/mozaik koordinatlarını orijinal görüntüyle eşleştir; dönüşümleri kaydet.
-- [ ] V20 — B1, B2, B3 ve B3-T girdi üretim fonksiyonlarını hazırla.
-- [ ] V21 — K1 için VLM kullanmadan sayım, konum ve en büyük üç kraterin boyut çıktısını üret.
-- [ ] V22 — Tüm geometri kaynaklarında şema, koordinat, boş aday ve sınır durumlarını test et.
+- [x] V17 — Aday çevresinde farklı ölçeklerde kırpımlar oluştur.
+- [x] V18 — Ham görüntü ve işaretli kırpımları sabit düzenli tek görüntü mozaiğinde birleştir.
+- [x] V19 — Kırpım/mozaik koordinatlarını orijinal görüntüyle eşleştir; dönüşümleri kaydet.
+- [x] V20 — B1, B2, B3 ve B3-T girdi üretim fonksiyonlarını hazırla.
+- [x] V21 — K1 için VLM kullanmadan sayım, konum ve en büyük üç kraterin boyut çıktısını üret.
+- [x] V22 — Tüm geometri kaynaklarında şema, koordinat, boş aday ve sınır durumlarını test et.
 
 **Teslimatlar:** `preprocessing.py`, `crater_detector.py`, `geometry_generator.py`, `geometry_corruption.py`, `visual_marker.py`, `multiscale_crop.py`, K1 çıktıları ve parametre karşılaştırma kayıtları.
 
