@@ -1,0 +1,118 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          8.89362972738975,
+          111.70133322742392
+        ],
+        [
+          2.256592696645612,
+          105.32977767790955
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          34.64533340667704,
+          106.65718508405838
+        ],
+        [
+          27.47733341347336,
+          97.63081472224634
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          76.8568889222098,
+          167.98340724813428
+        ],
+        [
+          72.60918522253354,
+          164.00118502968778
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          166.85511105910035,
+          87.27703695428549
+        ],
+        [
+          162.07644439696458,
+          80.10903696108183
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          144.82014811702985,
+          186.8325924154476
+        ],
+        [
+          140.83792589858336,
+          179.664592422244
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          184.11140733903514,
+          192.93866648373228
+        ],
+        [
+          179.33274067689936,
+          189.7528887089751
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\blind_repeat\\S14.700_E35.000_r00_c07.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}

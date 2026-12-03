@@ -1,0 +1,130 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          117.94486802961185,
+          48.80703807736583
+        ],
+        [
+          115.05454545167908,
+          45.65395890143912
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          202.55249258364577,
+          92.68738994234616
+        ],
+        [
+          199.92492660370684,
+          91.1108503543828
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          75.37829915460102,
+          180.71085027030068
+        ],
+        [
+          73.27624637064987,
+          178.08328429036175
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          176.53958938225023,
+          211.45337223558633
+        ],
+        [
+          174.17478000030522,
+          209.87683264762293
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          118.20762462760578,
+          29.363049825817665
+        ],
+        [
+          115.05454545167908,
+          32.77888559973829
+        ],
+        [
+          118.73313782359355,
+          41.4498533335368
+        ],
+        [
+          121.88621699952029,
+          39.87331374557343
+        ],
+        [
+          122.67448679350196,
+          33.829911991713864
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          214.63929609136486,
+          180.97360686829458
+        ],
+        [
+          212.53724330741375,
+          178.60879748634957
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\pilot\\S12.000_W46.000_r01_c00.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}

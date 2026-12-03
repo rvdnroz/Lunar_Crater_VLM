@@ -1,0 +1,262 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          149.59881477916562,
+          204.08888869538237
+        ],
+        [
+          140.30696293612382,
+          192.14222204004292
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          98.09540742059107,
+          211.78785165104563
+        ],
+        [
+          93.05125927722554,
+          203.02696277046337
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          103.40503704518639,
+          55.41925920671359
+        ],
+        [
+          104.46696297010547,
+          31.525925896034675
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          168.71348142770873,
+          24.357925902831013
+        ],
+        [
+          127.82933331832484,
+          12.411259247491557
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          125.70548146848671,
+          120.99318507046573
+        ],
+        [
+          116.1481481442151,
+          95.50696287240821
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          149.06785181670608,
+          153.91288874295668
+        ],
+        [
+          122.51970369372953,
+          144.09007393745534
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          68.09600004162752,
+          31.260444414804915
+        ],
+        [
+          35.17629636913655,
+          12.676740728721327
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          21.902222307648273,
+          174.88592576010814
+        ],
+        [
+          11.54844453968741,
+          165.59407391706634
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          37.56562970020447,
+          163.20474058599848
+        ],
+        [
+          32.25600007560915,
+          150.99259244942922
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          31.72503711314961,
+          210.99140720735633
+        ],
+        [
+          11.81392602091718,
+          198.51377758955735
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          72.87466670376332,
+          196.65540722094897
+        ],
+        [
+          61.458963010883366,
+          167.71792576690447
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          211.98696286816053,
+          153.6474072617269
+        ],
+        [
+          202.9605925063485,
+          142.7626665313065
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          204.55348139372708,
+          205.68177758276104
+        ],
+        [
+          188.0936295574816,
+          178.07170353486538
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          178.00533327075053,
+          197.71733314586805
+        ],
+        [
+          154.3774814413014,
+          184.17777760314993
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\blind_repeat\\S01.200_E165.500_r01_c10.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}

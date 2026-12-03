@@ -7,19 +7,7 @@ __pycache__/
 .venv/
 venv/
 
-# Veri ve sonuçlar Git dışında tutulur (C05). Gerekirse .gitkeep ile klasör yapısı korunur.
-data/**
-!data/**/
-!data/**/.gitkeep
-# Küçük, sürümlenmesi gereken seçim kayıtları (D06, P08)
-!data/metadata/dataset_manifest.csv
-!data/metadata/blind_repeat_ids.txt
-!data/metadata/selection_info.json
-!data/annotations/annotations.json
-!data/annotations/roboflow/*.txt
-results/**
-!results/**/
-!results/**/.gitkeep
+
 
 # Model ağırlıkları
 *.safetensors
@@ -42,3 +30,4 @@ TUBITAK_2209A_Arastirma_Onerisi_Nihai*.docx
 .idea/
 .DS_Store
 Thumbs.db
+data/raw/

@@ -1,0 +1,118 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          13.4068149082958,
+          18.2518518345464
+        ],
+        [
+          9.42459268984932,
+          12.676740728721327
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          98.62637038305061,
+          88.60444436043431
+        ],
+        [
+          92.25481483353619,
+          83.02933325460926
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          2.522074177875382,
+          165.85955539829615
+        ],
+        [
+          4.380444546483773,
+          159.7534813300115
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          22.698666751337583,
+          128.69214802612893
+        ],
+        [
+          6.238814915092107,
+          108.51555545266673
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          31.45955563191984,
+          208.3365923950587
+        ],
+        [
+          21.105777863958977,
+          196.1244442584894
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          90.92740742738735,
+          172.49659242904028
+        ],
+        [
+          66.76859263547868,
+          136.9220739442517
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\blind_repeat\\N01.500_W10.000_r01_c07.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}

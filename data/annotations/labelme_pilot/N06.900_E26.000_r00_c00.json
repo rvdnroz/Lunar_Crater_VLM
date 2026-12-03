@@ -1,0 +1,116 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          0.4926687263412006,
+          2.5618768304404758
+        ],
+        [
+          14.944281616005377,
+          8.605278584300041
+        ],
+        [
+          24.140762545791674,
+          20.16656889603137
+        ],
+        [
+          25.45454553576114,
+          46.70498529341468
+        ],
+        [
+          14.681525018011499,
+          58.00351900715213
+        ],
+        [
+          0.0,
+          59.688284173153434
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          145.53431081897074,
+          18.327272710074126
+        ],
+        [
+          148.4246333969036,
+          25.684457453903153
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          169.9706744324029,
+          11.232844564238983
+        ],
+        [
+          173.9120234023113,
+          15.436950132141277
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater_uncertain",
+      "points": [
+        [
+          188.88914948796327,
+          193.3231669740076
+        ],
+        [
+          190.72844567392053,
+          196.47624614993433
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater_uncertain",
+      "points": [
+        [
+          187.049853302006,
+          208.8258062556474
+        ],
+        [
+          188.36363629197547,
+          211.45337223558633
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\pilot\\N06.900_E26.000_r00_c00.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}

@@ -1,0 +1,208 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "crater",
+      "points": [
+        [
+          78.18429632835864,
+          128.42666654489915
+        ],
+        [
+          74.9985185536014,
+          124.97540728891221
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          140.57244441735358,
+          72.14459252418885
+        ],
+        [
+          115.61718518175562,
+          27.5437036775882
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          17.920000089201807,
+          32.322370339723975
+        ],
+        [
+          60.397037085964286,
+          18.2518518345464
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          71.54725929761449,
+          39.49037033292765
+        ],
+        [
+          42.87525932479977,
+          13.207703691180846
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          24.8225186011757,
+          157.09866651771384
+        ],
+        [
+          8.097185283700483,
+          126.83377765752057
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          38.36207414389375,
+          105.86074064036907
+        ],
+        [
+          15.796148239363674,
+          81.17096288600086
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          143.49274071088104,
+          162.40829614230915
+        ],
+        [
+          143.75822219211076,
+          132.6743702445754
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          87.21066669017065,
+          164.26666651091753
+        ],
+        [
+          85.61777780279203,
+          151.78903689311852
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          185.17333326395416,
+          183.3813331594607
+        ],
+        [
+          183.31496289534581,
+          179.664592422244
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          112.96237036945797,
+          186.30162945298815
+        ],
+        [
+          107.91822222609241,
+          174.62044427887844
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "crater",
+      "points": [
+        [
+          160.21807402835623,
+          19.84474072192499
+        ],
+        [
+          137.12118516136664,
+          14.800592578559435
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\blind_repeat\\N28.500_E147.500_r04_c00.png",
+  "imageData": null,
+  "imageHeight": 224,
+  "imageWidth": 224
+}
