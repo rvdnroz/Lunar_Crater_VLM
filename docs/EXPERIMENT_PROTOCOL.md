@@ -14,7 +14,7 @@ Bu belgedeki kararlar **model sonuçları görülmeden önce** alınmıştır (P
 | K4 | **P07:** Alt gruplar (D28) | **Küçük krater:** çap 8–16 px (≈1–2 km). **Örtüşen krater:** başka bir referans daireyle kesişen (merkez uzaklığı < r₁ + r₂). Alt gruplar keşfedicidir; konum sorusunda alt grup recall'u raporlanır. | `SMALL_DIAMETER_PX = (8, 16)`, `crater_subgroups` | Öğrenci 1 |
 | K5 | **P06:** Boş durumlar ve ayrıştırma | Referans da tahmin de boşsa P = R = F1 = 1. Tahmin boşsa precision ve halüsinasyon oranı tanımsızdır (NaN); ikili halüsinasyon göstergesi 0'dır. Ayrıştırılamayan ya da şemaya uymayan yanıt: **birincil analizde "sıfır krater"**, ikincil analizde dışlanır. Aynı soru yeniden sorulduysa en yüksek `attempt` kullanılır. | `EMPTY_POLICY`, `parse_failure_policy`, `read_jsonl` | Öğrenci 1, Öğrenci 3 (`parse_status`, `attempt`) |
 | K6 | D13: Robbins kataloğu | Bir kez denenir. LUCID görüntülerinin coğrafi konumu kataloğa güvenilir biçimde oturtulamazsa adım gerekçesiyle "uygulanamadı" olarak kaydedilir. | — | Öğrenci 1 |
-| K7 | Referans etiket yöntemi | 150 test görüntüsünde Roboflow Auto Label (`ilyas-b/moon-craters-dataset` modeli) önerileri yürütücü tarafından görüntü görüntü incelenip onaylandı. Kör tekrar (30 görüntü) Auto Label olmadan, elle yapılır. Ayrıntılar: `docs/ANNOTATION_GUIDE.md` §1.1. | `src/dataset/import_yolo.py` | Tüm ekip (raporlama) |
+| K7 | Referans etiket yöntemi | 150 test görüntüsü yürütücü tarafından Roboflow arayüzünde kutu aracıyla elle etiketlendi (Auto Label kullanılmadı); kutular daireye çevrildi. Kör tekrar (30 görüntü) elle yapılır. Ayrıntılar: `docs/ANNOTATION_GUIDE.md` §1.1. | `src/dataset/import_yolo.py` | Tüm ekip (raporlama) |
 | K8 | Ayar ve test ayrımı (P03) | Hough parametreleri, prompt şablonları ve bozulma ayarları **test görüntüleri ve test etiketleri kullanılmadan** belirlenir. Ayar için pilot görüntüleri ya da test seti dışındaki LUCID görüntüleri kullanılır. | — | Öğrenci 2 ve 3 |
 
 ## Doğrulayıcı testler (değişmedi)
@@ -46,8 +46,8 @@ Her satır bir soru:
 Değerlendirme komutu:
 
 ```bash
-python -m src.evaluation.run_evaluation --records "results/raw/*.jsonl" \
+python -m src.evaluation.run_evaluation --records "results/predictions/*.jsonl" \
     --reference data/annotations/annotations.json \
-    --geometry hough=data/geometry/hough.json corrupted=data/geometry/corrupted.json \
-    --out results/tables
+    --geometry hough=results/geometry/hough.json corrupted=results/geometry/corrupted.json \
+    --out results/metrics
 ```

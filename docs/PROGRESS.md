@@ -13,7 +13,7 @@
 
 ### D10 ve D14: Referans etiketler ve dondurma
 
-- **Yöntem:** Roboflow Auto Label + yürütücü incelemesi (K7). YOLO dışa aktarımı `data/annotations/roboflow/` klasöründe, dönüştürülmüş referans `data/annotations/annotations.json` dosyasında.
+- **Yöntem:** Yürütücü Roboflow arayüzünde kutuları elle çizdi; Auto Label kullanılmadı (K7). YOLO dışa aktarımı `data/annotations/roboflow/` klasöründe, dönüştürülmüş referans `data/annotations/annotations.json` dosyasında.
 - **Referans:** 150 görüntü, **2.664 krater**. Görüntü başına ortalama 17,8, medyan 17,5 (aralık 2–42). Görülmemiş görüntülerde ortalama 16,6, görülmüşlerde 18,3. Çap yüzdelikleri: %10 = 10,5 px, %50 = 21 px, %90 = 65 px.
 - **Alt grup payları (K4):** küçük (8–16 px) %32,8, örtüşen %61,7.
 - **Oracle geometri:** Ayrı bir dosya yok. `annotations.json` ortak şemadadır ve `geometry_source = "oracle"` taşır, oracle koşulunda doğrudan kullanılır.
@@ -57,4 +57,4 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - **D11–D12:** Kör tekrar. 30 görüntü, ayrı oturumda, elle ve Auto Label olmadan. Rapor: `python -m src.dataset.agreement_report --repeat data/annotations/roboflow_repeat`.
 - **D21:** Kopyalama oranının merkez eşleşmesi tanımının ilk model çıktılarıyla kontrolü.
 - **D23, D28, D30:** Öğrenci 2'nin Hough ve bozulmuş geometri dosyaları ile Öğrenci 3'ün JSONL kayıtları bekleniyor.
-- **D29:** Hakem rubriği (Öğrenci 3 ile birlikte).
+- **D29:** Rubrik taslağı hazır (`docs/MORPHOLOGY_RUBRIC.md`, `src/evaluation/rubric.py`). Öğrenci 3 onayı ve model cevapları bekleniyor.

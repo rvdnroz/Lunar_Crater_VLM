@@ -1,6 +1,6 @@
 # Etiketleme Protokolü (D08)
 
-**Sürüm:** 0.3
+**Sürüm:** 0.4
 **Sorumlu:** Öğrenci 1 / proje yürütücüsü
 **Etiketleyici:** Yalnızca proje yürütücüsü. Etiketleme ekip içinde bölünmez.
 
@@ -8,13 +8,14 @@ Bu belge 150 nihai değerlendirme görüntüsü ve 10 pilot görüntü için kra
 
 ## 1. Araç ve dışa aktarım
 
-### 1.1 Birincil referans (v0.2): Roboflow, otomatik öneri ve insan incelemesi
+### 1.1 Birincil referans (v0.4): Roboflow arayüzünde elle kutu etiketleme
 
-Pilotta elle etiketlemenin 150 görüntü için çok uzun sürdüğü görüldü. Birincil referans bu nedenle şu yöntemle üretildi:
+Pilotta LabelMe'de çokgenle etiketlemenin 150 görüntü için çok uzun sürdüğü görüldü. Birincil referans bu nedenle şu yöntemle üretildi:
 
-3. Öneriler yürütücü tarafından görüntü görüntü incelendi ve onaylandı (D10).
-4. Etiketler YOLO formatında, ön işleme ve veri artırma uygulanmadan dışa aktarıldı (`data/annotations/roboflow/`).
-5. Kutular `src.dataset.import_yolo` ile daireye çevrildi:
+1. 150 test görüntüsü Roboflow'a yüklendi.
+2. Yürütücü her krateri Roboflow'un kutu aracıyla **elle** çizdi. Auto Label ya da otomatik öneri kullanılmadı.
+3. Etiketler YOLO formatında, ön işleme ve veri artırma uygulanmadan dışa aktarıldı (`data/annotations/roboflow/`).
+4. Kutular `src.dataset.import_yolo` ile daireye çevrildi:
    - Merkez kutunun merkezidir, r = (w + h) / 4.
    - Görüntü kenarına değen kutularda çap uzun kenardır ve merkez kırpılan kenardan içeri kaydırılır.
    - Merkezi görüntü dışına düşen kutular, `boulder` sınıfı ve çapı 8 px'ten küçük kutular alınmaz.
@@ -23,7 +24,7 @@ Pilotta elle etiketlemenin 150 görüntü için çok uzun sürdüğü görüldü
 python -m src.dataset.import_yolo data/annotations/roboflow --images data/images --out data/annotations/annotations.json
 ```
 
-Raporda yöntem şöyle tanımlanır: "Otomatik dedektör önerileri yürütücü tarafından görüntü görüntü incelenip onaylandı." Kullanılan Auto Label güven eşiği: _(yürütücü dolduracak)_.
+Raporda yöntem şöyle tanımlanır: "Kraterler yürütücü tarafından Roboflow arayüzünde sınırlayıcı kutularla elle etiketlendi ve kutular daireye çevrildi."
 
 ### 1.2 Pilot ve kör tekrar: elle etiketleme
 
@@ -81,7 +82,7 @@ Dönüştürücü her kaydı ortak şemaya göre doğrular (`crater_count`, 0–
 
 1. `select_blind_repeat(test_ids, n=30, seed=2209)` ile en az 30 görüntü seçilir. Seçim listesi `data/metadata/blind_repeat_ids.txt` dosyasına yazılır.
 2. Tekrar, ilk etiketlemeden **ayrı bir oturumda** yapılır. (v0.1'deki 7 günlük bekleme v0.3'te kaldırıldı. Kısa aralık bellek etkisiyle tutarlılığı artırabilir; bu durum raporda sınırlılık olarak belirtilir.)
-3. İlk etiketler tekrar sırasında açılmaz. Tekrar **Auto Label kullanılmadan, elle** yapılır: ayrı bir Roboflow projesinde ya da LabelMe ile. Aynı modelin önerileri kullanılırsa tutarlılık yapay olarak yüksek çıkar. Tekrar etiketleri ayrı klasöre (`labelme_repeat` ya da `roboflow_repeat`) kaydedilir.
+3. İlk etiketler tekrar sırasında açılmaz. Tekrar elle ve otomatik öneri kullanılmadan yapılır: ayrı bir Roboflow projesinde ya da LabelMe ile. Tekrar etiketleri ayrı klasöre (`labelme_repeat` ya da `roboflow_repeat`) kaydedilir.
 4. Tutarlılık `annotation_agreement` ile ölçülür: IoU ≥ 0,5 ile bire bir eşleşme, oran = 2·eşleşen / (n₁ + n₂). Havuzlanmış oran `pooled_agreement` ile hesaplanır. **Hedef ≥ 0,80.**
 5. Hedefin altında kalınırsa uyuşmazlıklar türüne göre (küçük, silik, örtüşen, kenar) sınıflandırılır. İlgili kural netleştirilir, protokol sürümü artırılır ve etkilenen görüntüler yeni kurala göre düzeltilir. Ham ilk ve tekrar etiketleri silinmez.
 6. Birincil referans her zaman **ilk** etiketlemedir (protokol düzeltmeleri hariç). Tekrar etiketleri yalnızca tutarlılık ölçümü için kullanılır.
@@ -109,5 +110,6 @@ Her dosya `schema_version` alanı taşır. Nihai deneylerden önce etiketler don
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | 0.1 | 2026-12-01 | İlk taslak. Küçük krater eşiği ve silik krater kuralı pilotta doğrulanacak. |
-| 0.2 | 2026-12-02 | Pilot: 10 görüntü LabelMe ile elle etiketlendi. Çokgenler daireye uyduruldu; kenara yaslanan çokgenlerde uydurmanın bozulduğu görüldü. Elle etiketleme 150 görüntü için çok uzun bulundu. Birincil referans Roboflow Auto Label önerileri ve yürütücü incelemesiyle üretildi (§1.1). Kör tekrar elle yapılacak. 8 px eşiği korundu. |
+| 0.2 | 2026-12-02 | Pilot: 10 görüntü LabelMe ile elle etiketlendi. Çokgenler daireye uyduruldu; kenara yaslanan çokgenlerde uydurmanın bozulduğu görüldü. Elle etiketleme 150 görüntü için çok uzun bulundu. Birincil referans Roboflow'da üretildi (§1.1). Kör tekrar elle yapılacak. 8 px eşiği korundu. |
 | 0.3 | 2026-12-02 | Kör tekrar için 7 günlük bekleme kaldırıldı; ayrı oturum yeterli (D11'in plandaki tanımı). |
+| 0.4 | 2026-12-03 | §1.1 düzeltildi: birincil referans kutuları Roboflow'da elle çizildi; Auto Label kullanılmadı (önceki sürümlerdeki "Auto Label + inceleme" ifadesi yanlıştı). |

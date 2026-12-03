@@ -127,3 +127,47 @@ def test_report_figures(tmp_path):
         assert p.stat().st_size > 1000
     md = rf.results_markdown(summary_table(m), cis, conf)
     assert "H3c" in md and "| B0 |" in md
+
+
+def test_morphology_rubric(tmp_path):
+    import pandas as pd
+
+    from src.evaluation import rubric
+
+    refs = _reference(6)
+    df = read_jsonl([_jsonl(tmp_path / "r.jsonl", refs)])
+    df.loc[(df.question_type == "morphology") & (df.image_id == "img00") & (df.arm == "B0"), "parsed_response"] = None
+    df.loc[(df.question_type == "morphology") & (df.image_id == "img00") & (df.arm == "B0"), "parse_status"] = "failed"
+    hough = {k: build_geometry_record(k, 224, 224, [(50, 50, 10)], "hough") for k in refs}
+    geo = {"hough": hough, "corrupted": hough}
+    req, key = rubric.build_requests(df, refs, geo)
+    assert len(key) == 6 * 5 and len(req) == len(key) - 1  # boş yanıt gönderilmez
+    assert all("B0" not in r["prompt"] and "hough" not in r["prompt"] for r in req)  # körleştirme
+    no_ev = key[key.arm == "B0"].request_id
+    assert not any(r["has_evidence"] for r in req if r["request_id"] in set(no_ev))
+
+    lines = []
+    for r in req:
+        if r["request_id"] == req[0]["request_id"]:
+            lines.append({"request_id": r["request_id"], "response": "bozuk"})
+        ev = "1" if r["has_evidence"] else "null"
+        lines.append({"request_id": r["request_id"],
+                      "response": f'Yanıt: {{"gorsel_dogruluk": 2, "kanit_tutarliligi": {ev}, "uydurmadan_kacinma": 1, "gerekce": "x"}}'})
+    lines.append({"request_id": req[1]["request_id"], "response": '{"gorsel_dogruluk": 3}'})  # son deneme geçersiz
+    p = tmp_path / "judge.jsonl"
+    p.write_text("\n".join(json.dumps(x) for x in lines), encoding="utf-8")
+    scores = rubric.read_judge(p, key)
+    assert scores.judge_ok.sum() == len(req) - 1
+    assert scores.loc[scores.request_id == req[0]["request_id"], "judge_ok"].item()  # yeniden deneme geçerli
+    assert scores[scores.arm == "B0"].kanit_tutarliligi.isna().all()
+    s = rubric.summarize_scores(scores, n_boot=20)
+    b0 = s[(s.arm == "B0") & (s.dimension == "mean_score")].iloc[0]
+    assert b0.n_empty == 1 and b0["mean"] == pytest.approx(1.5)
+
+    cal = rubric.calibration_sample(key, n=10)
+    assert len(cal) == 10 and set(cal) <= set(key[key.judged].request_id)
+    human = scores[["request_id", *rubric.DIMENSIONS]].copy()
+    assert (rubric.calibration_table(scores, human).weighted_kappa.dropna() == 1).all()
+    assert rubric.weighted_kappa([0, 1, 2, 2], [2, 1, 0, 0]) < 0
+    with pytest.raises(ValueError):
+        rubric.parse_judge_response('{"gorsel_dogruluk": true, "kanit_tutarliligi": 1, "uydurmadan_kacinma": 1}', True)

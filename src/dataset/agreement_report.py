@@ -57,7 +57,17 @@ def main(argv=None) -> None:  # pragma: no cover - CLI
     ap.add_argument("--out", type=Path, default=Path("data/metadata/agreement_report.csv"))
     args = ap.parse_args(argv)
     first = load_records(args.first)
-    if args.repeat.is_dir():
+    if args.repeat.is_dir() and any(args.repeat.glob("*.json")):  # LabelMe klasörü
+        import json
+
+        from src.dataset.annotation_utils import from_labelme
+        repeat = {}
+        for f in sorted(args.repeat.glob("*.json")):
+            rec = from_labelme(json.loads(f.read_text(encoding="utf-8")), image_id=f.stem)
+            keep = [(x, y, r) for x, y, r in craters_to_pixels(rec) if 2 * r >= 8.0]
+            from src.dataset.annotation_utils import build_geometry_record
+            repeat[f.stem] = build_geometry_record(f.stem, rec["width"], rec["height"], keep, "oracle")
+    elif args.repeat.is_dir():
         from src.dataset.import_yolo import yolo_dir_to_records
         repeat = {r["image_id"]: r for r in yolo_dir_to_records(args.repeat, args.images, min_diameter=8.0)}
     else:

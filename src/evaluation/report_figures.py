@@ -12,7 +12,7 @@
 
 Kullanım::
 
-    python -m src.evaluation.report_figures --tables results/tables --out results/figures
+    python -m src.evaluation.report_figures --tables results/metrics --out results/figures
 """
 
 from __future__ import annotations
@@ -197,7 +197,7 @@ def results_markdown(summary: pd.DataFrame, cis: pd.DataFrame, conf: pd.DataFram
 
 def main(argv=None) -> None:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser(description="Sonuç grafikleri ve tablosu (D30)")
-    ap.add_argument("--tables", type=Path, default=Path("results/tables"))
+    ap.add_argument("--tables", type=Path, default=Path("results/metrics"))
     ap.add_argument("--out", type=Path, default=Path("results/figures"))
     ap.add_argument("--n-boot", type=int, default=1000)
     args = ap.parse_args(argv)

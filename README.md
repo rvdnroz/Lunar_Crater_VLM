@@ -4,7 +4,13 @@
 
 TÜBİTAK 2209-A | Bilgisayar Mühendisliği | 3 öğrenci ve akademik danışman
 
-**Proje durumu:** Planlama ve teknik fizibilite. Bu README hedef mimariyi tanımlar; yazılım modülleri ve deney sonuçları henüz oluşturulmuş veya doğrulanmış kabul edilmemelidir.
+**Proje durumu (2026-12-03):**
+
+- **Veri, referans etiketler ve değerlendirme (Öğrenci 1):** Hazır ve testli.
+- **Görüntü işleme (Öğrenci 2) ve VLM deneyleri (Öğrenci 3):** Geliştiriliyor.
+- **Deney sonuçları:** Henüz yok.
+
+Güncel durum ve kayıtlar için [docs/PROGRESS.md](docs/PROGRESS.md), dondurulmuş yöntem kararları için [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) dosyasına bakın.
 
 ## 1. Proje hakkında
 
@@ -48,12 +54,12 @@ Görüntü işleme hattı krater adaylarının merkezini, yarıçapını, kenar 
 
 ## 3. Veri ve deney tasarımı
 
-- Veri kaynağı: LUCID veri seti; krater yoğunluğu ve aydınlatmaya göre katmanlı seçim.
+- Veri kaynağı: LUCID veri seti (Hugging Face `pcvlab/lucid`, CC BY 4.0). Görüntüler 224×224 px, 125 m/px. Krater yoğunluğu ve aydınlatmaya göre katmanlı seçim yapıldı (`data/metadata/dataset_manifest.csv`).
 - Pilot: 10 görüntü; parametre ve prompt ayarlaması için nihai testten ayrı tutulur.
-- Nihai değerlendirme: 150 görüntü; proje yürütücüsü tarafından merkez ve yarıçap etiketlemesi.
+- Nihai değerlendirme: 150 görüntü. Proje yürütücüsü kraterleri Roboflow'da kutuyla elle etiketledi ve kutular daireye çevrildi: 2.664 krater, çap ≥ 8 px ([docs/ANNOTATION_GUIDE.md](docs/ANNOTATION_GUIDE.md)).
 - Tutarlılık: en az 30 görüntünün aynı etiketleyici tarafından kör tekrar etiketlenmesi; IoU ≥ 0,5 ile en az %80 eşleşme hedefi.
-- Uygun coğrafi metadata varsa Robbins kataloğuyla yardımcı çapraz kontrol.
-- Eğitim/test örtüşmesi mümkün olduğu ölçüde denetlenir; doğrulanamayan örnekler işaretlenir.
+- Robbins kataloğuyla çapraz kontrol: uygulanamadı. LUCID parçalarının coğrafi konumu belgelenmemiş (K6, PROGRESS D13).
+- Eğitim/test örtüşmesi: 150 görüntünün 50'si LLaVA-LE eğitiminde görülmemiş, 100'ü görülmüş olarak işaretlendi (manifestteki `seen_in_training` sütunu). Sonuçlar iki grup için ayrıca raporlanabilir.
 
 | Koşul | Girdi | Geometri | Yanıt hedefi |
 |---|---|---|---:|
@@ -142,6 +148,11 @@ lunar-crater-vlm/
 | `src/dataset/loader.py` | Görüntü ve metadata yükleme | Ö1 |
 | `src/dataset/sampling.py` | Katmanlı örnekleme, pilot/test ayrımı | Ö1 |
 | `src/dataset/annotation_utils.py` | Etiket dönüşümü ve şema doğrulama | Ö1 |
+| `src/dataset/lucid.py` | LUCID'den görüntü havuzu ve seçim | Ö1 |
+| `src/dataset/annotation_qc.py` | Etiket kalite kontrolü ve bindirme görselleri | Ö1 |
+| `src/dataset/import_yolo.py` | Roboflow YOLO kutularını referans dairelerine çevirme | Ö1 |
+| `src/dataset/export_coco.py` | LabelMe daireleri → COCO (Roboflow'a yükleme) | Ö1 |
+| `src/dataset/agreement_report.py` | Kör tekrar tutarlılık raporu | Ö1 |
 | `src/vision/preprocessing.py` | Gri tonlama, kontrast, filtreleme ve morfoloji | Ö2 |
 | `src/vision/crater_detector.py` | Canny/Hough aday tespiti ve tekrar eleme | Ö2 |
 | `src/vision/geometry_generator.py` | Aday geometrisi ve yapılandırılmış metin | Ö2 |
@@ -156,12 +167,16 @@ lunar-crater-vlm/
 | `src/evaluation/matching.py` | Bire bir ve yumuşak eşleştirme | Ö1 |
 | `src/evaluation/metrics.py` | Geometrik performans metrikleri | Ö1 |
 | `src/evaluation/statistical_analysis.py` | Eşleştirilmiş testler ve güven aralıkları | Ö1 |
+| `src/evaluation/run_evaluation.py` | JSONL kayıtlarından uçtan uca değerlendirme | Ö1 |
+| `src/evaluation/report_figures.py` | Sonuç grafikleri ve tablosu | Ö1 |
+| `src/evaluation/rubric.py` | Morfoloji hakem istekleri ve puan özeti | Ö1 |
 | `experiments/conditions.py` | B0–B3, B3-T, K1, K2 girdi yönlendirmesi | Ö3 / Ö2 |
 | `experiments/experiment_runner.py` | Toplu deney otomasyonu | Ö3 |
 | `experiments/checkpoint.py` | Kesintiden devam ve benzersiz kayıt yönetimi | Ö3 |
 | `tests/` | Birim ve entegrasyon testleri | Ortak |
 | `docs/ANNOTATION_GUIDE.md` | Etiketleme protokolü | Ö1 / yürütücü |
-| `docs/EXPERIMENT_PROTOCOL.md` | Sabit deney protokolü ve yöntem kararları | Ortak |
+| `docs/EXPERIMENT_PROTOCOL.md` | Dondurulmuş yöntem kararları (K1–K8), JSONL biçimi | Ortak |
+| `docs/MORPHOLOGY_RUBRIC.md` | Morfoloji hakem rubriği | Ö1 / Ö3 |
 | `docs/PROGRESS.md` | İlerleme, sorunlar ve kilometre taşları | Ortak |
 | `app.py` | Gradio kullanıcı arayüzü | Ö3 |
 
@@ -174,9 +189,9 @@ lunar-crater-vlm/
 | `data/images/` | Nihai değerlendirme görüntüleri |
 | `data/annotations/` | Referans etiketler, kör tekrarlar, oracle geometri |
 | `data/metadata/` | Manifest, veri ayrımları, lisans ve kaynak bilgileri |
-| `results/predictions/` | Ham ve ayrıştırılmış model yanıtları |
+| `results/predictions/` | Model yanıtları, JSONL (biçim: EXPERIMENT_PROTOCOL) |
 | `results/geometry/` | Hough, oracle ve bozulmuş geometri; işaretli çıktılar |
-| `results/metrics/` | Metrik ve istatistik tabloları |
+| `results/metrics/` | Metrik ve istatistik tabloları; `judge/` altında morfoloji hakem dosyaları |
 | `results/figures/` | Grafik ve hata analizi görselleri |
 | `results/logs/` | Deney ayarları, süre, bellek ve hata kayıtları |
 
@@ -184,7 +199,7 @@ Boş dizinler Git tarafından izlenmez; gerekli olanlarda `.gitkeep` kullanılab
 
 ## 5. Teknolojiler ve kurulum
 
-Python, PyTorch, Transformers, bitsandbytes, OpenCV, NumPy, SciPy, Pandas, Pillow, Gradio; etiketleme için CVAT veya LabelMe. CUDA destekli NVIDIA GPU birincil çıkarım ortamıdır.
+Python, PyTorch, Transformers, bitsandbytes, OpenCV, NumPy, SciPy, Pandas, Pillow, Gradio; etiketleme için Roboflow (referans) ve LabelMe (pilot). CUDA destekli NVIDIA GPU birincil çıkarım ortamıdır.
 
 Hedef donanım RTX 4070 Laptop GPU (8 GB VRAM) ve 48 GB RAM'dir. 13B model için 4 bit nicemleme ve CPU offload pilotta denenir. Bellek ve süre uygun değilse T4 sınıfı GPU ortamları değerlendirilir. Modelin çalışabilirliği garanti değildir.
 
@@ -241,15 +256,45 @@ Bu komutlar şimdilik hedef kullanım biçimidir, çalıştığı test edilmiş 
 
 Orijin sol üst köşedir; x sağa, y aşağı artar. `x = x_px / width`, `y = y_px / height`, `r = r_px / width`. Geometrik hesaplar piksel uzayında yapılır. Kaynak değerleri `oracle`, `hough`, `corrupted`; bilinmeyen ek alanlar `null` olur. Boş aday listesi geçerlidir.
 
-Model sayım yanıtı `{"sayi": 1}`, konum yanıtı `{"craters": [{"x": 0.25, "y": 0.42}]}`, boyut yanıtı `{"craters": [{"x": 0.25, "y": 0.42, "r": 0.08}]}` biçiminde planlanır. Morfoloji serbest metindir. Konum yanıtında yarıçap olmaması ile IoU arasındaki tutarsızlık deney öncesinde danışmanla çözülecektir.
+Model yanıt biçimleri:
+
+- Sayım: `{"sayi": 1}`.
+- Konum ve boyut: `{"craters": [{"x": 0.25, "y": 0.42, "r": 0.08}]}`. Konum sorusu da yarıçap ister (K1).
+- Morfoloji: `{"text": "..."}`.
+
+JSONL satır biçiminin tamamı [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) dosyasındadır.
 
 Deney kayıt anahtarı: `run_id + image_id + question_type`. Ham yanıt, ayrıştırılmış çıktı, durum, deneme numarası, model/prompt sürümü, konfigürasyon özeti ve süre saklanır. Ayrıştırma sırası JSON, regex, bir kez yeniden sorgulama şeklindedir. Ham yanıtlar üzerine yazılmaz.
 
 ## 7. Değerlendirme
 
-Birincil metrikler sayım MAE, precision, recall, F1, eşleşen kraterlerin yarıçap bağıl hatası ve referansla eşleşmeyen tahmin oranıdır. Daire IoU ≥ 0,5 ve Macar algoritması birincil eşleştirme yaklaşımıdır; yumuşak eşleştirme ikincil analizdir. Yarıçap gerektiren metrikler için veri sözleşmesi kesinleştirilmelidir.
+Birincil metrikler sayım MAE, precision, recall, F1, eşleşen kraterlerin yarıçap bağıl hatası ve referansla eşleşmeyen tahmin oranıdır. Daire IoU ≥ 0,5 ve Macar algoritması birincil eşleştirme yaklaşımıdır; yumuşak eşleştirme ikincil analizdir. Yarıçap vermeyen konum yanıtları ikincil olarak merkez eşleşmesiyle değerlendirilir (K1). Boş durum ve ayrıştırma hatası kuralları K5'tedir.
 
-Wilcoxon, McNemar, dokuz doğrulayıcı test için Holm düzeltmesi ve görüntü düzeyinde 1000 bootstrap örneklemesiyle %95 güven aralıkları planlanır. Morfolojik açıklamalar üç boyutlu 0–2 rubrikle ikincil olarak değerlendirilir. B2/B3/K2 kopyalama oranları ve K1/K2 kontrolleri, modelin geometriyi yalnızca aktarmasından öte katkı sağlayıp sağlamadığını incelemek içindir.
+Wilcoxon, McNemar, dokuz doğrulayıcı test için Holm düzeltmesi ve görüntü düzeyinde 1000 bootstrap örneklemesiyle %95 güven aralıkları planlanır. Morfolojik açıklamalar üç boyutlu 0–2 rubrikle ikincil olarak değerlendirilir ([docs/MORPHOLOGY_RUBRIC.md](docs/MORPHOLOGY_RUBRIC.md)). B2/B3/K2 kopyalama oranları ve K1/K2 kontrolleri, modelin geometriyi yalnızca aktarmasından öte katkı sağlayıp sağlamadığını incelemek içindir.
+
+### Çalışan değerlendirme komutları
+
+Aşağıdaki komutlar testlidir (`python -m pytest`). Model kayıtları ve geometri dosyaları gelince doğrudan çalışır.
+
+```bash
+# Geometrik metrikler, 9 doğrulayıcı test, alt gruplar -> results/metrics/
+python -m src.evaluation.run_evaluation --records "results/predictions/*.jsonl"     --reference data/annotations/annotations.json     --geometry hough=results/geometry/hough.json corrupted=results/geometry/corrupted.json     --out results/metrics
+
+# Grafikler ve sonuç tablosu -> results/figures/
+python -m src.evaluation.report_figures --tables results/metrics --out results/figures
+
+# Morfoloji: körleştirilmiş hakem istekleri, ardından puan özeti
+python -m src.evaluation.rubric prepare --records "results/predictions/*.jsonl" --out results/metrics/judge
+python -m src.evaluation.rubric summarize --judge results/metrics/judge/judge_responses.jsonl --out results/metrics
+```
+
+Girdi dosyalarının biçimi:
+
+| Dosya | Üreten | Biçim |
+|---|---|---|
+| `results/predictions/*.jsonl` | Öğrenci 3 | Soru başına bir satır, [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md) |
+| `results/geometry/{hough,corrupted}.json` | Öğrenci 2 | §6'daki geometri kaydı listesi, 150 görüntü, normalize koordinat |
+| `data/annotations/annotations.json` | Öğrenci 1 | Referans ve oracle geometri (dondurulmuş, SHA-256 PROGRESS'te) |
 
 ## 8. Ekip ve Git çalışma düzeni
 
@@ -264,9 +309,9 @@ Wilcoxon, McNemar, dokuz doğrulayıcı test için Holm düzeltmesi ve görünt�
 
 ## 9. İlk geliştirme adımları
 
-- [ ] Ortak GitHub deposu ve hedef klasör yapısını oluştur.
+- [x] Ortak GitHub deposu ve hedef klasör yapısını oluştur.
 - [ ] LUCID erişimini ve LLaVA-LE ağırlıklarını doğrula.
-- [ ] 10 pilot görüntü seç, etiketleme protokolünü hazırla.
+- [x] 10 pilot görüntü seç, etiketleme protokolünü hazırla.
 - [ ] Canny/Hough ile ilk adayları üret.
 - [ ] Modeli yükle, ilk yanıtı al, bellek ve süreyi ölç.
 - [ ] Ortak JSON şemasını ve modül arayüzlerini onayla.

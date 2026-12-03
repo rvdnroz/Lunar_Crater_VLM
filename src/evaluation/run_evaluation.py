@@ -23,10 +23,10 @@ ayrıca değerlendirilir, burada atlanır).
 
 Kullanım::
 
-    python -m src.evaluation.run_evaluation --records results/raw/*.jsonl \\
+    python -m src.evaluation.run_evaluation --records results/predictions/*.jsonl \\
         --reference data/annotations/annotations.json \\
-        --geometry hough=data/geometry/hough.json corrupted=data/geometry/corrupted.json \\
-        --out results/tables
+        --geometry hough=results/geometry/hough.json corrupted=results/geometry/corrupted.json \\
+        --out results/metrics
 """
 
 from __future__ import annotations
@@ -249,7 +249,7 @@ def main(argv: list[str] | None = None) -> None:  # pragma: no cover - CLI
     ap.add_argument("--records", nargs="*", default=[], help="JSONL dosyaları (glob olabilir)")
     ap.add_argument("--reference", type=Path, default=Path("data/annotations/annotations.json"))
     ap.add_argument("--geometry", nargs="*", default=[], help="kaynak=yol (hough=..., corrupted=...)")
-    ap.add_argument("--out", type=Path, default=Path("results/tables"))
+    ap.add_argument("--out", type=Path, default=Path("results/metrics"))
     ap.add_argument("--n-boot", type=int, default=1000)
     args = ap.parse_args(argv)
 
