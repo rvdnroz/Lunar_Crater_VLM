@@ -1,0 +1,123 @@
+"""Öğrenci 3 entegrasyon testleri: checkpoint/resume, experiment_runner, run_evaluation ve app.py."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from app import analyze_lunar_image
+from experiments.checkpoint import JSONLCheckpointStore
+from experiments.conditions import build_condition_input
+from experiments.experiment_runner import run_experiments
+from src.dataset.annotation_utils import load_records
+from src.evaluation.run_evaluation import evaluate_records, read_jsonl
+from src.vlm.model_loader import MockVLMBackend, ModelConfig
+
+
+def test_conditions_b0_and_k2():
+    raw = np.full((32, 32, 3), 90, dtype=np.uint8)
+    b0 = build_condition_input("B0", raw, None)
+    assert b0.image is not None and b0.geometry_text is None
+
+    geom = {
+        "image_id": "img1",
+        "width": 32,
+        "height": 32,
+        "geometry_source": "hough",
+        "crater_count": 0,
+        "craters": [],
+    }
+    k2 = build_condition_input("K2", None, geom)
+    assert k2.image is None and k2.geometry_text is not None
+    assert "Aday sayısı: 0" in k2.geometry_text
+
+
+def test_checkpoint_append_resume_and_audit(tmp_path: Path):
+    store_path = tmp_path / "run.jsonl"
+    store = JSONLCheckpointStore(store_path)
+    store.append(
+        {
+            "run_id": "B0-v1",
+            "image_id": "img1",
+            "question_type": "count",
+            "attempt": 1,
+            "parse_status": "json_error",
+            "parsed_response": None,
+        }
+    )
+    store.append(
+        {
+            "run_id": "B0-v1",
+            "image_id": "img1",
+            "question_type": "count",
+            "attempt": 2,
+            "parse_status": "ok",
+            "parsed_response": {"sayi": 4},
+        }
+    )
+
+    reloaded = JSONLCheckpointStore(store_path)
+    assert reloaded.total_rows == 2
+    assert reloaded.completed_keys() == {("B0-v1", "img1", "count")}
+    audit = reloaded.audit([("B0-v1", "img1", "count"), ("B0-v1", "img2", "count")])
+    assert audit["present_unique"] == 1
+    assert audit["missing_count"] == 1
+    assert audit["retried_count"] == 1
+    assert audit["ok_count"] == 1
+    assert audit["duplicate_attempt_count"] == 0
+
+
+def test_pilot_runner_end_to_end_and_evaluation_compatibility(tmp_path: Path):
+    out_dir = tmp_path / "predictions"
+    selected = ["B0-v2", "B1-hough-v2", "B2-hough-v2", "B3-hough-v2", "B3-T-hough-v2", "K2-hough-v2"]
+
+    summary1 = run_experiments(
+        split="pilot",
+        selected_runs=selected,
+        limit=2,
+        backend_override="mock",
+        out_dir_override=out_dir,
+        resume=True,
+    )
+    # 6 runs × 2 images × 4 questions = 48 queries
+    assert summary1["new_queries_executed"] == 48
+    assert (out_dir / "k1.json").exists()
+    for run_id in selected:
+        assert summary1["runs"][run_id]["missing_count"] == 0
+        assert summary1["runs"][run_id]["ok_count"] == 8
+
+    # Resume tekrar çalıştırıldığında 0 yeni sorgu yapılmalı
+    summary2 = run_experiments(
+        split="pilot",
+        selected_runs=selected,
+        limit=2,
+        backend_override="mock",
+        out_dir_override=out_dir,
+        resume=True,
+    )
+    assert summary2["new_queries_executed"] == 0
+
+    # Öğrenci 1'in run_evaluation.py hattıyla doğrudan uyumluluk testi
+    jsonl_files = sorted(out_dir.glob("*.jsonl"))
+    df = read_jsonl(jsonl_files)
+    ref = load_records("results/geometry/pilot/oracle.json")
+    hough = load_records("results/geometry/pilot/hough.json")
+    metrics, subgroups = evaluate_records(df, ref, {"hough": hough})
+    assert not metrics.empty
+    assert set(metrics["arm"]) == {"B0", "B1-hough", "B2-hough", "B3-hough", "B3-T-hough", "K2-hough"}
+    assert not subgroups.empty
+
+
+def test_app_analyze_lunar_image_smoke():
+    sample_path = sorted(Path("data/pilot").glob("*.png"))[0]
+    img = Image.open(sample_path).convert("RGB")
+    backend = MockVLMBackend()
+    cfg = ModelConfig(backend="mock")
+
+    out = analyze_lunar_image(img, "count", backend, model_config=cfg)
+    assert out["marked_image"].size == img.size
+    assert out["mosaic_image"].size == (896, 672)
+    assert set(out["results"].keys()) == {"B0", "B1", "B2", "B3"}
+    assert all(r["parse_status"] == "ok" for r in out["results"].values())

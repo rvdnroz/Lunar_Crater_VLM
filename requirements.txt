@@ -9,4 +9,14 @@ PyYAML>=6.0
 pytest>=8.0
 # Öğrenci 2 (görüntü işleme, OpenCV pencere desteği gerekmiyor).
 opencv-python-headless>=4.8,<5
-# Öğrenci 3 bağımlılıkları kendi dalında eklenecek.
+# Öğrenci 3 (VLM, deney otomasyonu, kaynak izleme, Gradio arayüzü).
+# macOS (Apple Silicon MPS / CPU) ve Linux/CUDA ile uyumludur.
+torch>=2.2
+transformers>=4.41
+accelerate>=0.30
+sentencepiece>=0.2
+protobuf>=4.25
+psutil>=5.9
+gradio>=4.36
+# 4-bit/8-bit nicemleme yalnızca Linux/CUDA ortamında kurulur.
+bitsandbytes>=0.43; sys_platform == "linux"

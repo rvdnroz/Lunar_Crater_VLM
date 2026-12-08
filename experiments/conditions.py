@@ -17,19 +17,34 @@ from src.vision.visual_marker import mark_geometry
 
 @dataclass
 class ConditionInput:
-    image: Image.Image
+    image: Image.Image | None
     geometry_text: str | None = None
     mosaic_transforms: dict | None = None
 
 
 def build_condition_input(
     condition: str,
-    image: np.ndarray,
-    geometry: Mapping[str, Any],
+    image: np.ndarray | None,
+    geometry: Mapping[str, Any] | None = None,
     mosaic_config: MosaicConfig | None = None,
 ) -> ConditionInput:
-    """B1, B2, B3 ve B3-T için tek RGB görüntü ve varsa geometri metni üretir."""
+    """B0, B1, B2, B3, B3-T ve K2 için tek RGB görüntü (varsa) ve geometri metni üretir."""
+    if condition == "B0":
+        if image is None:
+            raise ValueError("B0 koşulu için ham görüntü gereklidir.")
+        if geometry is not None:
+            raise ValueError("B0 koşulu geometrik kanıt kabul etmez.")
+        return ConditionInput(Image.fromarray(image).convert("RGB"), None)
+
+    if geometry is None:
+        raise ValueError(f"{condition} koşulu için geometri kaydı gereklidir.")
     validate_geometry_record(geometry)
+
+    if condition == "K2":
+        return ConditionInput(None, geometry_text(geometry))
+
+    if image is None:
+        raise ValueError(f"{condition} koşulu için kaynak görüntü gereklidir.")
     if image.shape[:2] != (geometry["height"], geometry["width"]):
         raise ValueError("Geometri boyutları kaynak görüntüyle uyuşmuyor.")
     if condition == "B1":

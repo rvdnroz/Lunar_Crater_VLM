@@ -1,0 +1,78 @@
+# Öğrenci 3 — Deney matrisi ve otomasyon ayarları (M14–M24)
+#
+# 14 VLM çalıştırması × 150 nihai görüntü × 4 soru = 8.400 hedef soru.
+# K1 (doğrudan dedektör kontrolü) VLM çağrısı olmadan ayrıca üretilir.
+
+prompt_version: "v2.0"
+model_config: "configs/model.yaml"
+detector_config: "configs/detector.yaml"
+questions:
+  - "count"
+  - "location"
+  - "size"
+  - "morphology"
+
+splits:
+  pilot:
+    manifest: "data/metadata/dataset_manifest.csv"
+    split_name: "pilot"
+    oracle_geometry: "results/geometry/pilot/oracle.json"
+    hough_geometry: "results/geometry/pilot/hough.json"
+    corrupted_geometry: "results/geometry/pilot/corrupted.json"
+    predictions_dir: "results/predictions/pilot_v2"
+    logs_dir: "results/logs/pilot_v2"
+    k1_output: "results/predictions/pilot_v2/k1.json"
+  test:
+    manifest: "data/metadata/dataset_manifest.csv"
+    split_name: "test"
+    oracle_geometry: "data/annotations/annotations.json"
+    hough_geometry: "results/geometry/hough.json"
+    corrupted_geometry: "results/geometry/corrupted.json"
+    predictions_dir: "results/predictions/test_v2"
+    logs_dir: "results/logs/test_v2"
+    k1_output: "results/predictions/test_v2/k1.json"
+
+# 14 VLM çalıştırması (PROJECT_PLAN.md §6) — v2 İngilizce sıkı JSON promptları
+runs:
+  - run_id: "B0-v2"
+    condition: "B0"
+    geometry_source: null
+  - run_id: "B1-oracle-v2"
+    condition: "B1"
+    geometry_source: "oracle"
+  - run_id: "B1-hough-v2"
+    condition: "B1"
+    geometry_source: "hough"
+  - run_id: "B1-corrupted-v2"
+    condition: "B1"
+    geometry_source: "corrupted"
+  - run_id: "B2-oracle-v2"
+    condition: "B2"
+    geometry_source: "oracle"
+  - run_id: "B2-hough-v2"
+    condition: "B2"
+    geometry_source: "hough"
+  - run_id: "B2-corrupted-v2"
+    condition: "B2"
+    geometry_source: "corrupted"
+  - run_id: "B3-oracle-v2"
+    condition: "B3"
+    geometry_source: "oracle"
+  - run_id: "B3-hough-v2"
+    condition: "B3"
+    geometry_source: "hough"
+  - run_id: "B3-corrupted-v2"
+    condition: "B3"
+    geometry_source: "corrupted"
+  - run_id: "B3-T-hough-v2"
+    condition: "B3-T"
+    geometry_source: "hough"
+  - run_id: "K2-oracle-v2"
+    condition: "K2"
+    geometry_source: "oracle"
+  - run_id: "K2-hough-v2"
+    condition: "K2"
+    geometry_source: "hough"
+  - run_id: "K2-corrupted-v2"
+    condition: "K2"
+    geometry_source: "corrupted"
