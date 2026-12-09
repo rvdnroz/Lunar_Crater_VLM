@@ -71,7 +71,7 @@ def test_checkpoint_append_resume_and_audit(tmp_path: Path):
 
 def test_pilot_runner_end_to_end_and_evaluation_compatibility(tmp_path: Path):
     out_dir = tmp_path / "predictions"
-    selected = ["B0-v2", "B1-hough-v2", "B2-hough-v2", "B3-hough-v2", "B3-T-hough-v2", "K2-hough-v2"]
+    selected = ["B0-v3", "B1-hough-v3", "B2-hough-v3", "B3-hough-v3", "B3-T-hough-v3", "K2-hough-v3"]
 
     summary1 = run_experiments(
         split="pilot",

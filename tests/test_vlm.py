@@ -35,11 +35,14 @@ def test_prompts_enforce_k3_geometry_rules():
             assert "Candidate count: 1" in p
             assert "id=1 x=0.25 y=0.42 r=0.08" in p
 
-    # K1: konum sorusu tüm koşullarda x, y ve r istemelidir.
+    # K1: konum sorusu tüm koşullarda x, y ve r istemelidir; v3 şema örnek sayı kopyalamasını önler.
     for cond in CONDITIONS:
         geom = None if cond in ("B0", "B1") else sample_geom
         loc_prompt = build_prompt(cond, "location", geometry_text=geom)
         assert '"r"' in loc_prompt and '"x"' in loc_prompt and '"y"' in loc_prompt
+        assert "<float>" in loc_prompt and "0.42, \"r\": 0.08" not in loc_prompt
+        cnt_prompt = build_prompt(cond, "count", geometry_text=geom)
+        assert "<integer>" in cnt_prompt and '{"count": 5}' not in cnt_prompt
 
 
 def test_response_parser_json_and_regex_fallbacks():

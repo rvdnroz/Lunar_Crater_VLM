@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "v2.0"
+PROMPT_VERSION = "v3.0"
 
 QUESTION_TYPES = ("count", "location", "size", "morphology")
 CONDITIONS = ("B0", "B1", "B2", "B3", "B3-T", "K2")
@@ -61,22 +61,22 @@ COORDINATE_SPEC = (
 QUESTION_TEMPLATES: dict[str, str] = {
     "count": (
         "Task (Count): Determine the total number of detectable impact craters in this lunar surface image.\n"
-        "Output format: Return ONLY a single valid JSON object. Do not repeat the instructions or add any explanation.\n"
-        'Schema: {"count": 5}'
+        "Output format: Return ONLY a single valid JSON object. Replace <integer> with the actual crater count. Do not repeat the instructions or add any explanation.\n"
+        'Format: {"count": <integer>}'
     ),
     "location": (
         "Task (Location and Radius): List the normalized center coordinates (x, y) and normalized radius (r) of all craters in the image.\n"
         f"{COORDINATE_SPEC}\n"
         'If there are no craters, return {"craters": []}.\n'
-        "Output format: Return ONLY a single valid JSON object. Do not repeat the instructions or add any explanation.\n"
-        'Schema: {"craters": [{"x": 0.25, "y": 0.42, "r": 0.08}]}'
+        "Output format: Return ONLY a single valid JSON object. Replace each <float> with actual normalized values between 0 and 1. Do not repeat the instructions or add any explanation.\n"
+        'Format: {"craters": [{"x": <float>, "y": <float>, "r": <float>}]}'
     ),
     "size": (
         "Task (Size): List the 3 largest craters (or all craters if fewer than 3) ordered from largest to smallest with normalized center coordinates (x, y) and normalized radius (r).\n"
         f"{COORDINATE_SPEC}\n"
         'If there are no craters, return {"craters": []}.\n'
-        "Output format: Return ONLY a single valid JSON object. Do not repeat the instructions or add any explanation.\n"
-        'Schema: {"craters": [{"x": 0.25, "y": 0.42, "r": 0.08}]}'
+        "Output format: Return ONLY a single valid JSON object. Replace each <float> with actual normalized values between 0 and 1. Do not repeat the instructions or add any explanation.\n"
+        'Format: {"craters": [{"x": <float>, "y": <float>, "r": <float>}]}'
     ),
     "morphology": (
         "Task (Morphological Description): Briefly and scientifically describe the morphological characteristics of the craters in the image. "
