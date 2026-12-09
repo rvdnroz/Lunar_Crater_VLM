@@ -4,7 +4,7 @@
 
 **Araştırma başlığı:** Ay Yüzeyindeki Kraterlerin Görüntü-Dil Modelleriyle Analizi: Geometrik Kanıtla Desteklenen Görsel Muhakeme
 
-**Durum:** Başlangıç / planlama  
+**Durum:** Nihai VLM deneyleri (`v3.0`) yürütülüyor  
 **Ekip:** 3 bilgisayar mühendisliği öğrencisi ve akademik danışman  
 **Resmî süre:** 12 ay  
 **İç hedef:** 24 haftalık aktif teknik geliştirme ve deney süreci (pilot sonuçlarına göre güncellenecek).
@@ -47,8 +47,8 @@ Olumsuz sonuçlar da geçerli araştırma çıktısıdır. B0'a göre iyileşme 
 - [x] D08 — Krater sınırı, küçük/silik/örtüşen ve görüntü kenarındaki kraterler için etiketleme protokolü oluştur.
 - [x] D09 — 10 görüntülük pilot etiketlemeyi gerçekleştir; gerçek süre ve krater yoğunluğunu ölç.
 - [x] D10 — 150 görüntünün krater merkezlerini ve yarıçaplarını etiketle.
-- [ ] D11 — Rastgele seçilmiş en az 30 görüntüyü farklı oturumda, ilk etiketlere bakmadan yeniden etiketle.
-- [ ] D12 — IoU ≥ 0,5 ile tekrarlar arası eşleşmeyi ölç; hedef en az %80; uyuşmazlıkları protokole göre çöz ve kaydet.
+- [x] D11 — Rastgele seçilmiş en az 30 görüntüyü farklı oturumda, ilk etiketlere bakmadan yeniden etiketle.
+- [ ] D12 — IoU ≥ 0,5 ile tekrarlar arası eşleşmeyi ölç; hedef en az %80; uyuşmazlıkları protokole göre çöz ve kaydet. *(Ölçüm tamamlandı: havuzlanmış %40,6 / ortalama %43,3 — %80 hedefinin altında, danışman değerlendirmesi ve sınırlılık raporu bekleniyor.)*
 - [x] D13 — Coğrafi koordinatı bulunan uygun görüntüleri Robbins kataloğuyla çapraz kontrol et; manuel etiketleri esas al.
 - [x] D14 — Referans etiketleri ve oracle geometrisini ortak JSON biçimine aktar; doğrula ve sürümle.
 
@@ -111,41 +111,41 @@ Olumsuz sonuçlar da geçerli araştırma çıktısıdır. B0'a göre iyileşme 
 ## 5. Öğrenci 3 — VLM ve entegrasyon
 
 ### 5.1 Model fizibilitesi
-- [ ] M01 — LLaVA-LE yayımlanmış kodunu, ağırlıklarını, lisansını ve uyumlu bağımlılıkları doğrula.
-- [ ] M02 — Python, PyTorch, CUDA ve Transformers ortamını kur; sürümleri kaydet.
-- [ ] M03 — RTX 4070 8 GB VRAM / 48 GB RAM üzerinde 4 bit nicemleme ve CPU offload dene.
-- [ ] M04 — Pilot görüntülerde tepe VRAM/RAM, yanıt süresi ve çıktı tutarlılığını ölç.
-- [ ] M05 — Gerekirse 15–16 GB T4 sınıfı GPU ortamında 4 bit çalıştırmayı dene; 8 bit yalnızca ölçüm uygunsa denensin.
-- [ ] M06 — Model ve donanım konfigürasyonunu deneyler öncesinde sabitle.
+- [x] M01 — LLaVA-LE yayımlanmış kodunu, ağırlıklarını, lisansını ve uyumlu bağımlılıkları doğrula. *(§13 B-planı gereği `llava-hf/llava-1.5-13b-hf` kullanılıyor.)*
+- [x] M02 — Python, PyTorch, CUDA ve Transformers ortamını kur; sürümleri kaydet.
+- [ ] M03 — RTX 4070 8 GB VRAM / 48 GB RAM üzerinde 4 bit nicemleme ve CPU offload dene. *(Colab CUDA 4-bit NF4 ortamına geçildi.)*
+- [x] M04 — Pilot görüntülerde tepe VRAM/RAM, yanıt süresi ve çıktı tutarlılığını ölç.
+- [x] M05 — Gerekirse 15–16 GB T4 sınıfı GPU ortamında 4 bit çalıştırmayı dene; 8 bit yalnızca ölçüm uygunsa denensin.
+- [x] M06 — Model ve donanım konfigürasyonunu deneyler öncesinde sabitle.
 
 ### 5.2 Prompt ve ayrıştırma
-- [ ] M07 — Sayım, konum, boyut ve morfolojik açıklama için dört sabit soru şablonu oluştur.
-- [ ] M08 — İlk üç soru için JSON çıktı şemasını belirle; konum/IoU uyumsuzluğunu danışmanla çöz.
-- [ ] M09 — Sıcaklık 0 / deterministik üretim ayarını uygula ve diğer üretim parametrelerini kaydet.
-- [ ] M10 — JSON ayrıştırıcı ve şema doğrulaması geliştir.
-- [ ] M11 — Regex tabanlı yedek ayrıştırıcı geliştir.
-- [ ] M12 — Ayrıştırılamayan yanıtı aynı komutla bir kez yeniden sor; iki ham yanıtı ve durum kodunu kaydet.
-- [ ] M13 — Morfolojik açıklama yanıtlarını serbest metin olarak sakla.
+- [x] M07 — Sayım, konum, boyut ve morfolojik açıklama için dört sabit soru şablonu oluştur. *(v3.0 İngilizce yer tutuculu JSON şablonları)*
+- [x] M08 — İlk üç soru için JSON çıktı şemasını belirle; konum/IoU uyumsuzluğunu danışmanla çöz.
+- [x] M09 — Sıcaklık 0 / deterministik üretim ayarını uygula ve diğer üretim parametrelerini kaydet.
+- [x] M10 — JSON ayrıştırıcı ve şema doğrulaması geliştir.
+- [x] M11 — Regex tabanlı yedek ayrıştırıcı geliştir.
+- [x] M12 — Ayrıştırılamayan yanıtı aynı komutla bir kez yeniden sor; iki ham yanıtı ve durum kodunu kaydet.
+- [x] M13 — Morfolojik açıklama yanıtlarını serbest metin olarak sakla.
 
 ### 5.3 Deney otomasyonu
-- [ ] M14 — B0 ham görüntü başlangıç koşulunu çalıştır; nihai kümede 600 soru üret.
-- [ ] M15 — B1 yalnızca işaretlenmiş görüntü koşulunu entegre et.
-- [ ] M16 — B2 ham görüntü ve geometri metni koşulunu entegre et.
-- [ ] M17 — B3 ham görüntü, işaretli kırpım mozaiği ve geometri metni koşulunu entegre et.
-- [ ] M18 — B3-T işaretli tam görüntü ve Hough metni koşulunu entegre et.
-- [ ] M19 — K2 yalnız metin koşulunu test et; görüntü zorunluysa sabit nötr görüntü kullan ve sınırlılığı kaydet.
-- [ ] M20 — K1 çıktılarını model çalıştırmadan deney sistemine dahil et.
-- [ ] M21 — 14 VLM çalıştırmasını konfigürasyon dosyasından otomatik yönet.
-- [ ] M22 — Checkpoint/resume, benzersiz örnek anahtarı, hata kaydı ve tekrar çalıştırma desteği ekle.
-- [ ] M23 — Ham yanıt, ayrıştırılmış yanıt, prompt, model sürümü, geometri kaynağı, süre ve kaynak kullanımını kaydet.
+- [ ] M14 — B0 ham görüntü başlangıç koşulunu çalıştır; nihai kümede 600 soru üret. *(v3 test koşusu devam ediyor)*
+- [x] M15 — B1 yalnızca işaretlenmiş görüntü koşulunu entegre et.
+- [x] M16 — B2 ham görüntü ve geometri metni koşulunu entegre et.
+- [x] M17 — B3 ham görüntü, işaretli kırpım mozaiği ve geometri metni koşulunu entegre et.
+- [x] M18 — B3-T işaretli tam görüntü ve Hough metni koşulunu entegre et.
+- [x] M19 — K2 yalnız metin koşulunu test et; görüntü zorunluysa sabit nötr görüntü kullan ve sınırlılığı kaydet.
+- [x] M20 — K1 çıktılarını model çalıştırmadan deney sistemine dahil et.
+- [x] M21 — 14 VLM çalıştırmasını konfigürasyon dosyasından otomatik yönet.
+- [x] M22 — Checkpoint/resume, benzersiz örnek anahtarı, hata kaydı ve tekrar çalıştırma desteği ekle.
+- [x] M23 — Ham yanıt, ayrıştırılmış yanıt, prompt, model sürümü, geometri kaynağı, süre ve kaynak kullanımını kaydet.
 - [ ] M24 — Nihai 8.400 soru örneğini tamamla; eksik ve yinelenen kayıtları kontrol et.
 - [ ] M25 — Öğrenci 1 ile hakem değerlendirmesini gerçekleştir; model ve prompt sürümlerini kaydet.
 
 ### 5.4 Prototip
-- [ ] M26 — Gradio arayüzünü geliştir.
-- [ ] M27 — Kullanıcının Ay görüntüsü yüklemesini sağla.
-- [ ] M28 — İşaretli Hough adaylarını ve B0–B3 yanıtlarını karşılaştırmalı göster.
-- [ ] M29 — Hata durumları, boş aday, geçersiz dosya ve model bellek hatalarını yönet.
+- [x] M26 — Gradio arayüzünü geliştir.
+- [x] M27 — Kullanıcının Ay görüntüsü yüklemesini sağla.
+- [x] M28 — İşaretli Hough adaylarını ve B0–B3 yanıtlarını karşılaştırmalı göster.
+- [x] M29 — Hata durumları, boş aday, geçersiz dosya ve model bellek hatalarını yönet.
 - [ ] M30 — Uçtan uca sistem ve temiz ortam kurulum testini gerçekleştir.
 
 **Teslimatlar:** `model_loader.py`, `inference.py`, `prompts.py`, `response_parser.py`, `experiment_runner.py`, `checkpoint.py`, `app.py`, ham deney kayıtları ve fizibilite raporu.
@@ -384,14 +384,14 @@ Pilot başarı ölçütü performans artışı değil; modelin çalışması, or
 
 ## 14. Kilometre taşları ve tamamlanma kriterleri
 
-- [ ] G1 — Veri ve model erişimi doğrulandı, ilk pilot çıkarım başarılı.
-- [ ] G2 — 150 referans görüntüsü ve en az 30 kör tekrar etiketlemesi hazır; %80 hedefi ölçüldü.
-- [ ] G3 — Dedektör en az üç parametre kümesiyle karşılaştırıldı; F1 ve konum hatası kaydedildi.
+- [x] G1 — Veri ve model erişimi doğrulandı, ilk pilot çıkarım başarılı.
+- [ ] G2 — 150 referans görüntüsü ve en az 30 kör tekrar etiketlemesi hazır; %80 hedefi ölçüldü. *(Etiketler hazır, ölçüm %40,6 — danışman değerlendirmesi açık.)*
+- [x] G3 — Dedektör en az üç parametre kümesiyle karşılaştırıldı; F1 ve konum hatası kaydedildi.
 - [ ] G4 — B0 için 600 soru ve tüm uygun metrikler hazır.
-- [ ] G5 — Tüm koşullar entegre, yöntem kararları ve konfigürasyonlar sabit.
+- [x] G5 — Tüm koşullar entegre, yöntem kararları ve konfigürasyonlar sabit.
 - [ ] G6 — 14 çalıştırma, 8.400 benzersiz soru örneği ve K1 çıktıları tamamlandı; ayrıştırma hataları raporlandı.
 - [ ] G7 — Dokuz doğrulayıcı test, Holm düzeltmesi, %95 güven aralıkları ve keşfedici analizler hazır.
-- [ ] G8 — Gradio prototipi kullanıcı görüntüsünde çalışıyor ve B0–B3 karşılaştırması gösteriyor.
+- [x] G8 — Gradio prototipi kullanıcı görüntüsünde çalışıyor ve B0–B3 karşılaştırması gösteriyor.
 - [ ] G9 — Temiz ortamda yeniden üretim testi, kod incelemesi, lisans kontrolü ve nihai teknik arşiv tamamlandı.
 
 ## 15. İlerleme kaydı

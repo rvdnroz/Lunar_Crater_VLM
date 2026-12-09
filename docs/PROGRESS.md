@@ -1,5 +1,17 @@
 # İlerleme Kaydı
 
+## 2026-12-09 — Öğrenci 3 (VLM v1 → v2 → v3) ve Ortak Kontroller
+
+- **Model kararı (§13 B-planı):** LLaVA-LE ağırlıklarına erişilemediği için temel `llava-hf/llava-1.5-13b-hf` (4-bit NF4, Colab GPU) modeli sabitlendi; `configs/model.yaml` içinde `model_version: "llava-1.5-13b-hf-v1"` olarak güncellendi.
+- **Pilot doğrulama kapısı (K8) bulguları ve prompt evrimi:**
+  - **v1 (`v1.0`, Türkçe prompt):** 10 pilot × 14 koşul tamamlandı; ancak İngilizce ağırlıklı `llava-1.5-13b-hf` Türkçe promptları tekrar edip 64 token sınırında kesildiği için özellikle `count` sorusunda %80–100 `json_error` oluştu.
+  - **v2 (`v2.0`, İngilizce somut örnekli JSON prompt, `count` 128 token):** 523/560 pilot sorgusunda ayrıştırma hatası **%0,0'a** düştü; ancak model şemadaki somut örnek sayıları (`{"count": 5}` ve `0.25, 0.42, 0.08`) aynen kopyaladı.
+  - **v3 (`v3.0`, İngilizce tip yer tutuculu JSON prompt):** Somut örnek sayılar `<integer>` ve `<float>` yer tutucularıyla değiştirildi. 3 görüntülük `pilot_v3_smoke` (`B0-v3`, `B2-oracle-v3`) sonucunda **24/24 ilk denemede `ok`** alındı, şema kopyalama tamamen kayboldu ve `B2-oracle-v3` 3/3 görüntüde tam sayım (`2, 4, 6`) ile tam konumları üretti.
+- **Nihai deney durumu:** `colab_run.sh` üzerinden tam `pilot_v3` (560 soru) ve `test_v3` (8.400 soru) koşusu başlatıldı; eski `v1` ve `v2` ham çıktıları korunuyor.
+- **D11–D12 (Kör tekrar tutarlılık kontrolü):** 30 görüntü için `data/annotations/labelme_repeat/` ve `data/metadata/agreement_report.csv` incelendi. İlk tur 482 krater, kör tekrar 365 krater, IoU ≥ 0,5 eşleşen **172 krater** → havuzlanmış tutarlılık **%40,6** (görüntü ortalaması %43,3, medyan %41,3; aralık %0–%83,3). İlk turda eşleşmeyen 310 kraterin **110'u (%35,5)** küçük krater (`8–16 px`). %80 hedefi karşılanamadığı için (Roboflow kutu vs. LabelMe daire araç farkı ve küçük/silik krater belirsizliği dahil) bulgu şeffaf sınırlılık olarak kaydedildi ve danışman değerlendirmesine bırakıldı.
+- **Gradio prototipi (M26–M29):** `app.py` boş aday (0 Hough adayı), geçersiz/boş dosya ve B0–B3 karşılaştırma uç durumları birim testleriyle doğrulandı (`tests/test_experiment_runner.py`).
+- **Bekleyenler:** `pilot_v3` ve `test_v3` Colab çıktılarının yerele alınması, nihai değerlendirme ve 9 doğrulayıcı test (D23, D28, D30), morfoloji hakem değerlendirmesi (D29, M25), temiz ortam testi (M30).
+
 ## 2026-12-03 — Öğrenci 2
 
 - **V01–V05:** OpenCV 4.14.0 ve ortak görüntü okuyucusuyla 10 pilot PNG işlendi. Gri tonlama, CLAHE, Gauss filtresi, Canny ve 3×3 eliptik çekirdekle morfolojik kapanış uygulandı.

@@ -121,3 +121,25 @@ def test_app_analyze_lunar_image_smoke():
     assert out["mosaic_image"].size == (896, 672)
     assert set(out["results"].keys()) == {"B0", "B1", "B2", "B3"}
     assert all(r["parse_status"] == "ok" for r in out["results"].values())
+
+
+def test_app_edge_cases_empty_candidates_and_invalid_inputs():
+    import pytest
+
+    backend = MockVLMBackend()
+    cfg = ModelConfig(backend="mock")
+
+    # Boş aday durumu (düz gri görüntü -> 0 Hough adayı)
+    blank = np.full((128, 128, 3), 128, dtype=np.uint8)
+    out = analyze_lunar_image(blank, "location", backend, model_config=cfg)
+    assert "0 aday" in out["notice"]
+    assert out["k1_output"]["count"] == {"sayi": 0}
+    assert all(r["parse_status"] == "ok" for r in out["results"].values())
+
+    # Geçersiz girdiler
+    with pytest.raises(ValueError):
+        analyze_lunar_image(None, "count", backend, model_config=cfg)
+    with pytest.raises(ValueError):
+        analyze_lunar_image(np.array([]), "count", backend, model_config=cfg)
+    with pytest.raises(ValueError):
+        analyze_lunar_image("not_an_image", "count", backend, model_config=cfg)  # type: ignore[arg-type]
