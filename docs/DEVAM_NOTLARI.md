@@ -7,7 +7,7 @@ Bu dosya, çalışmayı başka bir makinede (RTX 5090) kaldığı yerden sürdü
 
 | Konu | Durum |
 |---|---|
-| Kod / promptlar | v3.0 (tip yer tutuculu JSON promptlar) hazır ve sabit. Testler: 80 passed |
+| Kod / promptlar | v3.0 (tip yer tutuculu JSON promptlar) hazır ve sabit. Testler: 81 passed |
 | v1 koşusu | Tamamlandı (Türkçe promptlar, %80–100 `count` parse hatası). Arşivde: `results/predictions/pilot`, `test` |
 | v2 koşusu | Pilot kısmen (523/560). Model `count=5` ve `0.25, 0.42, 0.08` örnek sayılarını kopyaladı. Arşivde: `pilot_v2` |
 | v3 smoke (T4) | 24/24 `parse ok`. `B0-v3` count her 3 görüntüde `10` çıktı. Kayıtlar `results/predictions/pilot_v3_smoke/` |

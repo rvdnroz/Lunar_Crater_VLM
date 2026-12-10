@@ -105,7 +105,7 @@ PY
   fi
   if [[ "${SKIP_TESTS:-0}" != "1" ]]; then
     python -m pytest -q 2>&1 | tail -3 | tee -a "$RUN_LOG"
-    [[ "${PIPESTATUS[0]}" -eq 0 ]] || die "pytest geçmedi (beklenen: 80 passed). Atlamak için SKIP_TESTS=1"
+    [[ "${PIPESTATUS[0]}" -eq 0 ]] || die "pytest geçmedi (beklenen: tüm testler geçer, şu an 81 passed). Atlamak için SKIP_TESTS=1"
   fi
   log "Ortam denetimi tamam."
 }

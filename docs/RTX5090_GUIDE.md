@@ -22,7 +22,7 @@ Mevcut durum ve kurallar için önce `docs/DEVAM_NOTLARI.md` dosyasını oku.
 git clone -b AI https://github.com/rvdnroz/Lunar_Crater_VLM.git
 cd Lunar_Crater_VLM
 bash run_5090.sh --setup      # .venv + torch(cu128) + requirements + bitsandbytes
-bash run_5090.sh --check      # GPU, torch, bitsandbytes 4bit ve pytest (beklenen: 80 passed)
+bash run_5090.sh --check      # GPU, torch, bitsandbytes 4bit ve pytest (beklenen: tüm testler geçer, şu an 81 passed)
 ```
 
 `--check` şunları doğrular: `configs/experiments.yaml` içinde `prompt_version: "v3.0"`, CUDA'nın görünmesi,
@@ -85,7 +85,7 @@ istersen `git add results/predictions/test_v3 results/metrics/test_v3 results/fi
 | `GPU '...' RTX 5090 değil` | Beklenen davranış; bilerek farklı GPU için `ALLOW_OTHER_GPU=1` |
 | `CUDA out of memory` | 4bit'te beklenmez. `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` zaten ayarlı. Başka GPU işlemini kapat. Gerekirse `configs/model.yaml` içinde `enable_cpu_offload: true` (protokol değişikliği; belgele) |
 | HF indirmesi kesiliyor | Aynı komutu tekrar çalıştır, indirme kaldığı yerden devam eder |
-| pytest `80 passed` vermiyor | `SKIP_TESTS=1` ile geçme; hatayı oku. Gerçek model gerektirmeyen testlerdir |
+| pytest tüm testleri geçmiyor | `SKIP_TESTS=1` ile geçme; hatayı oku. Gerçek model gerektirmeyen testlerdir |
 | Çıktı JSON'u bozuk (parse hatası) | `parse_status` sütununa ve `raw_response`'a bak; promptları DEĞİŞTİRME (protokol) |
 | `report_figures: unrecognized arguments: --metrics` | Doğru bayrak `--tables`. `run_5090.sh` düzeltilmiş halini kullanır. `colab_run.sh` ve `docs/COLAB_GUIDE.md` eski bayrağı içerir |
 
