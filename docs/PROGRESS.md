@@ -88,3 +88,11 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - **D21:** Kopyalama oranının merkez eşleşmesi tanımının ilk model çıktılarıyla kontrolü.
 - **D23, D28, D30:** Öğrenci 2'nin Hough ve bozulmuş geometri dosyaları ile Öğrenci 3'ün JSONL kayıtları bekleniyor.
 - **D29:** Rubrik taslağı hazır (`docs/MORPHOLOGY_RUBRIC.md`, `src/evaluation/rubric.py`). Öğrenci 3 onayı ve model cevapları bekleniyor.
+
+## 2026-12-10 — v3 Colab koşusu kaybedildi, RTX 5090'a geçiş (dal `AI`)
+
+- v3 smoke (T4, Colab) 24/24 `parse ok`; `B0-v3` count her 3 görüntüde `10`. Kanıt: `results/predictions/pilot_v3_smoke/`.
+- Tam hat T4'te başlatıldı (job `20261209-142541`). Pilot ve `test_v3` Grup A tamamlandı, ancak runtime 2026-12-09 ~23:35'te koptu. Ham kayıtlar Drive'a
+  yüklenmeden kayboldu. Elde yalnızca ekran özeti var: `results/logs/colab_t4_20261209/progress_lost_run.txt`.
+- Karar: `pilot_v3` ve `test_v3` RTX 5090'da yeniden çalıştırılacak. Betik: `run_5090.sh`; rehber: `docs/RTX5090_GUIDE.md`; durum: `docs/DEVAM_NOTLARI.md`.
+- `colab_run.sh` ve `COLAB_GUIDE.md` içinde `report_figures --metrics` bayrağı hatalı (doğrusu `--tables`); `run_5090.sh` düzeltilmiş.
