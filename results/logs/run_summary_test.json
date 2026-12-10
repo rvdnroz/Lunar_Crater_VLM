@@ -1,0 +1,808 @@
+{
+  "split": "test",
+  "n_images": 150,
+  "n_runs": 14,
+  "questions": [
+    "count",
+    "location",
+    "size",
+    "morphology"
+  ],
+  "new_queries_executed": 0,
+  "backend": "hf_llava",
+  "model_id": "llava-hf/llava-1.5-13b-hf",
+  "model_version": "llava-le-13b-v1",
+  "prompt_version": "v1.0",
+  "config_hash": "9fe92e423007a52b",
+  "git_commit": "fb6e772",
+  "hardware": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "cuda_device_name": null,
+    "cuda_vram_gib": null,
+    "ram_total_gib": 16.0,
+    "torch_version": "2.15.0"
+  },
+  "predictions_dir": "results/predictions/test",
+  "k1_output": null,
+  "runs": {
+    "B0-v1": {
+      "path": "results/predictions/test/B0-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 600,
+      "total_rows": 774,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 174,
+      "ok_count": 426,
+      "failed_count": 174,
+      "final_status_counts": {
+        "json_error": 135,
+        "schema_error": 39,
+        "ok": 426
+      }
+    },
+    "B1-oracle-v1": {
+      "path": "results/predictions/test/B1-oracle-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 600,
+      "total_rows": 755,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 155,
+      "ok_count": 445,
+      "failed_count": 155,
+      "final_status_counts": {
+        "ok": 445,
+        "schema_error": 104,
+        "json_error": 51
+      }
+    },
+    "B1-hough-v1": {
+      "path": "results/predictions/test/B1-hough-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 600,
+      "total_rows": 724,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 124,
+      "ok_count": 476,
+      "failed_count": 124,
+      "final_status_counts": {
+        "ok": 476,
+        "json_error": 64,
+        "schema_error": 60
+      }
+    },
+    "B1-corrupted-v1": {
+      "path": "results/predictions/test/B1-corrupted-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 214,
+      "total_rows": 263,
+      "missing_count": 386,
+      "missing_sample": [
+        [
+          "B1-corrupted-v1",
+          "N31.200_W50.500_r00_c11",
+          "morphology"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N31.200_W50.500_r00_c11",
+          "size"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E134.000_r02_c00",
+          "count"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E134.000_r02_c00",
+          "location"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E134.000_r02_c00",
+          "morphology"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E134.000_r02_c00",
+          "size"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E165.500_r02_c03",
+          "count"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E165.500_r02_c03",
+          "location"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E165.500_r02_c03",
+          "morphology"
+        ],
+        [
+          "B1-corrupted-v1",
+          "N33.900_E165.500_r02_c03",
+          "size"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 49,
+      "ok_count": 165,
+      "failed_count": 49,
+      "final_status_counts": {
+        "ok": 165,
+        "schema_error": 34,
+        "json_error": 15
+      }
+    },
+    "B2-oracle-v1": {
+      "path": "results/predictions/test/B2-oracle-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B2-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B2-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B2-hough-v1": {
+      "path": "results/predictions/test/B2-hough-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B2-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B2-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B2-corrupted-v1": {
+      "path": "results/predictions/test/B2-corrupted-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B2-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B3-oracle-v1": {
+      "path": "results/predictions/test/B3-oracle-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B3-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B3-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B3-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B3-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B3-hough-v1": {
+      "path": "results/predictions/test/B3-hough-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B3-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B3-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B3-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B3-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B3-corrupted-v1": {
+      "path": "results/predictions/test/B3-corrupted-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B3-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B3-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "B3-T-hough-v1": {
+      "path": "results/predictions/test/B3-T-hough-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "B3-T-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "B3-T-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "K2-oracle-v1": {
+      "path": "results/predictions/test/K2-oracle-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "K2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "K2-oracle-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "K2-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "K2-oracle-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "K2-hough-v1": {
+      "path": "results/predictions/test/K2-hough-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "K2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "K2-hough-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "K2-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "K2-hough-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    },
+    "K2-corrupted-v1": {
+      "path": "results/predictions/test/K2-corrupted-v1.jsonl",
+      "expected_unique": 600,
+      "present_unique": 0,
+      "total_rows": 0,
+      "missing_count": 600,
+      "missing_sample": [
+        [
+          "K2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "count"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "location"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "morphology"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W10.000_r01_c07",
+          "size"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "count"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "location"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "morphology"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N01.500_W23.500_r02_c01",
+          "size"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "count"
+        ],
+        [
+          "K2-corrupted-v1",
+          "N04.200_E138.500_r03_c05",
+          "location"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 0,
+      "failed_count": 0,
+      "final_status_counts": {}
+    }
+  },
+  "timestamp_utc": "2026-12-08T06:57:00.594478+00:00"
+}

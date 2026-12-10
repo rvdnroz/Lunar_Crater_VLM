@@ -1,0 +1,310 @@
+{
+  "split": "pilot",
+  "n_images": 10,
+  "n_runs": 14,
+  "questions": [
+    "count",
+    "location",
+    "size",
+    "morphology"
+  ],
+  "new_queries_executed": 0,
+  "backend": "hf_llava",
+  "model_id": "llava-hf/llava-1.5-13b-hf",
+  "model_version": "llava-1.5-13b-hf-v1",
+  "prompt_version": "v2.0",
+  "config_hash": "c4aec611d38a135c",
+  "git_commit": "921f8bd",
+  "hardware": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "cuda_device_name": null,
+    "cuda_vram_gib": null,
+    "ram_total_gib": 16.0,
+    "torch_version": "2.15.0"
+  },
+  "predictions_dir": "results/predictions/pilot_v2",
+  "k1_output": null,
+  "runs": {
+    "B0-v2": {
+      "path": "results/predictions/pilot_v2/B0-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B1-oracle-v2": {
+      "path": "results/predictions/pilot_v2/B1-oracle-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B1-hough-v2": {
+      "path": "results/predictions/pilot_v2/B1-hough-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B1-corrupted-v2": {
+      "path": "results/predictions/pilot_v2/B1-corrupted-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B2-oracle-v2": {
+      "path": "results/predictions/pilot_v2/B2-oracle-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B2-hough-v2": {
+      "path": "results/predictions/pilot_v2/B2-hough-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B2-corrupted-v2": {
+      "path": "results/predictions/pilot_v2/B2-corrupted-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B3-oracle-v2": {
+      "path": "results/predictions/pilot_v2/B3-oracle-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B3-hough-v2": {
+      "path": "results/predictions/pilot_v2/B3-hough-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B3-corrupted-v2": {
+      "path": "results/predictions/pilot_v2/B3-corrupted-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "B3-T-hough-v2": {
+      "path": "results/predictions/pilot_v2/B3-T-hough-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "K2-oracle-v2": {
+      "path": "results/predictions/pilot_v2/K2-oracle-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "K2-hough-v2": {
+      "path": "results/predictions/pilot_v2/K2-hough-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 40,
+      "total_rows": 40,
+      "missing_count": 0,
+      "missing_sample": [],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 40,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 40
+      }
+    },
+    "K2-corrupted-v2": {
+      "path": "results/predictions/pilot_v2/K2-corrupted-v2.jsonl",
+      "expected_unique": 40,
+      "present_unique": 3,
+      "total_rows": 3,
+      "missing_count": 37,
+      "missing_sample": [
+        [
+          "K2-corrupted-v2",
+          "N06.900_E26.000_r00_c00",
+          "morphology"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N06.900_W46.000_r03_c11",
+          "count"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N06.900_W46.000_r03_c11",
+          "location"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N06.900_W46.000_r03_c11",
+          "morphology"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N06.900_W46.000_r03_c11",
+          "size"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N17.700_E170.000_r04_c01",
+          "count"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N17.700_E170.000_r04_c01",
+          "location"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N17.700_E170.000_r04_c01",
+          "morphology"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N17.700_E170.000_r04_c01",
+          "size"
+        ],
+        [
+          "K2-corrupted-v2",
+          "N25.800_E44.000_r01_c06",
+          "count"
+        ]
+      ],
+      "unexpected_count": 0,
+      "duplicate_attempt_count": 0,
+      "retried_count": 0,
+      "ok_count": 3,
+      "failed_count": 0,
+      "final_status_counts": {
+        "ok": 3
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-09T09:09:30.926502+00:00"
+}

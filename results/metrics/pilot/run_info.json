@@ -1,0 +1,25 @@
+{
+  "reference": "results/geometry/pilot/oracle.json",
+  "reference_sha256": "b6815d36275d72aa20347b9d61a7e53bcc6dc085101a9ad46b7ad1d45507cff8",
+  "records": {
+    "results/predictions/pilot/B0-v1.jsonl": "e9b90bb8b2ca2ecc8a7f1f78e53b7a85c8c09b4a6ced5d6f7d5f3e2270599d27",
+    "results/predictions/pilot/B1-corrupted-v1.jsonl": "66aabd89a8b8b1f81ce58a10ac270318d3086352894238c5a464ca51b00c0ae8",
+    "results/predictions/pilot/B1-hough-v1.jsonl": "dc477902e2bf5061328537c813f573b4be4157612c5fc0d10d8f7a82ffa7e357",
+    "results/predictions/pilot/B1-oracle-v1.jsonl": "c58e50e8255d8dcb63083252f68d0a34c0b8dc9e19fd2e81776cb5a4baead071",
+    "results/predictions/pilot/B2-corrupted-v1.jsonl": "7297a9d022e4c04209a814056b921d1b05a280d8ae3d37616db94b9c0ce1c6f8",
+    "results/predictions/pilot/B2-hough-v1.jsonl": "2ed2cc58f1c8e5950f0077d01469078e31ca7d859caa678e4a64bf77cabb073a",
+    "results/predictions/pilot/B2-oracle-v1.jsonl": "cd67171a333a63e7b68fb7df05a628ab723536e174c31111efa9a73fe689293e",
+    "results/predictions/pilot/B3-T-hough-v1.jsonl": "9b6b1de217a7ba410189a940d566a0561487490c37bb51c2fd4a88353136bbc7",
+    "results/predictions/pilot/B3-corrupted-v1.jsonl": "2c1ca7219053de1e94c447d110abf34d81f8e166c96a8d8c3db582abbbeeb87b",
+    "results/predictions/pilot/B3-hough-v1.jsonl": "c25f50ae0adb3624dc45495d062377f023a79ce77b48c53b5ca29d5a8e6f5f48",
+    "results/predictions/pilot/B3-oracle-v1.jsonl": "f614b30507aff32c156a745068fa9a281fd8e97d2a776083ea008d277a054197",
+    "results/predictions/pilot/K2-corrupted-v1.jsonl": "2aa2f17d0ddc96e4473e9aa7ac6f2daaee745118537be3f5498643034e01ba70",
+    "results/predictions/pilot/K2-hough-v1.jsonl": "4c227bc1621c342c5ee32760a003d7a298e4de9914bb648ba85c03b1d83d9f35",
+    "results/predictions/pilot/K2-oracle-v1.jsonl": "945f4017cf5695551d702a41eba2d2b3e8ed1ccd1838d0357ff82acb523b3ce6"
+  },
+  "geometry": {
+    "hough": "results/geometry/pilot/hough.json",
+    "corrupted": "results/geometry/pilot/corrupted.json"
+  },
+  "skipped_tests": []
+}

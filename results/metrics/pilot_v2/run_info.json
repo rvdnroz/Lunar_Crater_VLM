@@ -1,0 +1,25 @@
+{
+  "reference": "results/geometry/pilot/oracle.json",
+  "reference_sha256": "b6815d36275d72aa20347b9d61a7e53bcc6dc085101a9ad46b7ad1d45507cff8",
+  "records": {
+    "results/predictions/pilot_v2/B0-v2.jsonl": "ea0c75597099c839e37744bd8121928e6237bb1e0c9fbc90757f594e0fb7fac1",
+    "results/predictions/pilot_v2/B1-corrupted-v2.jsonl": "096e881b2b69e98ca052be1622a7a7e29af2bfb71aedda687811a2474e274e88",
+    "results/predictions/pilot_v2/B1-hough-v2.jsonl": "08da83709f3510562156b1d5486475ac7411883f7c52ce3b66ac29f40c34d466",
+    "results/predictions/pilot_v2/B1-oracle-v2.jsonl": "4d19d52e0e9529ee6502e921d5ca5abfe7bcbd1fe0ef30146510850d1ac79546",
+    "results/predictions/pilot_v2/B2-corrupted-v2.jsonl": "5d2d5dbe98e09124239285e596bc426e725d7678b02003af787c58bf138f35cf",
+    "results/predictions/pilot_v2/B2-hough-v2.jsonl": "8dc521e187796032bf9e1de9f75a98b8adc78d7bdea7dd4b01179965a6bbd2bc",
+    "results/predictions/pilot_v2/B2-oracle-v2.jsonl": "ae129311997bdb25c43bdad40ae943d88653ab4435da070e688823388322da01",
+    "results/predictions/pilot_v2/B3-T-hough-v2.jsonl": "440ecafde4c23dea04a335b346811e99c129e438f91c5fea48b07663c9d49cf7",
+    "results/predictions/pilot_v2/B3-corrupted-v2.jsonl": "d3b3237da1964333dfc2963b3baeb213b83a85f40c2767d3a415b8931a435748",
+    "results/predictions/pilot_v2/B3-hough-v2.jsonl": "aa05b6a56bb10721b5d9485983498e9ead20c4f5593b4fe5bbfae00039f73536",
+    "results/predictions/pilot_v2/B3-oracle-v2.jsonl": "8821edd200ecf9c42c164e3044cf7324793cb32e73d3250572b9d95509c48009",
+    "results/predictions/pilot_v2/K2-corrupted-v2.jsonl": "f8627f9f8c63b16463f5eb6c1c74f231c699515b6200cbae188be4a2ca430243",
+    "results/predictions/pilot_v2/K2-hough-v2.jsonl": "8e1fc99dd496acbed7b832d01ca322f5f8adc0e84874e1ef31cc687cc00f33d4",
+    "results/predictions/pilot_v2/K2-oracle-v2.jsonl": "bfc9abb6436d10cd6be792631e92243cf0fe79ca216517649c990f3fea152fb5"
+  },
+  "geometry": {
+    "hough": "results/geometry/pilot/hough.json",
+    "corrupted": "results/geometry/pilot/corrupted.json"
+  },
+  "skipped_tests": []
+}
