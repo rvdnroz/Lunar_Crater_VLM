@@ -1,0 +1,3 @@
+Aday sayısı: 0
+Normalize koordinatlar: x = x_px / genişlik, y = y_px / yükseklik, r = r_px / genişlik.
+Orijin sol üst köşedir.

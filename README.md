@@ -283,6 +283,37 @@ python app.py
 
 Bu komutlar şimdilik hedef kullanım biçimidir, çalıştığı test edilmiş komutlar değildir.
 
+### VLM deneyine taşınan geometri profili
+
+VLM deneylerinin ana geometri girdisi, görünen yay taramasını kullanan **`large_arc`** profilidir. [Ayar dosyası](configs/detector_large_pilot.yaml), [hazır pilot girdileri](results/large_pilot/inputs/) ve [150 test görüntüsü için aday kayıtları](results/final_detector/test/large_arc.json) kullanılabilir. İkinci büyük aday ekleyen `final` profili, sonraki karşılaştırmaların yeniden üretilebilmesi için [ayarlarıyla](configs/detector_final.yaml) ve [test kayıtlarıyla](results/final_detector/test/final.json) depoda tutulur.
+
+### Görüntü işleme denemeleri ve seçim gerekçeleri
+
+Pilot ayarları aynı 10 görüntüdeki 78 kesin referans kraterle geliştirildi. Eşleştirme bire bir yapıldı ve daire IoU ≥ 0,5 kullanıldı. Pilot tablosundaki doğru ve yanlış aday sayıları bu eşleştirmeye göredir.
+
+| Deneme | Doğru / yanlış aday | Pilot mikro F1 | Bulgular ve sonraki karar |
+| --- | ---: | ---: | --- |
+| Özgün Hough `balanced` | 6 / 45 | 0,093 | 44 küçük referanstan yalnızca biri eşleşti. Algılama çözünürlüğü ve ön işleme yeniden denendi. [V2 raporu](results/pilot_v2/README.md) |
+| Hough V2, 3× algılama ve Canny öncesi kapanış | 12 / 33 | 0,195 | Tek yarıçap aralığı pilotta en iyi V2 sonucunu verdi. Kenar eşiğini gevşetmek doğru aday sayısını artırmadan sekiz yanlış aday ekledi. [V2 raporu](results/pilot_v2/README.md) |
+| Hough V3, geniş aday havuzu ve radyal Sobel filtresi | 14 / 35 | 0,220 | Daha düşük dairesellik eşiği ve radyal destek filtresi eşleşmeyi artırdı. Filtreler kapalıyken 127 adayın kapsadığı referans sayısı 16’da kaldı. Bu bulgu aday üretimini incelemeyi gerektirdi. [V3 raporu](results/pilot_v3/README.md) |
+| Hough V4, yarıçapa göre radyal destek | 15 / 21 | 0,263 | Yanlış aday sayısı düştü, sayım MAE’si V3’e göre 4,1’den 5,4’e yükseldi. Kaçırılan 63 kraterin 60’ı için ham havuzda IoU ≥ 0,5 aday bulunmadı. Üçü radyal filtrede elendi. Bu ölçüm, ek bir aday üreticisi denemeye gerekçe oluşturdu. [Aşama teşhisi](results/ring_pilot/README.md) |
+| Hough + halka taraması, sıkı | 27 / 39 | 0,375 | Özgün çözünürlükteki halka taraması V4’e göre 12 krater daha buldu. Geniş halka profili 33 doğru ve 56 yanlış aday verdi. Her iki profilde de yanlış adayları azaltmak için bir sonraki turda kontrast kontrolü denendi. [Halka taraması raporu](results/ring_pilot/README.md) |
+| İç/dış yönlü kontrast kontrolü | 26 / 8 | 0,464 | 1,5 oran eşiği 39 yanlış adayı sekize indirdi ve 27 doğru eşleşmenin 26’sını korudu. Daha sıkı 2,0 eşiği dört yanlış adayla birlikte doğru eşleşmeleri 22’ye düşürdü. Kalan 52 kaçırma nedeniyle kapsama odaklanan ek tarama denendi. [Kesinlik raporu](results/precision_pilot/README.md) |
+| Tüm yarıçap aralığında ek tarama | 36 / 27 | 0,511 | Mevcut adaylar korunarak 10 doğru eşleşme eklendi. Geniş sürüm 42 doğru ve 46 yanlış aday üretti. Seçilen dar sürüm dört büyük referansın tamamını kaçırdığı için büyük kraterlere yönelik geçiş denendi. [Duyarlılık raporu](results/recall_pilot/README.md) |
+| Görünen yay taraması, `large_arc` | 39 / 31 | 0,527 | Büyük halkalarda görünen yay üzerinden puanlama, sınırda kesilen iki referans dahil dört büyük kraterin üçünü buldu. Bu profil VLM deneyine taşındı. [Görünen yay raporu](results/large_pilot/README.md) |
+| İkinci büyük aday, `final` | 40 / 32 | 0,533 | İlk büyük aday sınırda kesildiğinde, kuvvetli iç kontrastı olan ve tamamı görüntü içinde kalan ikinci bir adaya izin verildi. Pilotta dört büyük kraterin tamamı bulundu. Ayrılmış testte ek yanlış adayların sayısı ek doğru eşleşmeleri aştığı için bu sürüm VLM deneyinin ana profili olarak seçilmedi. [Son deneme raporu](results/final_detector/README.md) |
+
+### Ayrılmış test ve son profilin seçilmeme gerekçesi
+
+`large_arc` ve `final` ayarları, 150 ayrılmış test görüntüsü ve 2.664 Roboflow referans krateri üzerinde çalıştırılmadan önce sabitlendi. Pilot ve test mikro F1 skorları farklı görüntülerden hesaplandığı için profil değişikliğinin etkisi aşağıdaki aynı test kümesi karşılaştırmasıyla değerlendirilir.
+
+| Profil | Doğru aday | Yanlış aday | Büyük krater (yarıçap >16 px) | Mikro F1 | Sayım MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`large_arc`, VLM için seçilen** | 407 | 611 | 58/725 | 0,2211 | 11,05 |
+| `final`, karşılaştırma profili | 418 | 641 | 68/725 | 0,2246 | 10,78 |
+
+`final`, 11 ek doğru eşleşme ve 30 ek yanlış aday üretti. Büyük krater eşleşmeleri 58’den 68’e, genel duyarlılık %15,3’ten %15,7’ye çıktı. Kesinlik %40,0’dan %39,5’e düştü. VLM’ye daha az yanlış konum ipucu vermek önceliklendirildiği için `large_arc` ile devam edildi. Bu seçim, dedektör düzeyinde ölçülen aday sayıları ve kesinliğe dayanır. Profillerin VLM yanıtları üzerindeki etkisi henüz ölçülmedi. [Ayrılmış test metrikleri](results/final_detector/test/comparison.csv)
+
 ## 6. Ortak veri sözleşmesi
 
 Örnek geometri kaydı (temsili):

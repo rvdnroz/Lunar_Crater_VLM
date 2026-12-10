@@ -1,0 +1,289 @@
+{
+  "image_id": "N17.700_E170.000_r04_c01",
+  "geometry_source": "hough",
+  "source_size_px": [
+    224,
+    224
+  ],
+  "mosaic_size_px": [
+    896,
+    672
+  ],
+  "coordinate_convention": "pixel edges; boxes are half-open; add 0.5 to geometry x/y for pixel edges",
+  "candidate_count": 7,
+  "displayed_candidate_count": 3,
+  "settings": {
+    "tile_size_px": 224,
+    "max_candidates": 3,
+    "crop_radius_multipliers": [
+      1.5,
+      3.0
+    ]
+  },
+  "overview": {
+    "source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "visible_source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "mosaic_box_xyxy": [
+      0,
+      112,
+      448,
+      560
+    ],
+    "source_to_mosaic": [
+      2.0,
+      0,
+      0.0,
+      0,
+      2.0,
+      112.0
+    ],
+    "mosaic_to_source": [
+      0.5,
+      0,
+      -0.0,
+      0,
+      0.5,
+      -56.0
+    ]
+  },
+  "crops": [
+    {
+      "candidate_id": 4,
+      "radius_multiplier": 1.5,
+      "source_box_xyxy": [
+        18.5,
+        200.5,
+        48.5,
+        230.5
+      ],
+      "visible_source_box_xyxy": [
+        18.5,
+        200.5,
+        48.5,
+        224
+      ],
+      "mosaic_box_xyxy": [
+        448,
+        0,
+        672,
+        224
+      ],
+      "source_to_mosaic": [
+        7.466666666666667,
+        0,
+        309.8666666666667,
+        0,
+        7.466666666666667,
+        -1497.0666666666666
+      ],
+      "mosaic_to_source": [
+        0.13392857142857142,
+        0,
+        -41.5,
+        0,
+        0.13392857142857142,
+        200.5
+      ]
+    },
+    {
+      "candidate_id": 4,
+      "radius_multiplier": 3.0,
+      "source_box_xyxy": [
+        3.5,
+        185.5,
+        63.5,
+        245.5
+      ],
+      "visible_source_box_xyxy": [
+        3.5,
+        185.5,
+        63.5,
+        224
+      ],
+      "mosaic_box_xyxy": [
+        672,
+        0,
+        896,
+        224
+      ],
+      "source_to_mosaic": [
+        3.7333333333333334,
+        0,
+        658.9333333333333,
+        0,
+        3.7333333333333334,
+        -692.5333333333333
+      ],
+      "mosaic_to_source": [
+        0.26785714285714285,
+        0,
+        -176.49999999999997,
+        0,
+        0.26785714285714285,
+        185.5
+      ]
+    },
+    {
+      "candidate_id": 3,
+      "radius_multiplier": 1.5,
+      "source_box_xyxy": [
+        146.0,
+        37.0,
+        167.0,
+        58.0
+      ],
+      "visible_source_box_xyxy": [
+        146.0,
+        37.0,
+        167.0,
+        58.0
+      ],
+      "mosaic_box_xyxy": [
+        448,
+        224,
+        672,
+        448
+      ],
+      "source_to_mosaic": [
+        10.666666666666666,
+        0,
+        -1109.3333333333333,
+        0,
+        10.666666666666666,
+        -170.66666666666663
+      ],
+      "mosaic_to_source": [
+        0.09375,
+        0,
+        104.0,
+        0,
+        0.09375,
+        15.999999999999996
+      ]
+    },
+    {
+      "candidate_id": 3,
+      "radius_multiplier": 3.0,
+      "source_box_xyxy": [
+        135.5,
+        26.5,
+        177.5,
+        68.5
+      ],
+      "visible_source_box_xyxy": [
+        135.5,
+        26.5,
+        177.5,
+        68.5
+      ],
+      "mosaic_box_xyxy": [
+        672,
+        224,
+        896,
+        448
+      ],
+      "source_to_mosaic": [
+        5.333333333333333,
+        0,
+        -50.66666666666663,
+        0,
+        5.333333333333333,
+        82.66666666666669
+      ],
+      "mosaic_to_source": [
+        0.1875,
+        0,
+        9.499999999999993,
+        0,
+        0.1875,
+        -15.500000000000004
+      ]
+    },
+    {
+      "candidate_id": 6,
+      "radius_multiplier": 1.5,
+      "source_box_xyxy": [
+        197.0,
+        68.0,
+        218.0,
+        89.0
+      ],
+      "visible_source_box_xyxy": [
+        197.0,
+        68.0,
+        218.0,
+        89.0
+      ],
+      "mosaic_box_xyxy": [
+        448,
+        448,
+        672,
+        672
+      ],
+      "source_to_mosaic": [
+        10.666666666666666,
+        0,
+        -1653.333333333333,
+        0,
+        10.666666666666666,
+        -277.33333333333326
+      ],
+      "mosaic_to_source": [
+        0.09375,
+        0,
+        154.99999999999997,
+        0,
+        0.09375,
+        25.999999999999993
+      ]
+    },
+    {
+      "candidate_id": 6,
+      "radius_multiplier": 3.0,
+      "source_box_xyxy": [
+        186.5,
+        57.5,
+        228.5,
+        99.5
+      ],
+      "visible_source_box_xyxy": [
+        186.5,
+        57.5,
+        224,
+        99.5
+      ],
+      "mosaic_box_xyxy": [
+        672,
+        448,
+        896,
+        672
+      ],
+      "source_to_mosaic": [
+        5.333333333333333,
+        0,
+        -322.66666666666663,
+        0,
+        5.333333333333333,
+        141.33333333333337
+      ],
+      "mosaic_to_source": [
+        0.1875,
+        0,
+        60.49999999999999,
+        0,
+        0.1875,
+        -26.500000000000007
+      ]
+    }
+  ]
+}
