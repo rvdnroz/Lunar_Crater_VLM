@@ -157,3 +157,11 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 
 - `data/ek_veri/`: 767 el etiketli, 3.000 Robbins görüntüsü, 80 etiketsiz görüntü. Kaynak ve lisans: `docs/DIS_VERI_KAYNAKLARI.md`.
 - Dedektör betikleri artık bu klasörü okur.
+
+## 2026-12-11 — v3.1 pilotu: kapı geçilmedi, test koşulmadı
+
+- Kod ve ayarlar: commit `52ed061`. Kayıtlar: `results/predictions/pilot_v31/`.
+- 560/560 kayıt, ayrıştırma hatası 0.
+- En yoğun pilot görüntüsü (29 krater), B2-oracle: 68 öğe yazıldı, 13'ü farklı, liste kapanmadı.
+- test_v3 teşhisi: B2/B3/K2-oracle'da kesilen 178 konum cevabının 175'i tekrar döngüsü. Önceki "token sınırı" açıklaması yanlıştı.
+- Karar: asıl sonuç v3.

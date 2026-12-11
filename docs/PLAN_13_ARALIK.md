@@ -2,7 +2,7 @@
 
 **Güncelleme:** 2026-12-11 · **Teslim:** 2026-12-13 · **Dal:** `AI`
 
-**Amaç:** Yarıda kesilen LLaVA cevaplarını düzeltip testi yeniden koşmak, sonuçları öneride tanımlandığı biçimde raporlamak ve makale taslağını bitirmek.
+**Amaç:** Sonuçları öneride tanımlandığı biçimde raporlamak ve makale taslağını bitirmek. v3.1 testi yapılmadı (pilot kapısı geçilemedi); asıl sonuç v3'tür.
 
 **Ana mesaj (taslak):** Geometri vermek konum skorunu artırıyor, ancak kontrol koşulları (K1, K2) bu artışın büyük oranda verilen geometrinin kopyalanmasından geldiğini gösteriyor.
 
@@ -33,7 +33,7 @@
 
 ### Bilinen sorunlar
 
-1. **Kesilen cevaplar.** Doğru geometri verilen LLaVA konum cevaplarının 150'de 56–63'ü yarıda kesildi. B2/B3/K2-oracle skorları bu yüzden olduğundan düşük.
+1. **Tekrar döngüsü.** Doğru geometri verilen LLaVA konum cevaplarının 150'de 56–63'ü yarıda kesildi. Kesilen 178 cevabın 175'inde model aynı kraterleri tekrar tekrar yazıyor (ortanca: verilen 21, farklı yazılan 10). Neden token sınırı değil, model davranışıdır. v3.1 pilotu (sınır 2048) bunu düzeltmedi.
 2. **İlk Hough profili zayıf.** v3'te kullanılan `results/geometry/hough.json`, `balanced` profilinden üretildi (test F1 0,084).
 3. **124 basamaklı sayım.** v3 B0'da tek bir yanıt sayım ortalamasını bozuyor. Duyarlılık analizi: `results/metrics/test_v3_duyarlilik/`.
 4. **Etiket tutarlılığı %41** (hedef %80).
@@ -49,10 +49,10 @@ Roller README'deki dağılımla aynıdır.
 
 | # | İş | Bitti ölçütü | Ne zaman |
 |---|---|---|---|
-| 3.1 | v3.1 ayar dosyaları: konum token sınırı 768 → 2048, geometri metni 3 ondalık. **Ayrı dosyalar** (`configs/model_v31.yaml`, `configs/experiments_v31.yaml`, `large_arc` yolları). Eski ayarlar değişmez. | Testler geçiyor | 11 Aralık |
-| 3.2 | Pilot (10 görüntü) | Ayrıştırma ≥ %95; en yoğun pilot görüntüsünde B2-oracle listesi tam | 11 Aralık |
-| 3.3 | Ayarları dondur, commit kimliğini `PROGRESS.md`'ye yaz | Commit var | 11 Aralık |
-| 3.4 | Test, 14 koşul. Çıktı: **`results/predictions/test_v31/`** (eski klasörlerin üzerine yazılmaz). Öncelik: P1 = B0, B2-hough, B3-hough, B3-oracle, B3-corrupted; P2 = K2 (3 koşul); P3 = kalanlar | Her koşul 600/600, eksik ve kopya yok | 11–12 Aralık gecesi |
+| 3.1 | v3.1 ayar dosyaları: konum token sınırı 768 → 2048, geometri metni 3 ondalık. **Ayrı dosyalar** (`configs/model_v31.yaml`, `configs/experiments_v31.yaml`, `large_arc` yolları). Eski ayarlar değişmez. | Testler geçiyor | ✅ Bitti |
+| 3.2 | Pilot (10 görüntü) | Ayrıştırma ≥ %95; en yoğun pilot görüntüsünde B2-oracle listesi tam | ❌ Kapı geçilmedi |
+| 3.3 | Ayarları dondur, commit kimliğini `PROGRESS.md`'ye yaz | Commit var | — İptal |
+| 3.4 | Test, 14 koşul. Çıktı: **`results/predictions/test_v31/`** (eski klasörlerin üzerine yazılmaz). Öncelik: P1 = B0, B2-hough, B3-hough, B3-oracle, B3-corrupted; P2 = K2 (3 koşul); P3 = kalanlar | Her koşul 600/600, eksik ve kopya yok | — İptal |
 | 3.5 | Gradio arayüzünü gerçek modelle bir kez çalıştırıp ekran görüntüsü al | Görüntü `docs/` altında | 12 Aralık |
 
 ### Öğrenci 1 — veri, metrik, istatistik ve metin
@@ -60,7 +60,7 @@ Roller README'deki dağılımla aynıdır.
 | # | İş | Bitti ölçütü | Ne zaman |
 |---|---|---|---|
 | 1.1 | Sayım satırlarındaki 1,0 hatasını düzelt | Testler geçiyor | 11 Aralık |
-| 1.2 | v3.1 değerlendirmesi, 9 doğrulayıcı test, grafikler, yumuşak eşleşme | `results/metrics/test_v31/` | 12 Aralık |
+| 1.2 | v3 üzerinde grafik ve tabloların son kontrolü (v3.1 yok) | Makaledeki sayılar tablolarla aynı | 12 Aralık |
 | 1.3 | 30 morfoloji cevabını elle puanla (`puanlama.html`, hakem puanları görülmeden) | `human_scores.csv`, kappa hesaplandı | 12 Aralık |
 | 1.4 | `docs/EXPERIMENT_PROTOCOL.md` K9 sapma kaydı (aşağıdaki liste) | Eklendi | 12 Aralık |
 | 1.5 | Makale: giriş, yöntem, veri | Taslak | 12 Aralık |
@@ -88,7 +88,7 @@ Roller README'deki dağılımla aynıdır.
 1. LLaVA-LE ağırlıkları yayımlanmadı; temel `llava-hf/llava-1.5-13b-hf` (4 bit NF4) kullanıldı (İP2 B planı). LLaVA-LE'ye özgü iddialar ve hakem skoru karşılaştırması geri çekildi.
 2. Öneri §2.10 ve §3.3'teki "ağırlıklar açık" ifadesi yanlış çıktı.
 3. `large_arc` / `final` profil seçimi test sonuçlarına bakılarak yapıldı.
-4. **v3.1, test sonuçları görüldükten sonra yapılan bir hata düzeltmesidir** (kesilen cevaplar). v3 sonuçları da raporda kalır.
+4. v3.1 (token sınırı 2048, 3 ondalıklı geometri) yalnız pilotta denendi. Ayrıştırma hatası 0/560, ancak en yoğun görüntüde liste tekrar döngüsüne girdi; test koşulmadı.
 5. Test kümesi v1 prompt'larıyla da çalıştırılmıştı; o kayıtlar analizde kullanılmadı.
 6. Etiketleme Roboflow'da kutu ile yapıldı (öneride CVAT/LabelMe).
 7. Çıkarım RTX 5090'da yapıldı (öneride 8 GB dizüstü). LLaVA tepe VRAM 9,5 GB.
