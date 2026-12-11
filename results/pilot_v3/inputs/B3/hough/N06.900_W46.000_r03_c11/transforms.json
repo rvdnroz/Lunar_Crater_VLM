@@ -1,0 +1,60 @@
+{
+  "image_id": "N06.900_W46.000_r03_c11",
+  "geometry_source": "hough",
+  "source_size_px": [
+    224,
+    224
+  ],
+  "mosaic_size_px": [
+    896,
+    672
+  ],
+  "coordinate_convention": "pixel edges; boxes are half-open; add 0.5 to geometry x/y for pixel edges",
+  "candidate_count": 0,
+  "displayed_candidate_count": 0,
+  "settings": {
+    "tile_size_px": 224,
+    "max_candidates": 3,
+    "crop_radius_multipliers": [
+      1.5,
+      3.0
+    ]
+  },
+  "overview": {
+    "source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "visible_source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "mosaic_box_xyxy": [
+      0,
+      112,
+      448,
+      560
+    ],
+    "source_to_mosaic": [
+      2.0,
+      0,
+      0.0,
+      0,
+      2.0,
+      112.0
+    ],
+    "mosaic_to_source": [
+      0.5,
+      0,
+      -0.0,
+      0,
+      0.5,
+      -56.0
+    ]
+  },
+  "crops": []
+}

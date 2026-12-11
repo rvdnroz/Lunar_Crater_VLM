@@ -1,0 +1,137 @@
+{
+  "image_id": "S03.900_W01.000_r03_c02",
+  "geometry_source": "oracle",
+  "source_size_px": [
+    224,
+    224
+  ],
+  "mosaic_size_px": [
+    896,
+    672
+  ],
+  "coordinate_convention": "pixel edges; boxes are half-open; add 0.5 to geometry x/y for pixel edges",
+  "candidate_count": 1,
+  "displayed_candidate_count": 1,
+  "settings": {
+    "tile_size_px": 224,
+    "max_candidates": 3,
+    "crop_radius_multipliers": [
+      1.5,
+      3.0
+    ]
+  },
+  "overview": {
+    "source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "visible_source_box_xyxy": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "mosaic_box_xyxy": [
+      0,
+      112,
+      448,
+      560
+    ],
+    "source_to_mosaic": [
+      2.0,
+      0,
+      0.0,
+      0,
+      2.0,
+      112.0
+    ],
+    "mosaic_to_source": [
+      0.5,
+      0,
+      -0.0,
+      0,
+      0.5,
+      -56.0
+    ]
+  },
+  "crops": [
+    {
+      "candidate_id": 1,
+      "radius_multiplier": 1.5,
+      "source_box_xyxy": [
+        149.84969249548857,
+        39.45907665820117,
+        172.17318131375686,
+        61.78256547646944
+      ],
+      "visible_source_box_xyxy": [
+        149.84969249548857,
+        39.45907665820117,
+        172.17318131375686,
+        61.78256547646944
+      ],
+      "mosaic_box_xyxy": [
+        448,
+        0,
+        672,
+        224
+      ],
+      "source_to_mosaic": [
+        10.034273845972095,
+        0,
+        -1055.6328502344418,
+        0,
+        10.034273845972102,
+        -395.9431808975962
+      ],
+      "mosaic_to_source": [
+        0.09965843222441201,
+        0,
+        105.20271485895198,
+        0,
+        0.09965843222441194,
+        39.45907665820117
+      ]
+    },
+    {
+      "candidate_id": 1,
+      "radius_multiplier": 3.0,
+      "source_box_xyxy": [
+        138.68794808635445,
+        28.297332249067036,
+        183.33492572289097,
+        72.94430988560357
+      ],
+      "visible_source_box_xyxy": [
+        138.68794808635445,
+        28.297332249067036,
+        183.33492572289097,
+        72.94430988560357
+      ],
+      "mosaic_box_xyxy": [
+        672,
+        0,
+        896,
+        224
+      ],
+      "source_to_mosaic": [
+        5.017136922986054,
+        0,
+        -23.81642511722191,
+        0,
+        5.017136922986053,
+        -141.9715904487982
+      ],
+      "mosaic_to_source": [
+        0.19931686444882377,
+        0,
+        4.747015176744881,
+        0,
+        0.1993168644488238,
+        28.297332249067036
+      ]
+    }
+  ]
+}

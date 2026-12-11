@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "opencv_version": "4.13.0",
+  "hough": {
+    "dp": 1,
+    "min_distance_px": 4,
+    "min_radius_px": 4,
+    "max_radius_px": 55,
+    "edge_tolerance_px": 1.5,
+    "min_edge_confidence": 0.8,
+    "duplicate_iou": 0.5,
+    "gradient_threshold": 80,
+    "circle_quality": 0.6,
+    "radius_bands_px": [],
+    "min_radial_support": 0.85,
+    "large_radius_radial_support": [
+      10,
+      0.81
+    ],
+    "ring": null,
+    "min_interior_contrast_ratio": 0,
+    "recovery_ring": null
+  },
+  "preprocessing": {
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid_size": 8,
+    "gaussian_kernel_size": 5,
+    "gaussian_sigma": 0,
+    "canny_low": 40,
+    "canny_high": 100,
+    "morphology_kernel_size": 3,
+    "morphology_stage": "before_canny",
+    "detection_scale": 3
+  },
+  "records": [
+    {
+      "image_id": "N06.900_E26.000_r00_c00",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 1,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.6488095238095237,
+          "y": 0.08630952380952382,
+          "r": 0.03270751521700905,
+          "edge_confidence": 0.8723404255319149,
+          "nearest_neighbor_distance_px": null
+        }
+      ]
+    },
+    {
+      "image_id": "N06.900_W46.000_r03_c11",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 1,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.16666666666666666,
+          "y": 0.36309523809523814,
+          "r": 0.0233167793069567,
+          "edge_confidence": 0.8181818181818182,
+          "nearest_neighbor_distance_px": null
+        }
+      ]
+    },
+    {
+      "image_id": "N17.700_E170.000_r04_c01",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 4,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.4479166666666667,
+          "y": 0.23958333333333331,
+          "r": 0.024989440327598932,
+          "edge_confidence": 0.9722222222222222,
+          "nearest_neighbor_distance_px": 55.90169943749472
+        },
+        {
+          "id": 2,
+          "x": 0.6711309523809523,
+          "y": 0.3511904761904762,
+          "r": 0.027898955912817092,
+          "edge_confidence": 0.95,
+          "nearest_neighbor_distance_px": 31.839877163358814
+        },
+        {
+          "id": 3,
+          "x": 0.71875,
+          "y": 0.4851190476190476,
+          "r": 0.027019404229663667,
+          "edge_confidence": 0.9487179487179487,
+          "nearest_neighbor_distance_px": 31.839877163358814
+        },
+        {
+          "id": 4,
+          "x": 0.07291666666666667,
+          "y": 0.8660714285714286,
+          "r": 0.02949914194288708,
+          "edge_confidence": 0.8571428571428571,
+          "nearest_neighbor_distance_px": 163.55257394625266
+        }
+      ]
+    },
+    {
+      "image_id": "N25.800_E44.000_r01_c06",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 6,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.2157738095238095,
+          "y": 0.6056547619047619,
+          "r": 0.03271219843909854,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 32.069369255481845
+        },
+        {
+          "id": 2,
+          "x": 0.3139880952380953,
+          "y": 0.5014880952380952,
+          "r": 0.028076529502868652,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 32.069369255481845
+        },
+        {
+          "id": 3,
+          "x": 0.15029761904761904,
+          "y": 0.39732142857142855,
+          "r": 0.026885816029139926,
+          "edge_confidence": 0.9736842105263158,
+          "nearest_neighbor_distance_px": 43.46134936801767
+        },
+        {
+          "id": 4,
+          "x": 0.6413690476190476,
+          "y": 0.20535714285714285,
+          "r": 0.024251781758807954,
+          "edge_confidence": 0.9714285714285714,
+          "nearest_neighbor_distance_px": 98.88320832623144
+        },
+        {
+          "id": 5,
+          "x": 0.05654761904761905,
+          "y": 0.706845238095238,
+          "r": 0.025131642818450928,
+          "edge_confidence": 0.9166666666666666,
+          "nearest_neighbor_distance_px": 42.259778618550385
+        },
+        {
+          "id": 6,
+          "x": 0.3794642857142857,
+          "y": 0.8258928571428571,
+          "r": 0.029853409244900656,
+          "edge_confidence": 0.9069767441860465,
+          "nearest_neighbor_distance_px": 61.46724511658403
+        }
+      ]
+    },
+    {
+      "image_id": "N31.200_E152.000_r01_c09",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 6,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.8422619047619048,
+          "y": 0.8244047619047619,
+          "r": 0.029854842594691684,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 70.46827497376232
+        },
+        {
+          "id": 2,
+          "x": 0.7514880952380951,
+          "y": 0.06994047619047619,
+          "r": 0.03841390780040196,
+          "edge_confidence": 0.9818181818181818,
+          "nearest_neighbor_distance_px": 69.12870444162668
+        },
+        {
+          "id": 3,
+          "x": 0.9672619047619048,
+          "y": 0.5357142857142857,
+          "r": 0.02516535066422962,
+          "edge_confidence": 0.9722222222222222,
+          "nearest_neighbor_distance_px": 70.46827497376232
+        },
+        {
+          "id": 4,
+          "x": 0.543154761904762,
+          "y": 0.2976190476190476,
+          "r": 0.030315121014912925,
+          "edge_confidence": 0.9302325581395349,
+          "nearest_neighbor_distance_px": 69.12870444162668
+        },
+        {
+          "id": 5,
+          "x": 0.38839285714285715,
+          "y": 0.7470238095238094,
+          "r": 0.03244499365488688,
+          "edge_confidence": 0.9130434782608695,
+          "nearest_neighbor_distance_px": 103.13367808604305
+        },
+        {
+          "id": 6,
+          "x": 0.14136904761904762,
+          "y": 0.04017857142857143,
+          "r": 0.02668785197394235,
+          "edge_confidence": 0.868421052631579,
+          "nearest_neighbor_distance_px": 106.8898706353621
+        }
+      ]
+    },
+    {
+      "image_id": "N31.200_E39.500_r03_c10",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 1,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.8913690476190476,
+          "y": 0.9181547619047619,
+          "r": 0.02158784724417187,
+          "edge_confidence": 0.967741935483871,
+          "nearest_neighbor_distance_px": null
+        }
+      ]
+    },
+    {
+      "image_id": "S01.200_E35.000_r04_c04",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 7,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.12202380952380953,
+          "y": 0.17857142857142858,
+          "r": 0.05048410097757976,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 84.65682357481751
+        },
+        {
+          "id": 2,
+          "x": 0.537202380952381,
+          "y": 0.49255952380952384,
+          "r": 0.02103196865036374,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 33.67326667979942
+        },
+        {
+          "id": 3,
+          "x": 0.5089285714285714,
+          "y": 0.1532738095238095,
+          "r": 0.023015483504249933,
+          "edge_confidence": 0.9696969696969697,
+          "nearest_neighbor_distance_px": 59.546433795633604
+        },
+        {
+          "id": 4,
+          "x": 0.26339285714285715,
+          "y": 0.5386904761904762,
+          "r": 0.0544596513112386,
+          "edge_confidence": 0.961038961038961,
+          "nearest_neighbor_distance_px": 37.600236405876196
+        },
+        {
+          "id": 5,
+          "x": 0.7559523809523808,
+          "y": 0.0550595238095238,
+          "r": 0.04526880809238979,
+          "edge_confidence": 0.953125,
+          "nearest_neighbor_distance_px": 59.546433795633604
+        },
+        {
+          "id": 6,
+          "x": 0.8883928571428571,
+          "y": 0.6473214285714286,
+          "r": 0.04012177671704974,
+          "edge_confidence": 0.9122807017543859,
+          "nearest_neighbor_distance_px": 85.96640170567929
+        },
+        {
+          "id": 7,
+          "x": 0.39732142857142855,
+          "y": 0.4375,
+          "r": 0.06493061497097924,
+          "edge_confidence": 0.8913043478260869,
+          "nearest_neighbor_distance_px": 33.67326667979942
+        }
+      ]
+    },
+    {
+      "image_id": "S03.900_E165.500_r00_c07",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 4,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.25744047619047616,
+          "y": 0.48214285714285715,
+          "r": 0.025660367239089238,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 62.62143757887105
+        },
+        {
+          "id": 2,
+          "x": 0.04613095238095238,
+          "y": 0.6651785714285714,
+          "r": 0.024406958194006057,
+          "edge_confidence": 0.9714285714285714,
+          "nearest_neighbor_distance_px": 62.62143757887105
+        },
+        {
+          "id": 3,
+          "x": 0.37351190476190477,
+          "y": 0.9702380952380951,
+          "r": 0.023181367488134475,
+          "edge_confidence": 0.9393939393939394,
+          "nearest_neighbor_distance_px": 100.23583302503262
+        },
+        {
+          "id": 4,
+          "x": 0.9434523809523808,
+          "y": 0.8601190476190476,
+          "r": 0.022874331190472556,
+          "edge_confidence": 0.9393939393939394,
+          "nearest_neighbor_distance_px": 130.0277748107004
+        }
+      ]
+    },
+    {
+      "image_id": "S03.900_W01.000_r03_c02",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 5,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.6220238095238094,
+          "y": 0.6964285714285714,
+          "r": 0.022508484976632253,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": 96.9839620189281
+        },
+        {
+          "id": 2,
+          "x": 0.05803571428571429,
+          "y": 0.2916666666666667,
+          "r": 0.03033343099412464,
+          "edge_confidence": 0.9534883720930233,
+          "nearest_neighbor_distance_px": 142.35245773158334
+        },
+        {
+          "id": 3,
+          "x": 0.706845238095238,
+          "y": 0.21726190476190474,
+          "r": 0.02629685401916504,
+          "edge_confidence": 0.9210526315789473,
+          "nearest_neighbor_distance_px": 109.0020387169178
+        },
+        {
+          "id": 4,
+          "x": 0.06845238095238095,
+          "y": 0.9270833333333333,
+          "r": 0.03239932798203968,
+          "edge_confidence": 0.8260869565217391,
+          "nearest_neighbor_distance_px": 49.16412422804977
+        },
+        {
+          "id": 5,
+          "x": 0.28422619047619047,
+          "y": 0.9672619047619048,
+          "r": 0.0281305540175665,
+          "edge_confidence": 0.825,
+          "nearest_neighbor_distance_px": 49.16412422804977
+        }
+      ]
+    },
+    {
+      "image_id": "S12.000_W46.000_r01_c00",
+      "width": 224,
+      "height": 224,
+      "geometry_source": "hough",
+      "crater_count": 1,
+      "craters": [
+        {
+          "id": 1,
+          "x": 0.3452380952380953,
+          "y": 0.7961309523809523,
+          "r": 0.025052998747144426,
+          "edge_confidence": 1.0,
+          "nearest_neighbor_distance_px": null
+        }
+      ]
+    }
+  ]
+}

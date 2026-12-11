@@ -1,4 +1,4 @@
-"""Pilot B1, B2, B3, B3-T girdilerini ve doğrudan K1 çıktılarını kaydeder."""
+"""Pilot B0–B3, B3-T girdilerini ve doğrudan K1 çıktılarını kaydeder."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 from experiments.conditions import build_condition_input, build_k1_outputs
 from src.dataset.annotation_utils import load_records
@@ -20,6 +21,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, default=Path("data/metadata/dataset_manifest.csv"))
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
     parser.add_argument("--geometry", type=Path, default=Path("results/geometry/pilot"))
+    parser.add_argument("--unfiltered-hough", type=Path, help="B2 için kenar eşiği uygulanmamış Hough kayıtları.")
     parser.add_argument("--out", type=Path, default=Path("results/vision_pilot"))
     args = parser.parse_args()
     settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -34,13 +36,23 @@ def main() -> None:
     for source, records in sources.items():
         if records.keys() != images.keys() or any(r["geometry_source"] != source for r in records.values()):
             parser.error(f"{source} kayıtları pilot manifestiyle uyuşmuyor.")
+    if args.unfiltered_hough is not None:
+        unfiltered = load_records(args.unfiltered_hough)
+        if unfiltered.keys() != images.keys() or any(r["geometry_source"] != "hough" for r in unfiltered.values()):
+            parser.error("Filtrelenmemiş Hough kayıtları pilot manifestiyle uyuşmuyor.")
+        sources["hough_unfiltered"] = unfiltered
 
+    extra_conditions = {"hough": ("B1", "B2", "B3", "B3-T"), "hough_unfiltered": ("B2",)}
     k1 = []
     input_count = 0
     for image_id, path in images.items():
         image = load_image(path, mode="RGB")
+        baseline = args.out / "B0" / image_id
+        baseline.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(image).save(baseline / "image.png")
+        input_count += 1
         for source, records in sources.items():
-            conditions = ("B1", "B2", "B3", "B3-T") if source == "hough" else ("B1", "B2", "B3")
+            conditions = extra_conditions.get(source, ("B1", "B2", "B3"))
             for condition in conditions:
                 inputs = build_condition_input(condition, image, records[image_id], mosaic_config)
                 directory = args.out / condition / source / image_id

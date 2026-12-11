@@ -1,5 +1,10 @@
 # İlerleme Kaydı
 
+## 2026-12-10 — Öğrenci 2
+
+- Aynı 10 görüntüde V2 pilot profili mikro F1'i 0,093'ten 0,195'e, küçük krater eşleşmesini 1/44'ten 9/44'e çıkardı. Sayım MAE'si 5,1'den 4,3'e düştü. Profil 3× algılama ölçeği, Canny öncesi kapanış ve 0,87 kenar desteği eşiği kullanıyor.
+- VLM karşılaştırması için 120 koşul girdisi ve 10 doğrudan K1 kaydı hazırlandı. Pilot ölçümleri, seçilen ayarlar ve yeniden üretim komutları [V2 pilot raporunda](../results/pilot_v2/README.md).
+
 ## 2026-12-09 — Öğrenci 3 (VLM v1 → v2 → v3) ve Ortak Kontroller
 
 - **Model kararı (§13 B-planı):** LLaVA-LE ağırlıklarına erişilemediği için temel `llava-hf/llava-1.5-13b-hf` (4-bit NF4, Colab GPU) modeli sabitlendi; `configs/model.yaml` içinde `model_version: "llava-1.5-13b-hf-v1"` olarak güncellendi.

@@ -1,0 +1,29 @@
+{
+  "oracle": {
+    "tp": 78,
+    "fp": 0,
+    "fn": 0,
+    "total_candidates": 78,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0
+  },
+  "hough": {
+    "tp": 36,
+    "fp": 27,
+    "fn": 42,
+    "total_candidates": 63,
+    "micro_precision": 0.5714285714285714,
+    "micro_recall": 0.46153846153846156,
+    "micro_f1": 0.5106382978723404
+  },
+  "corrupted": {
+    "tp": 0,
+    "fp": 78,
+    "fn": 78,
+    "total_candidates": 78,
+    "micro_precision": 0.0,
+    "micro_recall": 0.0,
+    "micro_f1": 0.0
+  }
+}

@@ -1,0 +1,70 @@
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  gaussian_kernel_size: 5
+  gaussian_sigma: 0
+  canny_low: 40
+  canny_high: 100
+  morphology_kernel_size: 3
+  morphology_stage: before_canny
+  detection_scale: 3
+hough:
+  dp: 1
+  min_distance_px: 4
+  min_radius_px: 4
+  max_radius_px: 55
+  edge_tolerance_px: 1.5
+  min_edge_confidence: 0.80
+  duplicate_iou: 0.5
+  gradient_threshold: 80
+  selected_profile: large_arc
+  profiles:
+    hough_only: &hough_only
+      circle_quality: 0.60
+      min_radial_support: 0.85
+      # [Özgün görüntüde alt yarıçap sınırı (px), radyal destek]
+      large_radius_radial_support: [10, 0.81]
+    hough_plus_ring_strict: &ring_baseline
+      <<: *hough_only
+      ring:
+        min_score: 0.90
+        min_edge_support: 0.90
+        min_radial_support: 0.90
+        max_additions: 4
+    interior_contrast: &precision_baseline
+      <<: *ring_baseline
+      min_interior_contrast_ratio: 1.5
+    recall: &recall
+      <<: *precision_baseline
+      recovery_ring: &recovery
+        min_score: 0.40
+        min_edge_support: 0.65
+        min_radial_support: 0.60
+        min_interior_contrast: 30
+        min_interior_contrast_ratio: 2.5
+        max_additions: 4
+    recall_wide:
+      <<: *precision_baseline
+      recovery_ring:
+        <<: *recovery
+        min_interior_contrast_ratio: 1.0
+        max_additions: 8
+    large_arc:
+      <<: *recall
+      large_ring:
+        min_radius_px: 19
+        min_score: 0.10
+        min_edge_support: 0.75
+        edge_tolerance_px: 2.0
+        min_radial_support: 0.60
+        min_interior_contrast: 15
+        min_interior_contrast_ratio: 2.0
+        max_additions: 1
+geometry_corruption:
+  seed: 2209
+  displacement_radius_range: [1.1, 1.5]
+  radius_scale_range: [0.45, 0.65]
+multiscale:
+  tile_size_px: 224
+  max_candidates: 3
+  crop_radius_multipliers: [1.5, 3.0]

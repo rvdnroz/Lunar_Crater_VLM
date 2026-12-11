@@ -16,30 +16,28 @@ from src.dataset.annotation_utils import craters_to_pixels, from_labelme, save_r
 from src.dataset.loader import iter_split, load_manifest
 from src.evaluation.matching import match_iou
 from src.evaluation.metrics import crater_subgroups, evaluate_geometry_record, summarize
-from src.vision.crater_detector import HoughConfig, detect_preprocessed
+from src.vision.crater_detector import detect_preprocessed, load_hough_profiles
 from src.vision.preprocessing import PreprocessingConfig, preprocess_image
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("data/metadata/dataset_manifest.csv"))
+    parser.add_argument("--split", choices=("pilot", "development", "validation"), default="pilot")
     parser.add_argument("--labels", type=Path, default=Path("data/annotations/labelme_pilot"))
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
     parser.add_argument("--out", type=Path, default=Path("results/hough_pilot"))
     args = parser.parse_args()
     settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     preprocessing = PreprocessingConfig(**settings["preprocessing"])
-    hough = settings["hough"].copy()
-    profiles = hough.pop("profiles")
-    hough.pop("selected_profile", None)
-    configs = {name: HoughConfig(**hough, circle_quality=quality) for name, quality in profiles.items()}
+    _, configs = load_hough_profiles(settings["hough"])
     cv2.setNumThreads(1)
-    images = list(iter_split(load_manifest(args.manifest), "pilot"))
+    images = list(iter_split(load_manifest(args.manifest), args.split))
     if not images or len(configs) < 3:
-        parser.error("En az bir pilot görüntü ve en az üç profil gerekli.")
-    records = {name: [] for name in profiles}
+        parser.error("Seçilen kümede en az bir görüntü ve en az üç profil gerekli.")
+    records = {name: [] for name in configs}
     references = []
-    metrics = {name: [] for name in profiles}
+    metrics = {name: [] for name in configs}
     cases = []
     for image_id, path in images:
         label_path = args.labels / f"{image_id}.json"
@@ -70,6 +68,8 @@ def main() -> None:
             row = evaluate_geometry_record(pred_record=prediction, ref_record=reference)
             center_errors = [float(np.linalg.norm(pred_px[p, :2] - ref_px[r, :2])) for p, r in match.pairs]
             row["center_error_sum_px"] = sum(center_errors)
+            row["small_tp"] = sum(bool(subgroups["small"][r]) for _, r in match.pairs)
+            row["small_refs"] = int(subgroups["small"].sum())
             metrics[name].append(row)
             for index, (x, y, radius) in enumerate(ref_px):
                 cases.append({
@@ -103,6 +103,8 @@ def main() -> None:
         summary.update(
             tp=int(matches), fp=int(frame["fp"].sum()), fn=int(frame["fn"].sum()),
             total_candidates=int(frame["n_pred"].sum()),
+            small_tp=int(frame["small_tp"].sum()),
+            small_refs=int(frame["small_refs"].sum()),
         )
         summary["center_error_mean_px"] = (
             frame["center_error_sum_px"].sum() / matches if matches else np.nan

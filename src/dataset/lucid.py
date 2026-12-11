@@ -326,6 +326,10 @@ def main(argv: list[str] | None = None) -> None:  # pragma: no cover - CLI
     p = sub.add_parser("pool")
     p.add_argument("--dest", type=Path, default=RAW_DIR)
     p.add_argument("--out", type=Path, default=Path("data/metadata/candidate_pool.csv"))
+    e = sub.add_parser("extract", help="Seçili görüntüleri yeniden örnekleme yapmadan çıkar")
+    e.add_argument("--selection", type=Path, required=True, help="image_id, image_path ve parquet_file sütunlu CSV")
+    e.add_argument("--dest", type=Path, default=RAW_DIR)
+    e.add_argument("--out", type=Path, required=True)
     s = sub.add_parser("select", help="Test/pilot seçimi, manifest ve PNG çıkarımı")
     s.add_argument("--pool", type=Path, default=Path("data/metadata/candidate_pool.csv"))
     s.add_argument("--dest", type=Path, default=RAW_DIR)
@@ -335,6 +339,15 @@ def main(argv: list[str] | None = None) -> None:  # pragma: no cover - CLI
     args = ap.parse_args(argv)
     if args.cmd == "download":
         download(args.configs, args.dest)
+    elif args.cmd == "extract":
+        selection = pd.read_csv(args.selection, dtype={"image_id": str})
+        if selection.empty or selection["image_id"].duplicated().any():
+            ap.error("Seçim boş veya yinelenen görüntü kimlikleri içeriyor.")
+        missing = [name for name in selection["parquet_file"].unique() if not (args.dest / name).is_file()]
+        if missing:
+            ap.error(f"Eksik parquet dosyaları: {', '.join(missing)}")
+        written = extract_images(selection["image_id"].tolist(), selection, args.dest, args.out)
+        print(f"{len(written)} görüntü -> {args.out}")
     elif args.cmd == "select":
         out = args.meta_dir / "dataset_manifest.csv"
         if out.exists() and not args.force:

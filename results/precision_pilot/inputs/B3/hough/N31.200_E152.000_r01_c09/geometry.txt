@@ -1,0 +1,4 @@
+Aday sayısı: 1
+Normalize koordinatlar: x = x_px / genişlik, y = y_px / yükseklik, r = r_px / genişlik.
+Orijin sol üst köşedir.
+id=1 x=0.54315476 y=0.29761905 r=0.030315121

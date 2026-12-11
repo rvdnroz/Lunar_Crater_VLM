@@ -23,14 +23,14 @@ MANIFEST_COLUMNS = (
     "source_id",         # LUCID içindeki orijinal kimlik/dosya adı
     "width",
     "height",
-    "split",             # pilot | test | unused
+    "split",             # pilot | development | validation | test | unused
     "density_stratum",   # low | medium | high
     "illumination_stratum",  # low | medium | high (D04)
     "seen_in_training",  # yes | no | unknown (D03)
     "license",
     "notes",
 )
-SPLITS = ("pilot", "test", "unused")
+SPLITS = ("pilot", "development", "validation", "test", "unused")
 TRAINING_FLAGS = ("yes", "no", "unknown")
 
 

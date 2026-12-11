@@ -25,8 +25,11 @@ class PreprocessingConfig:
     canny_high: int
     morphology_kernel_size: int
     morphology_stage: str
+    detection_scale: int = 1
 
     def __post_init__(self) -> None:
+        if type(self.detection_scale) is not int or self.detection_scale < 1:
+            raise ValueError("Algılama ölçeği pozitif bir tam sayı olmalı.")
         if not np.isfinite(self.clahe_clip_limit) or self.clahe_clip_limit <= 0:
             raise ValueError("CLAHE clip limit pozitif ve sonlu olmalı.")
         if type(self.clahe_tile_grid_size) is not int or self.clahe_tile_grid_size < 1:
@@ -45,9 +48,13 @@ class PreprocessingConfig:
 def preprocess_image(path: str | Path, config: PreprocessingConfig) -> dict[str, np.ndarray]:
     """Görüntüyü ortak okuyucuyla açar ve adımları işlem sırasıyla döndürür."""
     gray = load_image(path)
+    scale = config.detection_scale
+    working_gray = gray
+    if scale > 1:
+        working_gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
     grid = (config.clahe_tile_grid_size,) * 2
     clahe = cv2.createCLAHE(clipLimit=config.clahe_clip_limit, tileGridSize=grid)
-    contrast = clahe.apply(gray)
+    contrast = clahe.apply(working_gray)
     gaussian_size = (config.gaussian_kernel_size,) * 2
     denoised = cv2.GaussianBlur(contrast, gaussian_size, config.gaussian_sigma)
     morphology_size = (config.morphology_kernel_size,) * 2
@@ -61,6 +68,12 @@ def preprocess_image(path: str | Path, config: PreprocessingConfig) -> dict[str,
     stages["edges"] = edges
     if config.morphology_stage == "after_canny":
         stages["closed"] = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel)
+    if scale > 1:
+        # Score circumference support in native pixels, with the native tolerance.
+        native_input = cv2.resize(canny_input, (gray.shape[1], gray.shape[0]))
+        stages["scoring_edges"] = cv2.Canny(
+            native_input, config.canny_low, config.canny_high, L2gradient=True
+        )
     return stages
 
 
