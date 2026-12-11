@@ -22,7 +22,7 @@ Bu belgedeki kararlar **model sonuçları görülmeden önce** alınmıştır (P
 1. LLaVA-LE ağırlıkları yayımlanmadı; temel `llava-hf/llava-1.5-13b-hf` (4 bit NF4) kullanıldı (İP2 B planı). LLaVA-LE'ye özgü iddialar ve hakem skoru karşılaştırması geri çekildi.
 2. Öneri §2.10 ve §3.3'teki "ağırlıklar açık" ifadesi yanlış çıktı.
 3. `large_arc` / `final` profil seçimi test sonuçlarına bakılarak yapıldı.
-4. **v3.1, test sonuçları görüldükten sonra yapılan bir hata düzeltmesidir** (kesilen cevaplar). v3 sonuçları da raporda kalır.
+4. v3.1 (token sınırı 2048, 3 ondalıklı geometri) yalnız pilotta denendi. Ayrıştırma hatası 0/560, ancak en yoğun görüntüde liste tekrar döngüsüne girdi; test koşulmadı.
 5. Test kümesi v1 prompt'larıyla da çalıştırılmıştı; o kayıtlar analizde kullanılmadı.
 6. Etiketleme Roboflow'da kutu ile yapıldı (öneride CVAT/LabelMe).
 7. Çıkarım RTX 5090'da yapıldı (öneride 8 GB dizüstü). LLaVA tepe VRAM 9,5 GB.

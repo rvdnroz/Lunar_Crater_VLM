@@ -195,3 +195,9 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - Uyuşmazlığın yönü: uydurmadan kaçınmada hakem ortalaması 1,73, insan 0,90; görsel doğrulukta hakem 0,60, insan 0,97; kanıt tutarlılığında hakem 0/2 uçlarında, insan çoğunlukla 1.
 - Karar (Öğrenci 1): morfoloji sonuçlarında hakem puanları kullanılacak.
 - Kanıt: `results/metrics/test_v3/judge/human_scores.csv`, `results/metrics/test_v3/morphology_calibration.csv`. `morphology_scores.csv` ve `morphology_summary.csv` değişmedi.
+
+## 2026-12-11 — Uzak dalla birleştirme sonrası uyum (Öğrenci 1)
+
+- Öğrenci 1 değişiklikleri `f90fbbf`, `e8764e1`, `117f83d` üzerine rebase edildi; çakışma yalnız bu dosyadaydı (iki tarafın kayıtları da korundu).
+- K9 madde 4, planın güncel metniyle değiştirildi (v3.1 yalnız pilotta denendi, test koşulmadı). K9 artık `PLAN_13_ARALIK.md` §3 ile birebir aynı.
+- `results/metrics/test_v3_tekrarsiz/`: 1.1 düzeltmesi uygulandı. `summary.csv` düzeltilmiş kodla aynı tekrarsız girdilerden yeniden üretildi (yalnız 29 sayım satırı değişti); `image_metrics.csv`'de yalnız 150 K1 sayım satırı düzeltildi, diğer satırlar bayt bayt orijinal. Doğrulayıcı testler ve alt gruplar değişmedi.
