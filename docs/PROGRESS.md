@@ -146,3 +146,9 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - Örnek şekli (referans krater sayısının %20/50/80 sırasındaki görüntüler): `results/metrics/ikincil/ornek_sekil.png`.
 - D29 morfoloji hakemi: 2100 LLaVA v3 cevabı Qwen3-VL-8B ile puanlanıyor (rubrik v1.0). Sapma: hakem kanıt verildiği hâlde `kanit_tutarliligi` alanını null bıraktığı için isteme biçim notu eklendi (`experiments/run_judge.py`); rubrik ölçütleri aynı. Hakem model seçimi için Öğrenci 3 onayı alınmadı.
 - İnsan kalibrasyonu sayfası: `~/Desktop/krater_etiketleme/hakem_kontrol/puanlama.html` (bekliyor).
+
+## 2026-12-11 — D29 hakem puanlaması tamamlandı (kalibrasyon bekliyor)
+
+- 2100/2100 cevap puanlandı, hakem hatası 0, boş cevap 0. Görsel doğruluk (0–2): B0 0,99; B3-oracle 1,09; K2-oracle 1,05; B3-hough 0,15.
+- "Uydurmadan kaçınma" 1,6–2,0 aralığında sıkışık. "Kanıtla tutarlılık" oracle'da 1,8–1,95, Hough ve bozulmuşta 0,3–0,5: hakem kanıtla tutarlılığı referansa uygunlukla karıştırıyor olabilir (doğrulanmadı).
+- İnsan kalibrasyonu yapılmadan bu puanlar raporda kullanılmaz. Kanıt: `results/metrics/test_v3/morphology_summary.csv`, `results/metrics/test_v3/judge/`.

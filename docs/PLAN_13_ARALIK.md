@@ -19,7 +19,7 @@
 | LLaVA, Hough koşulları `large_arc` ile (v4) | `results/predictions/test_v4/`, `results/metrics/test_v4/` |
 | Ek deney: Qwen3-VL-8B, 14 koşul | `results/predictions/test_qwen/`, `results/metrics/test_qwen/` |
 | Yumuşak eşleşme, alt gruplar, süre ve bellek, Hough tablosu, örnek şekli | `results/metrics/ikincil/` |
-| Morfoloji hakem puanlaması (LLaVA v3, 2.100 cevap) | `results/metrics/test_v3/judge/` (11 Aralık öğleden sonra biter) |
+| Morfoloji hakem puanlaması (LLaVA v3, 2.100 cevap) | `results/metrics/test_v3/judge/` (bitti; insan kalibrasyonu bekliyor) |
 | Ek deney: CNN dedektörü ilk eğitim (testte ölçülmedi) | `results/detector_cnn/` |
 
 ### Konum mikro F1 (150 test görüntüsü, IoU ≥ 0,5)
