@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 845" role="img">
+<title>Krater boyutuna göre kesinlik, duyarlılık ve F1 · 224 px</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#192738">
+<text x="32" y="36" font-size="26" text-anchor="start">Krater boyutuna göre kesinlik, duyarlılık ve F1 · 224 px</text>
+<rect x="34" y="57" width="17" height="12" fill="#1769a6"/>
+<text x="58" y="68" font-size="15" text-anchor="start">unfiltered</text>
+<rect x="244" y="57" width="17" height="12" fill="#ac5617"/>
+<text x="268" y="68" font-size="15" text-anchor="start">broader_radial</text>
+<text x="65" y="110" font-size="13" text-anchor="start">LUCID · özgün test (150) · Kesinlik</text>
+<path d="M65,277.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M65,238.25 h318" stroke="#dbe3ec"/>
+<text x="57" y="242.25" font-size="11" text-anchor="end">12.5%</text>
+<path d="M65,199.5 h318" stroke="#dbe3ec"/>
+<text x="57" y="203.5" font-size="11" text-anchor="end">25%</text>
+<path d="M65,160.75 h318" stroke="#dbe3ec"/>
+<text x="57" y="164.75" font-size="11" text-anchor="end">37.5%</text>
+<path d="M65,122.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="126.0" font-size="11" text-anchor="end">50%</text>
+<text x="95" y="298" font-size="13" text-anchor="middle">Küçük</text>
+<text x="224" y="298" font-size="13" text-anchor="middle">Orta</text>
+<text x="353" y="298" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="66" y="252.99855282199712" width="27" height="24.001447178002877" fill="#1769a6"/>
+<rect x="195" y="231.55142231947485" width="27" height="45.44857768052515" fill="#1769a6"/>
+<rect x="324" y="244.66871165644173" width="27" height="32.33128834355827" fill="#1769a6"/>
+<rect x="96" y="233.57980456026058" width="27" height="43.420195439739416" fill="#ac5617"/>
+<rect x="225" y="189.8125" width="27" height="87.1875" fill="#ac5617"/>
+<rect x="354" y="197.0" width="27" height="80.0" fill="#ac5617"/>
+<text x="460" y="110" font-size="13" text-anchor="start">Elle etiketli LRO · doğrulama (229) · Kesinlik</text>
+<path d="M460,277.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M460,238.25 h318" stroke="#dbe3ec"/>
+<text x="452" y="242.25" font-size="11" text-anchor="end">12.5%</text>
+<path d="M460,199.5 h318" stroke="#dbe3ec"/>
+<text x="452" y="203.5" font-size="11" text-anchor="end">25%</text>
+<path d="M460,160.75 h318" stroke="#dbe3ec"/>
+<text x="452" y="164.75" font-size="11" text-anchor="end">37.5%</text>
+<path d="M460,122.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="126.0" font-size="11" text-anchor="end">50%</text>
+<text x="490" y="298" font-size="13" text-anchor="middle">Küçük</text>
+<text x="619" y="298" font-size="13" text-anchor="middle">Orta</text>
+<text x="748" y="298" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="461" y="251.95896328293736" width="27" height="25.04103671706264" fill="#1769a6"/>
+<rect x="590" y="216.59885386819485" width="27" height="60.40114613180515" fill="#1769a6"/>
+<rect x="719" y="215.17174515235456" width="27" height="61.82825484764544" fill="#1769a6"/>
+<rect x="491" y="235.72134038800706" width="27" height="41.278659611992936" fill="#ac5617"/>
+<rect x="620" y="160.11475409836066" width="27" height="116.88524590163934" fill="#ac5617"/>
+<rect x="749" y="152.54744525547449" width="27" height="124.45255474452551" fill="#ac5617"/>
+<text x="855" y="110" font-size="13" text-anchor="start">Robbins · test (450) · Kesinlik</text>
+<path d="M855,277.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M855,238.25 h318" stroke="#dbe3ec"/>
+<text x="847" y="242.25" font-size="11" text-anchor="end">12.5%</text>
+<path d="M855,199.5 h318" stroke="#dbe3ec"/>
+<text x="847" y="203.5" font-size="11" text-anchor="end">25%</text>
+<path d="M855,160.75 h318" stroke="#dbe3ec"/>
+<text x="847" y="164.75" font-size="11" text-anchor="end">37.5%</text>
+<path d="M855,122.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="126.0" font-size="11" text-anchor="end">50%</text>
+<text x="885" y="298" font-size="13" text-anchor="middle">Küçük</text>
+<text x="1014" y="298" font-size="13" text-anchor="middle">Orta</text>
+<text x="1143" y="298" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="856" y="194.26006583945303" width="27" height="82.73993416054697" fill="#1769a6"/>
+<rect x="985" y="213.12637362637363" width="27" height="63.873626373626365" fill="#1769a6"/>
+<rect x="1114" y="209.74793388429754" width="27" height="67.25206611570246" fill="#1769a6"/>
+<rect x="886" y="155.68943239501613" width="27" height="121.31056760498387" fill="#ac5617"/>
+<rect x="1015" y="163.69303797468356" width="27" height="113.30696202531644" fill="#ac5617"/>
+<rect x="1144" y="144.43421052631578" width="27" height="132.56578947368422" fill="#ac5617"/>
+<text x="65" y="360" font-size="13" text-anchor="start">LUCID · özgün test (150) · Duyarlılık</text>
+<path d="M65,527.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="531.0" font-size="11" text-anchor="end">0%</text>
+<path d="M65,488.25 h318" stroke="#dbe3ec"/>
+<text x="57" y="492.25" font-size="11" text-anchor="end">10%</text>
+<path d="M65,449.5 h318" stroke="#dbe3ec"/>
+<text x="57" y="453.5" font-size="11" text-anchor="end">20%</text>
+<path d="M65,410.75 h318" stroke="#dbe3ec"/>
+<text x="57" y="414.75" font-size="11" text-anchor="end">30%</text>
+<path d="M65,372.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="376.0" font-size="11" text-anchor="end">40%</text>
+<text x="95" y="548" font-size="13" text-anchor="middle">Küçük</text>
+<text x="224" y="548" font-size="13" text-anchor="middle">Orta</text>
+<text x="353" y="548" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="66" y="479.61428571428576" width="27" height="47.38571428571424" fill="#1769a6"/>
+<rect x="195" y="502.5991541353384" width="27" height="24.40084586466162" fill="#1769a6"/>
+<rect x="324" y="517.9137931034483" width="27" height="9.086206896551744" fill="#1769a6"/>
+<rect x="96" y="488.91428571428577" width="27" height="38.08571428571423" fill="#ac5617"/>
+<rect x="225" y="510.61137218045116" width="27" height="16.388627819548844" fill="#ac5617"/>
+<rect x="354" y="522.7241379310345" width="27" height="4.275862068965466" fill="#ac5617"/>
+<text x="460" y="360" font-size="13" text-anchor="start">Elle etiketli LRO · doğrulama (229) · Duyarlılık</text>
+<path d="M460,527.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="531.0" font-size="11" text-anchor="end">0%</text>
+<path d="M460,488.25 h318" stroke="#dbe3ec"/>
+<text x="452" y="492.25" font-size="11" text-anchor="end">10%</text>
+<path d="M460,449.5 h318" stroke="#dbe3ec"/>
+<text x="452" y="453.5" font-size="11" text-anchor="end">20%</text>
+<path d="M460,410.75 h318" stroke="#dbe3ec"/>
+<text x="452" y="414.75" font-size="11" text-anchor="end">30%</text>
+<path d="M460,372.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="376.0" font-size="11" text-anchor="end">40%</text>
+<text x="490" y="548" font-size="13" text-anchor="middle">Küçük</text>
+<text x="619" y="548" font-size="13" text-anchor="middle">Orta</text>
+<text x="748" y="548" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="461" y="497.82830112721416" width="27" height="29.17169887278584" fill="#1769a6"/>
+<rect x="590" y="388.07205623901586" width="27" height="138.92794376098414" fill="#1769a6"/>
+<rect x="719" y="445.6588921282799" width="27" height="81.34110787172011" fill="#1769a6"/>
+<rect x="491" y="503.44424315619966" width="27" height="23.55575684380034" fill="#ac5617"/>
+<rect x="620" y="401.69244288224957" width="27" height="125.30755711775043" fill="#ac5617"/>
+<rect x="749" y="464.8644314868805" width="27" height="62.135568513119495" fill="#ac5617"/>
+<text x="855" y="360" font-size="13" text-anchor="start">Robbins · test (450) · Duyarlılık</text>
+<path d="M855,527.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="531.0" font-size="11" text-anchor="end">0%</text>
+<path d="M855,488.25 h318" stroke="#dbe3ec"/>
+<text x="847" y="492.25" font-size="11" text-anchor="end">10%</text>
+<path d="M855,449.5 h318" stroke="#dbe3ec"/>
+<text x="847" y="453.5" font-size="11" text-anchor="end">20%</text>
+<path d="M855,410.75 h318" stroke="#dbe3ec"/>
+<text x="847" y="414.75" font-size="11" text-anchor="end">30%</text>
+<path d="M855,372.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="376.0" font-size="11" text-anchor="end">40%</text>
+<text x="885" y="548" font-size="13" text-anchor="middle">Küçük</text>
+<text x="1014" y="548" font-size="13" text-anchor="middle">Orta</text>
+<text x="1143" y="548" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="856" y="496.99742892823036" width="27" height="30.002571071769637" fill="#1769a6"/>
+<rect x="985" y="480.8873462911543" width="27" height="46.1126537088457" fill="#1769a6"/>
+<rect x="1114" y="480.6588838268793" width="27" height="46.341116173120724" fill="#1769a6"/>
+<rect x="886" y="502.86130904282675" width="27" height="24.138690957173253" fill="#ac5617"/>
+<rect x="1015" y="491.4932566441888" width="27" height="35.50674335581118" fill="#ac5617"/>
+<rect x="1144" y="498.3126423690205" width="27" height="28.687357630979477" fill="#ac5617"/>
+<text x="65" y="610" font-size="13" text-anchor="start">LUCID · özgün test (150) · F1</text>
+<path d="M65,777.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="781.0" font-size="11" text-anchor="end">0%</text>
+<path d="M65,738.25 h318" stroke="#dbe3ec"/>
+<text x="57" y="742.25" font-size="11" text-anchor="end">10%</text>
+<path d="M65,699.5 h318" stroke="#dbe3ec"/>
+<text x="57" y="703.5" font-size="11" text-anchor="end">20%</text>
+<path d="M65,660.75 h318" stroke="#dbe3ec"/>
+<text x="57" y="664.75" font-size="11" text-anchor="end">30%</text>
+<path d="M65,622.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="626.0" font-size="11" text-anchor="end">40%</text>
+<text x="95" y="798" font-size="13" text-anchor="middle">Küçük</text>
+<text x="224" y="798" font-size="13" text-anchor="middle">Orta</text>
+<text x="353" y="798" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="66" y="740.2587505538326" width="27" height="36.741249446167444" fill="#1769a6"/>
+<rect x="195" y="742.8612754766601" width="27" height="34.138724523339874" fill="#1769a6"/>
+<rect x="324" y="762.1632882882883" width="27" height="14.8367117117117" fill="#1769a6"/>
+<rect x="96" y="732.2384150436535" width="27" height="44.761584956346496" fill="#ac5617"/>
+<rect x="225" y="748.5073529411765" width="27" height="28.492647058823536" fill="#ac5617"/>
+<rect x="354" y="768.7989417989418" width="27" height="8.201058201058231" fill="#ac5617"/>
+<text x="460" y="610" font-size="13" text-anchor="start">Elle etiketli LRO · doğrulama (229) · F1</text>
+<path d="M460,777.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="781.0" font-size="11" text-anchor="end">0%</text>
+<path d="M460,738.25 h318" stroke="#dbe3ec"/>
+<text x="452" y="742.25" font-size="11" text-anchor="end">10%</text>
+<path d="M460,699.5 h318" stroke="#dbe3ec"/>
+<text x="452" y="703.5" font-size="11" text-anchor="end">20%</text>
+<path d="M460,660.75 h318" stroke="#dbe3ec"/>
+<text x="452" y="664.75" font-size="11" text-anchor="end">30%</text>
+<path d="M460,622.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="626.0" font-size="11" text-anchor="end">40%</text>
+<text x="490" y="798" font-size="13" text-anchor="middle">Küçük</text>
+<text x="619" y="798" font-size="13" text-anchor="middle">Orta</text>
+<text x="748" y="798" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="461" y="746.8010002083768" width="27" height="30.198999791623237" fill="#1769a6"/>
+<rect x="590" y="679.1658415841584" width="27" height="97.83415841584156" fill="#1769a6"/>
+<rect x="719" y="697.7386363636364" width="27" height="79.26136363636363" fill="#1769a6"/>
+<rect x="491" y="744.6547816473189" width="27" height="32.34521835268106" fill="#ac5617"/>
+<rect x="620" y="642.0898770104069" width="27" height="134.9101229895931" fill="#ac5617"/>
+<rect x="749" y="688.1979166666667" width="27" height="88.80208333333326" fill="#ac5617"/>
+<text x="855" y="610" font-size="13" text-anchor="start">Robbins · test (450) · F1</text>
+<path d="M855,777.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="781.0" font-size="11" text-anchor="end">0%</text>
+<path d="M855,738.25 h318" stroke="#dbe3ec"/>
+<text x="847" y="742.25" font-size="11" text-anchor="end">10%</text>
+<path d="M855,699.5 h318" stroke="#dbe3ec"/>
+<text x="847" y="703.5" font-size="11" text-anchor="end">20%</text>
+<path d="M855,660.75 h318" stroke="#dbe3ec"/>
+<text x="847" y="664.75" font-size="11" text-anchor="end">30%</text>
+<path d="M855,622.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="626.0" font-size="11" text-anchor="end">40%</text>
+<text x="885" y="798" font-size="13" text-anchor="middle">Küçük</text>
+<text x="1014" y="798" font-size="13" text-anchor="middle">Orta</text>
+<text x="1143" y="798" font-size="13" text-anchor="middle">Büyük</text>
+<rect x="856" y="730.4876437763353" width="27" height="46.51235622366471" fill="#1769a6"/>
+<rect x="985" y="718.5388483781745" width="27" height="58.46115162182548" fill="#1769a6"/>
+<rect x="1114" y="717.2533039647577" width="27" height="59.74669603524228" fill="#1769a6"/>
+<rect x="886" y="735.3523447401775" width="27" height="41.6476552598225" fill="#ac5617"/>
+<rect x="1015" y="720.2207421503331" width="27" height="56.77925784966692" fill="#ac5617"/>
+<rect x="1144" y="728.0922330097087" width="27" height="48.90776699029129" fill="#ac5617"/>
+</g></svg>

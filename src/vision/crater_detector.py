@@ -192,13 +192,15 @@ def detect_craters(
     denoised: np.ndarray,
     edges: np.ndarray,
     config: HoughConfig,
-    scale: int = 1,
+    scale: float = 1,
     native_gray: np.ndarray | None = None,
+    *,
+    hough_cache: dict | None = None,
 ) -> dict:
     """Hough'u gri görüntüde çalıştırır ve filtrelenen adayları ortak şemada döndürür."""
     if denoised.ndim != 2 or denoised.dtype != np.uint8 or denoised.size == 0:
         raise ValueError("Hough girdisi boş olmayan 8 bit gri görüntü olmalı.")
-    expected_shape = tuple(size * scale for size in edges.shape)
+    expected_shape = tuple(round(size * scale) for size in edges.shape)
     if edges.ndim != 2 or edges.dtype != np.uint8 or denoised.shape != expected_shape:
         raise ValueError("Kenar haritası özgün görüntü boyutunda ve 8 bit olmalı.")
     height, width = edges.shape
@@ -209,12 +211,20 @@ def detect_craters(
     bands = config.radius_bands_px or ((config.min_radius_px, config.max_radius_px),)
     detections = []
     for low, high in bands:
-        found = cv2.HoughCircles(
-            denoised, cv2.HOUGH_GRADIENT_ALT, config.dp,
-            (max(config.min_distance_px, low) if config.radius_bands_px else config.min_distance_px) * scale,
-            param1=config.gradient_threshold, param2=config.circle_quality,
-            minRadius=low * scale, maxRadius=high * scale,
-        )
+        distance = max(config.min_distance_px, low) if config.radius_bands_px else config.min_distance_px
+        min_radius, max_radius = round(low * scale), round(high * scale)
+        min_distance = distance * scale
+        key = (config.dp, min_distance, config.gradient_threshold, config.circle_quality, min_radius, max_radius)
+        if hough_cache is None or key not in hough_cache:
+            found = cv2.HoughCircles(
+                denoised, cv2.HOUGH_GRADIENT_ALT, config.dp, min_distance,
+                param1=config.gradient_threshold, param2=config.circle_quality,
+                minRadius=min_radius, maxRadius=max_radius,
+            )
+            if hough_cache is not None:
+                hough_cache[key] = found
+        else:
+            found = hough_cache[key]
         if found is not None:
             detections.append(found[0])
     circles = np.concatenate(detections).astype(float) / scale if detections else np.empty((0, 3))
@@ -269,12 +279,15 @@ def detect_preprocessed(
     stages: dict[str, np.ndarray],
     preprocessing: PreprocessingConfig,
     hough: HoughConfig,
+    *,
+    hough_cache: dict | None = None,
 ) -> dict:
-    """Ön işleme adımlarından Hough girdisini ve ölçüm kenar haritasını seçer."""
+    """Ön işleme girdilerini seçer. Bir önbellek yalnızca aynı görüntü için paylaşılabilir."""
     grayscale_stage = "closed" if preprocessing.morphology_stage == "before_canny" else "denoised"
     edges = stages.get("scoring_edges", stages["edges"])
     return detect_craters(
-        image_id, stages[grayscale_stage], edges, hough, preprocessing.detection_scale, stages["gray"]
+        image_id, stages[grayscale_stage], edges, hough, preprocessing.detection_scale, stages["gray"],
+        hough_cache=hough_cache,
     )
 
 

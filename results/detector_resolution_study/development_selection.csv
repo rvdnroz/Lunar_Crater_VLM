@@ -1,0 +1,7 @@
+profile,resolution,mean_source_micro_f1,best_on_validation
+broader_radial,224,0.12644981825229368,True
+broader_radial,448,0.11576708775348261,False
+broader_radial,672,0.08825074505422834,False
+unfiltered,448,0.12156091053292488,True
+unfiltered,224,0.1206829465643629,False
+unfiltered,672,0.11320832558960091,False

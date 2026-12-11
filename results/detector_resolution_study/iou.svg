@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 345" role="img">
+<title>IoU duyarlılığı · 224 px</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#192738">
+<text x="32" y="36" font-size="26" text-anchor="start">IoU duyarlılığı · 224 px</text>
+<rect x="34" y="57" width="17" height="12" fill="#1769a6"/>
+<text x="58" y="68" font-size="15" text-anchor="start">unfiltered</text>
+<rect x="244" y="57" width="17" height="12" fill="#ac5617"/>
+<text x="268" y="68" font-size="15" text-anchor="start">broader_radial</text>
+<text x="65" y="110" font-size="13" text-anchor="start">LUCID · özgün test (150)</text>
+<path d="M65,277.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M65,238.25 h318" stroke="#dbe3ec"/>
+<text x="57" y="242.25" font-size="11" text-anchor="end">5%</text>
+<path d="M65,199.5 h318" stroke="#dbe3ec"/>
+<text x="57" y="203.5" font-size="11" text-anchor="end">10%</text>
+<path d="M65,160.75 h318" stroke="#dbe3ec"/>
+<text x="57" y="164.75" font-size="11" text-anchor="end">15%</text>
+<path d="M65,122.0 h318" stroke="#dbe3ec"/>
+<text x="57" y="126.0" font-size="11" text-anchor="end">20%</text>
+<text x="95" y="298" font-size="13" text-anchor="middle">0,25</text>
+<text x="224" y="298" font-size="13" text-anchor="middle">0,50</text>
+<text x="353" y="298" font-size="13" text-anchor="middle">0,75</text>
+<polyline points="95,146.7813973424775 224,213.55165023574796 353,265.70552936133737" fill="none" stroke="#1769a6" stroke-width="3"/>
+<circle cx="95" cy="146.7813973424775" r="4" fill="#1769a6"/>
+<circle cx="224" cy="213.55165023574796" r="4" fill="#1769a6"/>
+<circle cx="353" cy="265.70552936133737" r="4" fill="#1769a6"/>
+<polyline points="95,172.4453733064284 224,214.89276448544254 353,264.48918996829065" fill="none" stroke="#ac5617" stroke-width="3"/>
+<circle cx="95" cy="172.4453733064284" r="4" fill="#ac5617"/>
+<circle cx="224" cy="214.89276448544254" r="4" fill="#ac5617"/>
+<circle cx="353" cy="264.48918996829065" r="4" fill="#ac5617"/>
+<text x="460" y="110" font-size="13" text-anchor="start">Elle etiketli LRO · doğrulama (229)</text>
+<path d="M460,277.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M460,238.25 h318" stroke="#dbe3ec"/>
+<text x="452" y="242.25" font-size="11" text-anchor="end">5%</text>
+<path d="M460,199.5 h318" stroke="#dbe3ec"/>
+<text x="452" y="203.5" font-size="11" text-anchor="end">10%</text>
+<path d="M460,160.75 h318" stroke="#dbe3ec"/>
+<text x="452" y="164.75" font-size="11" text-anchor="end">15%</text>
+<path d="M460,122.0 h318" stroke="#dbe3ec"/>
+<text x="452" y="126.0" font-size="11" text-anchor="end">20%</text>
+<text x="490" y="298" font-size="13" text-anchor="middle">0,25</text>
+<text x="619" y="298" font-size="13" text-anchor="middle">0,50</text>
+<text x="748" y="298" font-size="13" text-anchor="middle">0,75</text>
+<polyline points="490,137.21913190054784 619,176.1923022896475 748,251.7436437701925" fill="none" stroke="#1769a6" stroke-width="3"/>
+<circle cx="490" cy="137.21913190054784" r="4" fill="#1769a6"/>
+<circle cx="619" cy="176.1923022896475" r="4" fill="#1769a6"/>
+<circle cx="748" cy="251.7436437701925" r="4" fill="#1769a6"/>
+<polyline points="490,123.9544131910767 619,159.73520853540253 748,246.0300678952474" fill="none" stroke="#ac5617" stroke-width="3"/>
+<circle cx="490" cy="123.9544131910767" r="4" fill="#ac5617"/>
+<circle cx="619" cy="159.73520853540253" r="4" fill="#ac5617"/>
+<circle cx="748" cy="246.0300678952474" r="4" fill="#ac5617"/>
+<text x="855" y="110" font-size="13" text-anchor="start">Robbins · test (450)</text>
+<path d="M855,277.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="281.0" font-size="11" text-anchor="end">0%</text>
+<path d="M855,238.25 h318" stroke="#dbe3ec"/>
+<text x="847" y="242.25" font-size="11" text-anchor="end">5%</text>
+<path d="M855,199.5 h318" stroke="#dbe3ec"/>
+<text x="847" y="203.5" font-size="11" text-anchor="end">10%</text>
+<path d="M855,160.75 h318" stroke="#dbe3ec"/>
+<text x="847" y="164.75" font-size="11" text-anchor="end">15%</text>
+<path d="M855,122.0 h318" stroke="#dbe3ec"/>
+<text x="847" y="126.0" font-size="11" text-anchor="end">20%</text>
+<text x="885" y="298" font-size="13" text-anchor="middle">0,25</text>
+<text x="1014" y="298" font-size="13" text-anchor="middle">0,50</text>
+<text x="1143" y="298" font-size="13" text-anchor="middle">0,75</text>
+<polyline points="885,132.36221125715036 1014,178.25103707261692 1143,234.15689271210871" fill="none" stroke="#1769a6" stroke-width="3"/>
+<circle cx="885" cy="132.36221125715036" r="4" fill="#1769a6"/>
+<circle cx="1014" cy="178.25103707261692" r="4" fill="#1769a6"/>
+<circle cx="1143" cy="234.15689271210871" r="4" fill="#1769a6"/>
+<polyline points="885,161.31097530431305 1014,188.1756749987477 1143,235.15007764364074" fill="none" stroke="#ac5617" stroke-width="3"/>
+<circle cx="885" cy="161.31097530431305" r="4" fill="#ac5617"/>
+<circle cx="1014" cy="188.1756749987477" r="4" fill="#ac5617"/>
+<circle cx="1143" cy="235.15007764364074" r="4" fill="#ac5617"/>
+</g></svg>

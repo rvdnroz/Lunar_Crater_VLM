@@ -1,0 +1,158 @@
+[
+  {
+    "resolution": 224,
+    "preprocessing": {
+      "clahe_clip_limit": 2.0,
+      "clahe_tile_grid_size": 8,
+      "gaussian_kernel_size": 5,
+      "gaussian_sigma": 0,
+      "canny_low": 40,
+      "canny_high": 100,
+      "morphology_kernel_size": 3,
+      "morphology_stage": "before_canny",
+      "detection_scale": 3.0
+    },
+    "profiles": {
+      "unfiltered": {
+        "dp": 1,
+        "min_distance_px": 4.0,
+        "min_radius_px": 4,
+        "max_radius_px": 55,
+        "edge_tolerance_px": 1.5,
+        "min_edge_confidence": 0,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      },
+      "broader_radial": {
+        "dp": 1,
+        "min_distance_px": 4.0,
+        "min_radius_px": 4,
+        "max_radius_px": 55,
+        "edge_tolerance_px": 1.5,
+        "min_edge_confidence": 0.8,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0.8,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      }
+    }
+  },
+  {
+    "resolution": 448,
+    "preprocessing": {
+      "clahe_clip_limit": 2.0,
+      "clahe_tile_grid_size": 8,
+      "gaussian_kernel_size": 5,
+      "gaussian_sigma": 0,
+      "canny_low": 40,
+      "canny_high": 100,
+      "morphology_kernel_size": 3,
+      "morphology_stage": "before_canny",
+      "detection_scale": 1.5
+    },
+    "profiles": {
+      "unfiltered": {
+        "dp": 1,
+        "min_distance_px": 8.0,
+        "min_radius_px": 8,
+        "max_radius_px": 110,
+        "edge_tolerance_px": 3.0,
+        "min_edge_confidence": 0,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      },
+      "broader_radial": {
+        "dp": 1,
+        "min_distance_px": 8.0,
+        "min_radius_px": 8,
+        "max_radius_px": 110,
+        "edge_tolerance_px": 3.0,
+        "min_edge_confidence": 0.8,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0.8,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      }
+    }
+  },
+  {
+    "resolution": 672,
+    "preprocessing": {
+      "clahe_clip_limit": 2.0,
+      "clahe_tile_grid_size": 8,
+      "gaussian_kernel_size": 5,
+      "gaussian_sigma": 0,
+      "canny_low": 40,
+      "canny_high": 100,
+      "morphology_kernel_size": 3,
+      "morphology_stage": "before_canny",
+      "detection_scale": 1.0
+    },
+    "profiles": {
+      "unfiltered": {
+        "dp": 1,
+        "min_distance_px": 12.0,
+        "min_radius_px": 12,
+        "max_radius_px": 165,
+        "edge_tolerance_px": 4.5,
+        "min_edge_confidence": 0,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      },
+      "broader_radial": {
+        "dp": 1,
+        "min_distance_px": 12.0,
+        "min_radius_px": 12,
+        "max_radius_px": 165,
+        "edge_tolerance_px": 4.5,
+        "min_edge_confidence": 0.8,
+        "duplicate_iou": 0.5,
+        "gradient_threshold": 120,
+        "circle_quality": 0.6,
+        "radius_bands_px": [],
+        "min_radial_support": 0.8,
+        "large_radius_radial_support": null,
+        "ring": null,
+        "min_interior_contrast_ratio": 0,
+        "recovery_ring": null,
+        "large_ring": null
+      }
+    }
+  }
+]

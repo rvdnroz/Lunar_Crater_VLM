@@ -25,10 +25,10 @@ class PreprocessingConfig:
     canny_high: int
     morphology_kernel_size: int
     morphology_stage: str
-    detection_scale: int = 1
+    detection_scale: float = 1
 
     def __post_init__(self) -> None:
-        if type(self.detection_scale) is not int or self.detection_scale < 1:
+        if type(self.detection_scale) not in (int, float) or not np.isfinite(self.detection_scale) or self.detection_scale < 1:
             raise ValueError("Algılama ölçeği pozitif bir tam sayı olmalı.")
         if not np.isfinite(self.clahe_clip_limit) or self.clahe_clip_limit <= 0:
             raise ValueError("CLAHE clip limit pozitif ve sonlu olmalı.")
@@ -45,9 +45,17 @@ class PreprocessingConfig:
             raise ValueError("Morfoloji aşaması before_canny veya after_canny olmalı.")
 
 
-def preprocess_image(path: str | Path, config: PreprocessingConfig) -> dict[str, np.ndarray]:
+def preprocess_image(
+    path: str | Path,
+    config: PreprocessingConfig,
+    *,
+    size: tuple[int, int] | None = None,
+) -> dict[str, np.ndarray]:
     """Görüntüyü ortak okuyucuyla açar ve adımları işlem sırasıyla döndürür."""
     gray = load_image(path)
+    if size is not None and gray.shape[::-1] != size:
+        interpolation = cv2.INTER_AREA if all(a <= b for a, b in zip(size, gray.shape[::-1])) else cv2.INTER_CUBIC
+        gray = cv2.resize(gray, size, interpolation=interpolation)
     scale = config.detection_scale
     working_gray = gray
     if scale > 1:
