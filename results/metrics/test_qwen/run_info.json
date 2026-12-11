@@ -1,0 +1,25 @@
+{
+  "reference": "data/annotations/annotations.json",
+  "reference_sha256": "b91204b76cb2495ed17a3ebb03a9ea66bada84b5da443f181c5ebcb9b0ec205e",
+  "records": {
+    "results/predictions/test_qwen/B0-qwen.jsonl": "ca41bc0933748c3364e6140e0051cbed888ab1b5e3ebdc40fd23f92876f8a084",
+    "results/predictions/test_qwen/B1-corrupted-qwen.jsonl": "342694454da30560c211b6217d1b75925416ebd52b9b176b207a50786313f427",
+    "results/predictions/test_qwen/B1-hough-qwen.jsonl": "393cf2ffdf3b22b687b2b071cbfec6470597d206e27306d68a08427bc0ec9e84",
+    "results/predictions/test_qwen/B1-oracle-qwen.jsonl": "a28f26a9911388410f60fa0954cc0aabaee69753f76c8977551e5b90061588b6",
+    "results/predictions/test_qwen/B2-corrupted-qwen.jsonl": "a2a681e1ed01a02151cfbbfd7a40c10291de1d092ae1cafb1bea27709a993e92",
+    "results/predictions/test_qwen/B2-hough-qwen.jsonl": "fe344ee951dea93a8f08a7f4758b14a60a883c3f2667b8066097dd15760d7041",
+    "results/predictions/test_qwen/B2-oracle-qwen.jsonl": "ca6ed619059cdc16385bba387bcd8fb34362277024e3a5fc36519364a4a12498",
+    "results/predictions/test_qwen/B3-T-hough-qwen.jsonl": "69554ecf06819893d2d7cfeed5696c81f7bf0f7b3e00b905f0ac2c681ba2c672",
+    "results/predictions/test_qwen/B3-corrupted-qwen.jsonl": "77eb9f9ce67d563a3b66539b32b6fb9bcb374c1eb89936704176bfe161aad650",
+    "results/predictions/test_qwen/B3-hough-qwen.jsonl": "a1814880e5c79a53a5f2e92530d811864327abef39c5f674143273748021abfe",
+    "results/predictions/test_qwen/B3-oracle-qwen.jsonl": "cf8c581dff8dfd83ab7e1f148ae02370843f7cc1a2e8ffe7783e98b3be1f54a7",
+    "results/predictions/test_qwen/K2-corrupted-qwen.jsonl": "99d08600a53162ee7f2847e11ac8a34f2a176d8bb3511f0ea376281a1251702e",
+    "results/predictions/test_qwen/K2-hough-qwen.jsonl": "ce126075b29a6f02d86b9ba786c53a7d87b24e55b66c7258b65d785282329d9a",
+    "results/predictions/test_qwen/K2-oracle-qwen.jsonl": "642bcc094e2fcd1a73d6f49ff134bd930c55d7e27041bc185304947a75297b3e"
+  },
+  "geometry": {
+    "hough": "results/final_detector/test/large_arc.json",
+    "corrupted": "results/geometry/corrupted.json"
+  },
+  "skipped_tests": []
+}

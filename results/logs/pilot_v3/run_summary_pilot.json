@@ -1,7 +1,7 @@
 {
   "split": "pilot",
-  "n_images": 10,
-  "n_runs": 14,
+  "n_images": 2,
+  "n_runs": 6,
   "questions": [
     "count",
     "location",
@@ -9,251 +9,123 @@
     "morphology"
   ],
   "new_queries_executed": 0,
-  "backend": "hf_llava",
+  "backend": "mock",
   "model_id": "llava-hf/llava-1.5-13b-hf",
   "model_version": "llava-1.5-13b-hf-v1",
   "prompt_version": "v3.0",
-  "config_hash": "dc35fa7edb8d7ca2",
-  "git_commit": "a132388",
+  "config_hash": "abd4f166ad7084dc",
+  "git_commit": "33ac611",
   "hardware": {
-    "system": "Darwin",
-    "machine": "arm64",
-    "python": "3.12.13",
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.3",
     "torch_available": true,
-    "cuda_available": false,
-    "mps_available": true,
-    "cuda_device_name": null,
-    "cuda_vram_gib": null,
-    "ram_total_gib": 16.0,
-    "torch_version": "2.15.0"
+    "cuda_available": true,
+    "mps_available": false,
+    "cuda_device_name": "NVIDIA GeForce RTX 5090",
+    "cuda_vram_gib": 31.36,
+    "ram_total_gib": 60.43,
+    "torch_version": "2.11.0+cu128"
   },
-  "predictions_dir": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3",
-  "k1_output": null,
+  "predictions_dir": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions",
+  "k1_output": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/k1.json",
   "runs": {
     "B0-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B0-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/B0-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B1-oracle-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B1-oracle-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     },
     "B1-hough-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B1-hough-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/B1-hough-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B1-corrupted-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B1-corrupted-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B2-oracle-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B2-oracle-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     },
     "B2-hough-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B2-hough-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/B2-hough-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B2-corrupted-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B2-corrupted-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B3-oracle-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B3-oracle-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     },
     "B3-hough-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B3-hough-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/B3-hough-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "B3-corrupted-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B3-corrupted-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     },
     "B3-T-hough-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/B3-T-hough-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/B3-T-hough-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "K2-oracle-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/K2-oracle-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     },
     "K2-hough-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/K2-hough-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
+      "path": "/tmp/pytest-of-shannon/pytest-3/test_pilot_runner_end_to_end_a0/predictions/K2-hough-v3.jsonl",
+      "expected_unique": 8,
+      "present_unique": 8,
+      "total_rows": 8,
       "missing_count": 0,
       "missing_sample": [],
       "unexpected_count": 0,
       "duplicate_attempt_count": 0,
       "retried_count": 0,
-      "ok_count": 40,
+      "ok_count": 8,
       "failed_count": 0,
       "final_status_counts": {
-        "ok": 40
-      }
-    },
-    "K2-corrupted-v3": {
-      "path": "/private/tmp/claude-501/s/202468878966/scratchpad/selftest/pred/pilot_v3/K2-corrupted-v3.jsonl",
-      "expected_unique": 40,
-      "present_unique": 40,
-      "total_rows": 40,
-      "missing_count": 0,
-      "missing_sample": [],
-      "unexpected_count": 0,
-      "duplicate_attempt_count": 0,
-      "retried_count": 0,
-      "ok_count": 40,
-      "failed_count": 0,
-      "final_status_counts": {
-        "ok": 40
+        "ok": 8
       }
     }
   },
-  "timestamp_utc": "2026-12-10T09:00:39.193394+00:00"
+  "timestamp_utc": "2026-12-11T09:17:18.186827+00:00"
 }

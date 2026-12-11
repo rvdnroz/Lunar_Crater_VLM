@@ -1,0 +1,25 @@
+{
+  "reference": "results/geometry/pilot/oracle.json",
+  "reference_sha256": "b6815d36275d72aa20347b9d61a7e53bcc6dc085101a9ad46b7ad1d45507cff8",
+  "records": {
+    "results/predictions/pilot_v3/B0-v3.jsonl": "a5e7fafa92246d9faa33f46594bf538d4913b555ed5f8c8da4c82850f94cd411",
+    "results/predictions/pilot_v3/B1-oracle-v3.jsonl": "c04e4617a82346c33afb1daf7cc83b53c9bfc43e6d878e8c8c40fb499bba1b58",
+    "results/predictions/pilot_v3/B1-corrupted-v3.jsonl": "d4525cbe3dfd0e13c0efd5dd0225d634fdc969bbcf56a0a97466dd2d2ddb8c85",
+    "results/predictions/pilot_v3/B2-oracle-v3.jsonl": "56459d26f39e0539ad2576d646d0029a29f6a8fd81763194051f62c6390696c5",
+    "results/predictions/pilot_v3/B2-corrupted-v3.jsonl": "be5b28eea4d0bf639062d2d753931e4bd69253967e535221680352fc34720061",
+    "results/predictions/pilot_v3/B3-oracle-v3.jsonl": "9f7c25b3a6f30f30eb81d52d758d10521deffb162102ce4793f4c8bf2115ce3c",
+    "results/predictions/pilot_v3/B3-corrupted-v3.jsonl": "ca1b461fd4e9f97b3072c9bdea792839ba9a9da3ef80eab5c7365b02f3e2d859",
+    "results/predictions/pilot_v3/K2-oracle-v3.jsonl": "ae0bc6843f0033916c27a26e01512df62f16abb9ad768055c49400b50293b8ea",
+    "results/predictions/pilot_v3/K2-corrupted-v3.jsonl": "22684bca5996051b34885b92fa869d81e907e33034ec5c7a89e9f5a109048588",
+    "results/predictions/pilot_v4/B1-hough-v4.jsonl": "c0cbc4352675580a0b301a1b3926f224a35a602a5a0f65406226043566c1b66b",
+    "results/predictions/pilot_v4/B2-hough-v4.jsonl": "d58d942cadc57e122ff1af968e3dc4ffb6ca785e4986a941ca09477782a7c35e",
+    "results/predictions/pilot_v4/B3-T-hough-v4.jsonl": "4b2a6f849e1932cef08ced4ab77826a3e5e06b69a9db4dff235d404fd25f05d6",
+    "results/predictions/pilot_v4/B3-hough-v4.jsonl": "01c0f1a78a1dc963524ede79d4e0f616445c45a7f3260ada2701d8d59f37cf99",
+    "results/predictions/pilot_v4/K2-hough-v4.jsonl": "78fa8c0d58ba74275301a80bea37a9385fc310dd5ad7ecbd8c2efaf3d6d4769c"
+  },
+  "geometry": {
+    "hough": "results/large_pilot/geometry/hough.json",
+    "corrupted": "results/geometry/pilot/corrupted.json"
+  },
+  "skipped_tests": []
+}

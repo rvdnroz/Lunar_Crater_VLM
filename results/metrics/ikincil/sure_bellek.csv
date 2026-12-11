@@ -1,0 +1,13 @@
+deney,question_type,n,sure_ortanca_s,sure_p95_s,vram_tepe_gb,ram_tepe_gb
+llava_v3,count,2100,0.25,0.37,9.2,2.06
+llava_v3,location,2166,3.61,9.78,9.53,2.06
+llava_v3,morphology,2100,1.9,2.39,9.23,2.06
+llava_v3,size,2103,1.84,2.1,9.31,2.06
+llava_v4,count,750,0.27,0.4,8.22,2.07
+llava_v4,location,753,3.55,6.75,8.64,2.07
+llava_v4,morphology,750,2.02,2.76,8.25,2.07
+llava_v4,size,750,2.0,2.37,8.32,2.07
+qwen,count,2100,0.2,0.29,6.66,2.51
+qwen,location,2175,6.21,13.0,6.68,2.51
+qwen,morphology,2100,2.78,3.85,6.67,2.51
+qwen,size,2100,2.24,2.54,6.69,2.51

@@ -1,0 +1,10 @@
+test_id,hypothesis,arm_a,arm_b,metric,test,n_pairs,p_value,effect_size,diff_estimate,diff_ci_low,diff_ci_high,p_holm,reject_h0
+H1a,H1,B2-hough,B0,count_abs_error,wilcoxon,10,0.001953125,-1.0,-16.8,-32.824999999999974,-3.5,0.017578125,True
+H1b,H1,B2-hough,B0,f1,wilcoxon,10,0.00390625,1.0,0.35160477748836794,0.22713638716356113,0.48101363287250376,0.02734375,True
+H1c,H1,B3-hough,B0,count_abs_error,wilcoxon,10,0.001953125,-1.0,-16.8,-32.824999999999974,-3.5,0.017578125,True
+H1d,H1,B3-hough,B0,f1,wilcoxon,10,0.00390625,1.0,0.3784150384150384,0.24568506006006008,0.5124301948051948,0.02734375,True
+H2a,H2,B2-hough,B0,hallucination_any,mcnemar_exact,10,1.0,0.0,0.0,0.0,0.0,1.0,False
+H2b,H2,B3-hough,B0,hallucination_any,mcnemar_exact,10,1.0,0.0,0.0,0.0,0.0,1.0,False
+H3a,H3,B3-oracle,B3-hough,count_abs_error,wilcoxon,10,0.00390625,-1.0,-4.0,-6.8,-1.8,0.02734375,True
+H3b,H3,B3-oracle,B3-corrupted,count_abs_error,wilcoxon,10,1.0,0.0,0.0,0.0,0.0,1.0,False
+H3c,H3,B3-hough,B3-corrupted,count_abs_error,wilcoxon,10,0.00390625,1.0,4.0,1.8,6.8,0.02734375,True

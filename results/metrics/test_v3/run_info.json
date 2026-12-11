@@ -1,0 +1,25 @@
+{
+  "reference": "data/annotations/annotations.json",
+  "reference_sha256": "b91204b76cb2495ed17a3ebb03a9ea66bada84b5da443f181c5ebcb9b0ec205e",
+  "records": {
+    "results/predictions/test_v3/B0-v3.jsonl": "f76262c2cc2c0e97da87e703804797b8a3f6b825218459d745586db6cd3d44f4",
+    "results/predictions/test_v3/B1-corrupted-v3.jsonl": "b6c3f7883e985766ffdcaf87a0b84d09595dfe8835a5a7a328614d8794f735e9",
+    "results/predictions/test_v3/B1-hough-v3.jsonl": "09ce2c4328092e5bac18306375ae975436b80ef871bc2dc25b166a35e51316f8",
+    "results/predictions/test_v3/B1-oracle-v3.jsonl": "beb98b444ce30a2cb624b017adc34ac211a3439905f4d25d8642f69e09f87cf9",
+    "results/predictions/test_v3/B2-corrupted-v3.jsonl": "4134a650a5214614a32f0dc7432111c789a2aed5b68f81ee63ba668135feea03",
+    "results/predictions/test_v3/B2-hough-v3.jsonl": "50969e04b56481461839f7cd2882221d756702ba603b67079697d2ba2e85a49e",
+    "results/predictions/test_v3/B2-oracle-v3.jsonl": "6843fe1c3edfa11aaa2022c24905f410c24da155452d28043916a9f9d93d5d6f",
+    "results/predictions/test_v3/B3-T-hough-v3.jsonl": "711b20c6aad61f946a340ba499645267e2ae15c0352e9f339a87a532acc3c0ce",
+    "results/predictions/test_v3/B3-corrupted-v3.jsonl": "5637446518befdefae2e503ab7603b7b2964964cf537f8ca82bcb2b45a7e4a78",
+    "results/predictions/test_v3/B3-hough-v3.jsonl": "c13bf32efe2ca976aef2b954d1d2a7ef58cd68a5536e3998822d76757fa7f882",
+    "results/predictions/test_v3/B3-oracle-v3.jsonl": "a728fddbfac25dd1f609c5e2aeb1b5e457be964b203e84b1e0ac48a41ad5b020",
+    "results/predictions/test_v3/K2-corrupted-v3.jsonl": "fc18926dff437eb48168c4ce41658662ae5b999d0952f32c9e591392a058effa",
+    "results/predictions/test_v3/K2-hough-v3.jsonl": "24a57a566f8ec6f0067ea76e0bdce32b637a439121344cf743628ed9cf26d9ee",
+    "results/predictions/test_v3/K2-oracle-v3.jsonl": "d10297c06092f03c5c63f704db20d1d85fa6c6984961ea0d7f4df9b6e9f164bd"
+  },
+  "geometry": {
+    "hough": "results/geometry/hough.json",
+    "corrupted": "results/geometry/corrupted.json"
+  },
+  "skipped_tests": []
+}
