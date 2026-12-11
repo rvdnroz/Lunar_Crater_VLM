@@ -262,6 +262,7 @@ def run_experiments(
                         image=raw_img,
                         geometry=geom_record,
                         mosaic_config=mosaic_config if condition == "B3" else None,
+                        geometry_decimals=exp_cfg.get("geometry_decimals"),
                     )
 
                     for q in pending_qs:

@@ -27,6 +27,7 @@ def build_condition_input(
     image: np.ndarray | None,
     geometry: Mapping[str, Any] | None = None,
     mosaic_config: MosaicConfig | None = None,
+    geometry_decimals: int | None = None,
 ) -> ConditionInput:
     """B0, B1, B2, B3, B3-T ve K2 için tek RGB görüntü (varsa) ve geometri metni üretir."""
     if condition == "B0":
@@ -41,7 +42,7 @@ def build_condition_input(
     validate_geometry_record(geometry)
 
     if condition == "K2":
-        return ConditionInput(None, geometry_text(geometry))
+        return ConditionInput(None, geometry_text(geometry, geometry_decimals))
 
     if image is None:
         raise ValueError(f"{condition} koşulu için kaynak görüntü gereklidir.")
@@ -50,16 +51,16 @@ def build_condition_input(
     if condition == "B1":
         return ConditionInput(mark_geometry(image, geometry))
     if condition == "B2":
-        return ConditionInput(Image.fromarray(image).convert("RGB"), geometry_text(geometry))
+        return ConditionInput(Image.fromarray(image).convert("RGB"), geometry_text(geometry, geometry_decimals))
     if condition == "B3":
         if mosaic_config is None:
             raise ValueError("B3 için mozaik ayarları gerekli.")
         mosaic, transforms = build_mosaic(image, geometry, mosaic_config)
-        return ConditionInput(mosaic, geometry_text(geometry), transforms)
+        return ConditionInput(mosaic, geometry_text(geometry, geometry_decimals), transforms)
     if condition == "B3-T":
         if geometry["geometry_source"] != "hough":
             raise ValueError("B3-T yalnız Hough geometrisiyle çalışır.")
-        return ConditionInput(mark_geometry(image, geometry), geometry_text(geometry))
+        return ConditionInput(mark_geometry(image, geometry), geometry_text(geometry, geometry_decimals))
     raise ValueError(f"Desteklenmeyen görsel koşul: {condition}")
 
 

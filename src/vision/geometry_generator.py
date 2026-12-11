@@ -17,18 +17,21 @@ from src.vision.geometry_corruption import CorruptionConfig, corrupt_geometry
 from src.vision.visual_marker import mark_geometry
 
 
-def geometry_text(record: Mapping[str, Any]) -> str:
-    """Tüm geometri kaynakları için aynı normalize koordinat gösterimini kullanır."""
+def geometry_text(record: Mapping[str, Any], decimals: int | None = None) -> str:
+    """Tüm geometri kaynakları için aynı normalize koordinat gösterimini kullanır.
+
+    ``decimals`` verilmezse eski gösterim (8 anlamlı basamak) korunur.
+    """
     validate_geometry_record(record)
     lines = [
         f"Aday sayısı: {record['crater_count']}",
         "Normalize koordinatlar: x = x_px / genişlik, y = y_px / yükseklik, r = r_px / genişlik.",
         "Orijin sol üst köşedir.",
     ]
+    spec = ".8g" if decimals is None else f".{decimals}f"
     for crater in record["craters"]:
-        lines.append(
-            f"id={crater['id']} x={crater['x']:.8g} y={crater['y']:.8g} r={crater['r']:.8g}"
-        )
+        x, y, r = (format(crater[k], spec) for k in ("x", "y", "r"))
+        lines.append(f"id={crater['id']} x={x} y={y} r={r}")
     return "\n".join(lines) + "\n"
 
 
