@@ -17,6 +17,18 @@ Bu belgedeki kararlar **model sonuçları görülmeden önce** alınmıştır (P
 | K7 | Referans etiket yöntemi | 150 test görüntüsü yürütücü tarafından Roboflow arayüzünde kutu aracıyla elle etiketlendi (Auto Label kullanılmadı); kutular daireye çevrildi. Kör tekrar (30 görüntü) elle yapılır. Ayrıntılar: `docs/ANNOTATION_GUIDE.md` §1.1. | `src/dataset/import_yolo.py` | Tüm ekip (raporlama) |
 | K8 | Ayar ve test ayrımı (P03) | Hough parametreleri, prompt şablonları ve bozulma ayarları **test görüntüleri ve test etiketleri kullanılmadan** belirlenir. Ayar için pilot görüntüleri ya da test seti dışındaki LUCID görüntüleri kullanılır. | — | Öğrenci 2 ve 3 |
 
+## K9: raporda yazılacak sapmalar
+
+1. LLaVA-LE ağırlıkları yayımlanmadı; temel `llava-hf/llava-1.5-13b-hf` (4 bit NF4) kullanıldı (İP2 B planı). LLaVA-LE'ye özgü iddialar ve hakem skoru karşılaştırması geri çekildi.
+2. Öneri §2.10 ve §3.3'teki "ağırlıklar açık" ifadesi yanlış çıktı.
+3. `large_arc` / `final` profil seçimi test sonuçlarına bakılarak yapıldı.
+4. **v3.1, test sonuçları görüldükten sonra yapılan bir hata düzeltmesidir** (kesilen cevaplar). v3 sonuçları da raporda kalır.
+5. Test kümesi v1 prompt'larıyla da çalıştırılmıştı; o kayıtlar analizde kullanılmadı.
+6. Etiketleme Roboflow'da kutu ile yapıldı (öneride CVAT/LabelMe).
+7. Çıkarım RTX 5090'da yapıldı (öneride 8 GB dizüstü). LLaVA tepe VRAM 9,5 GB.
+8. Qwen3-VL ve CNN dedektörü öneride yoktu; ayrı **ek deney** olarak verilir. Model adları olduğu gibi yazılır.
+9. Morfoloji hakemi Qwen3-VL-8B; kanıt alanı boş kaldığı için isteme biçim notu eklendi (ölçütler aynı).
+
 ## Doğrulayıcı testler (değişmedi)
 
 | Test | Karşılaştırma | Metrik (soru) | Test |

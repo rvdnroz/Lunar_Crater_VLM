@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from src.dataset.annotation_utils import build_geometry_record
@@ -76,6 +77,16 @@ def test_end_to_end(tmp_path):
     s = summary_table(m)
     assert {"count_mae", "micro_f1"} <= set(s.columns)
     assert (k1[k1.question_type == "location"].recall <= 1).all()
+    # Sayım satırlarında P/R/F1 ve halüsinasyon tanımsız (VLM kolları ve K1).
+    s_all = summary_table(pd.concat([m, k1], ignore_index=True))
+    cnt = s_all[s_all.question_type == "count"]
+    assert {"B0", "K1-hough"} <= set(cnt.arm)
+    cols = ["micro_precision", "micro_recall", "micro_f1", "macro_f1", "hallucination_any_share"]
+    assert cnt[cols].isna().all().all(), cnt[["arm"] + cols]
+    assert cnt.count_mae.notna().all()
+    assert k1[k1.question_type == "count"][["tp", "fp", "fn", "f1"]].isna().all().all()
+    loc = s_all[s_all.question_type == "location"]
+    assert loc.micro_f1.between(0, 1).all()
 
     conf = confirmatory_table(m, n_boot=50)
     assert len(conf) == 9 and conf.p_holm.between(0, 1).all()

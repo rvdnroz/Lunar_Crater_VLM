@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import yaml
 from PIL import Image
 
 from app import analyze_lunar_image
@@ -69,11 +70,23 @@ def test_checkpoint_append_resume_and_audit(tmp_path: Path):
     assert audit["duplicate_attempt_count"] == 0
 
 
+def _isolated_config(tmp_path: Path) -> Path:
+    """Gerçek ``results/logs`` kayıtlarının üzerine yazılmasın diye logs_dir'i tmp'ye yönlendirir."""
+    cfg = yaml.safe_load(Path("configs/experiments.yaml").read_text(encoding="utf-8"))
+    for name, split_cfg in cfg["splits"].items():
+        split_cfg["logs_dir"] = str(tmp_path / "logs" / name)
+    path = tmp_path / "experiments.yaml"
+    path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    return path
+
+
 def test_pilot_runner_end_to_end_and_evaluation_compatibility(tmp_path: Path):
     out_dir = tmp_path / "predictions"
+    cfg_path = _isolated_config(tmp_path)
     selected = ["B0-v3", "B1-hough-v3", "B2-hough-v3", "B3-hough-v3", "B3-T-hough-v3", "K2-hough-v3"]
 
     summary1 = run_experiments(
+        experiments_config_path=cfg_path,
         split="pilot",
         selected_runs=selected,
         limit=2,
@@ -90,6 +103,7 @@ def test_pilot_runner_end_to_end_and_evaluation_compatibility(tmp_path: Path):
 
     # Resume tekrar çalıştırıldığında 0 yeni sorgu yapılmalı
     summary2 = run_experiments(
+        experiments_config_path=cfg_path,
         split="pilot",
         selected_runs=selected,
         limit=2,
@@ -98,6 +112,7 @@ def test_pilot_runner_end_to_end_and_evaluation_compatibility(tmp_path: Path):
         resume=True,
     )
     assert summary2["new_queries_executed"] == 0
+    assert (tmp_path / "logs" / "pilot" / "run_summary_pilot.json").exists()
 
     # Öğrenci 1'in run_evaluation.py hattıyla doğrudan uyumluluk testi
     jsonl_files = sorted(out_dir.glob("*.jsonl"))

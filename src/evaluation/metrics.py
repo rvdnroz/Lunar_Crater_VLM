@@ -133,9 +133,15 @@ def largest_k(circles: np.ndarray, k: int) -> np.ndarray:
 
 
 def pooled_hallucination_rate(n_hallucinated: Iterable[int], n_pred: Iterable[int]) -> float:
-    """Tüm görüntülerde toplam eşleşmeyen tahmin / toplam tahmin."""
-    h, n = sum(n_hallucinated), sum(n_pred)
-    return h / n if n else NAN
+    """Tüm görüntülerde toplam eşleşmeyen tahmin / toplam tahmin.
+
+    Tanımsız (NaN) satırlar (ör. sayım sorusu) atlanır; tanımlı satır yoksa NaN.
+    """
+    h = np.asarray(list(n_hallucinated), dtype=float)
+    n = np.asarray(list(n_pred), dtype=float)
+    ok = ~(np.isnan(h) | np.isnan(n))
+    total = n[ok].sum()
+    return float(h[ok].sum() / total) if total else NAN
 
 
 # ---------------------------------------------------------------------------
@@ -277,13 +283,22 @@ def summarize(image_metrics: pd.DataFrame | Sequence[Mapping[str, Any]]) -> dict
 
     ``micro_*`` değerleri TP/FP/FN toplamlarından, ``macro_f1`` görüntü F1
     ortalamasından hesaplanır. Dışlanan (``included=False``) satırlar atlanır.
+    TP/FP/FN'si tanımsız (NaN) satırlar (ör. sayım sorusu) mikro toplamlara
+    girmez; hiç tanımlı satır yoksa ``micro_*`` NaN olur. Aksi hâlde NaN'lar
+    0 toplanır ve boş küme kuralı yanlışlıkla 1,0 verir. Boş girdi de bu
+    nedenle ``micro_*`` = NaN verir (eskiden 1,0).
     """
     df = pd.DataFrame(image_metrics)
     n_total = len(df)
     n_parse_failed = int(df["parse_failed"].sum()) if n_total else 0
     df = df[df["included"]] if n_total else df
-    tp, fp, fn = (float(df[c].sum()) if len(df) else 0.0 for c in ("tp", "fp", "fn"))
-    micro_p, micro_r, micro_f1 = precision_recall_f1(int(tp), int(tp + fp), int(tp + fn))
+    matched = df[df[["tp", "fp", "fn"]].notna().all(axis=1)] if len(df) else df
+    if len(matched):
+        tp, fp, fn = (int(matched[c].sum()) for c in ("tp", "fp", "fn"))
+        micro_p, micro_r, micro_f1 = precision_recall_f1(tp, tp + fp, tp + fn)
+    else:
+        micro_p = micro_r = micro_f1 = NAN
+    hall_any = df["hallucination_any"].dropna() if len(df) else pd.Series(dtype=object)
     return {
         "n_images": n_total,
         "n_included": len(df),
@@ -296,7 +311,7 @@ def summarize(image_metrics: pd.DataFrame | Sequence[Mapping[str, Any]]) -> dict
         "macro_f1": float(np.nanmean(df["f1"])) if len(df) and df["f1"].notna().any() else NAN,
         "radius_rel_error_mean": float(np.nanmean(df["radius_rel_error_mean"])) if len(df) and df["radius_rel_error_mean"].notna().any() else NAN,
         "hallucination_rate_pooled": pooled_hallucination_rate(df["n_hallucinated"], df["n_pred"]) if len(df) else NAN,
-        "hallucination_any_share": float(df["hallucination_any"].astype(bool).mean()) if len(df) else NAN,
+        "hallucination_any_share": float(hall_any.astype(bool).mean()) if len(hall_any) else NAN,
         "copy_rate_mean": float(np.nanmean(df["copy_rate"])) if len(df) and df["copy_rate"].notna().any() else NAN,
     }
 

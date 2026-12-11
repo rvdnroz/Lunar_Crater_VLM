@@ -12,9 +12,11 @@ from src.evaluation.metrics import (
     evaluate_geometry_record,
     evaluate_image,
     largest_k,
+    pooled_hallucination_rate,
     precision_recall_f1,
     summarize,
 )
+from src.evaluation.run_evaluation import _count_only
 from src.evaluation.statistical_analysis import (
     CONFIRMATORY_TESTS,
     bootstrap_mean_ci,
@@ -216,6 +218,32 @@ def test_summarize():
     assert s["micro_f1"] == pytest.approx(2 / 3)
     assert s["count_mae"] == pytest.approx(0.5)
     assert count_mae([1, float("nan"), 3]) == 2
+
+
+def test_summarize_count_rows_are_undefined():
+    """Sayım satırlarında P/R/F1 ve halüsinasyon tanımsızdır; 1,0 ya da 0,0 değil."""
+    ref = np.array([[10, 10, 5], [40, 40, 5]])
+    counts = [_count_only(evaluate_image(ref, None, pred_count=n)) for n in (2, 5)]
+    s = summarize(counts)
+    for k in ("micro_precision", "micro_recall", "micro_f1", "macro_f1",
+              "hallucination_rate_pooled", "hallucination_any_share"):
+        assert math.isnan(s[k]), k
+    assert s["count_mae"] == pytest.approx(1.5)
+    # Gerçek "iki küme de boş" kuralı konum satırlarında korunur.
+    empty = summarize([evaluate_image(np.zeros((0, 3)), np.zeros((0, 3)))])
+    assert empty["micro_f1"] == 1.0
+    # Karışık grupta tanımsız satırlar konum özetini bozmaz.
+    loc = evaluate_image(ref, np.array([[10, 10, 5], [90, 90, 5]]))
+    mixed = summarize([loc, *counts])
+    assert mixed["micro_f1"] == pytest.approx(0.5)
+    assert mixed["hallucination_rate_pooled"] == pytest.approx(0.5)
+    assert mixed["hallucination_any_share"] == 1.0
+
+
+def test_pooled_hallucination_rate_skips_nan():
+    assert pooled_hallucination_rate([1, np.nan, 2], [4, np.nan, 4]) == pytest.approx(3 / 8)
+    assert math.isnan(pooled_hallucination_rate([np.nan], [np.nan]))
+    assert math.isnan(pooled_hallucination_rate([], []))
 
 
 # ---------------- statistics (D24–D27) ----------------

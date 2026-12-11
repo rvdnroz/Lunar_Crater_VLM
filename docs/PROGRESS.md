@@ -170,3 +170,28 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 
 - `experiments/dedup_sensitivity.py`, `results/metrics/test_v3_tekrarsiz/`. 3.750 birebir tekrar silindi.
 - B3-oracle F1 0,393 → 0,443; 9 doğrulayıcı testte karar aynı. Rapor notu: `docs/ARA_RAPOR_v3.md`.
+
+## 2026-12-11 — Görev 1.1: sayım satırlarındaki P/R/F1 hatası düzeltildi
+
+- Sorun: `summary.csv` sayım satırlarında üç hata vardı. (1) VLM kollarında P/R/F1 = 1,0: NaN tp/fp/fn toplanınca 0 oluyor, "iki küme boş" kuralı 1,0 veriyordu. (2) K1-hough sayım satırında P boş, R/F1 = 0,0: `evaluate_k1` eşleşme alanlarını silmiyordu. (3) `hallucination_any_share` = 0,0: `None` → `False`.
+- Düzeltme: `summarize()` tp/fp/fn'si tanımsız satırları mikro toplama katmıyor (hiç yoksa ya da girdi boşsa NaN); halüsinasyon payı yalnız tanımlı satırlardan. `pooled_hallucination_rate` NaN satırları atlıyor (karışık gruplarda sonuç artık NaN'a dönmüyor). Sayım satırı temizliği `_count_only()` ile VLM ve K1 için ortak. Konum satırlarında "iki küme boş = 1,0" kuralı aynen korunuyor.
+- Etki: hipotez testleri (`count_abs_error`, konum F1), alt gruplar ve `arm_metrics_ci.csv` değişmez.
+- Güncellenen çıktılar (12 dosya): `results/metrics/{test_v3,test_v4,test_qwen}/{summary,image_metrics}.csv` ve `results/metrics/ikincil/*_summary.csv` (6). Girdilerin SHA-256 özetleri `run_info.json` ile doğrulandı (CRLF normalleştirilerek).
+  - `summary.csv` ve `ikincil/*_summary.csv`: düzeltilmiş kodla yeniden üretildi; git diff'inde her dosyada yalnız 29 sayım satırı değişti (116 hücre).
+  - `image_metrics.csv`: yeniden üretim, bu Windows ortamında bazı konum/boyut satırlarında son ondalık basamakta farklı yuvarlama verdi (ör. `mean_iou` …645 → …646; numpy/scipy sürüm farkı). Bu gürültüyü commit etmemek için dosyalar git'teki orijinalden başlatılıp yalnız 150 K1 sayım satırının eşleşme alanları boşaltıldı; diğer satırlar bayt bayt orijinal. Sonuç, yeniden üretimle sayısal olarak aynı (rtol 1e-12).
+- Ek bulgu: `tests/test_experiment_runner.py` her çalıştığında gerçek `results/logs/pilot_v3/run_summary_pilot.json` kaydının üzerine yazıyordu (`logs_dir` ayardan geliyordu). Test artık `logs_dir`'i tmp'ye yönlendiren bir ayar kopyası kullanıyor; üretim koduna dokunulmadı. Üzerine yazılan kayıt git'ten geri yüklendi.
+- Testler: `test_summarize_count_rows_are_undefined` (karışık grup dahil), `test_pooled_hallucination_rate_skips_nan`, `test_end_to_end` genişletildi; ilk ikisi eski kodda başarısız. Tüm paket 94/94 geçti ve çalışma ağacında yan etki bırakmıyor (Windows, Python 3.13; opencv geçici venv'e kuruldu, Unix'e özgü `resource` modülü yalnız test sırasında taklit edildi).
+- Kanıt: `src/evaluation/metrics.py` (`summarize`, `pooled_hallucination_rate`), `src/evaluation/run_evaluation.py` (`_count_only`), `tests/test_evaluation.py`, `tests/test_run_evaluation.py`, `tests/test_experiment_runner.py`.
+
+## 2026-12-11 — Görev 1.4: K9 sapma kaydı protokole eklendi
+
+- `PLAN_13_ARALIK.md` §3'teki 9 madde değiştirilmeden `docs/EXPERIMENT_PROTOCOL.md` dosyasına "K9: raporda yazılacak sapmalar" başlığıyla eklendi. K1–K8 değişmedi.
+- Kanıt: `docs/EXPERIMENT_PROTOCOL.md` §K9.
+
+## 2026-12-11 — Görev 1.3: morfoloji hakemi insan kalibrasyonu
+
+- Öğrenci 1, 30 cevabı (`human_scores_template.csv`, seed 2209) hakem puanlarını görmeden puanladı. Puanlama sayfası yeniden üretildi (`~/Desktop/krater_etiketleme/hakem_kontrol/puanlama.html`; Türkçe çeviri ve isteğe bağlı referans/kanıt daireleri eklendi, hakem puanları ve koşul adları sayfada yok).
+- Sonuç (`rubric.calibration_table`): görsel doğruluk n=30, kesin uyum 0,533, ağırlıklı κ −0,049; kanıt tutarlılığı n=27, 0,222, κ −0,157; uydurmadan kaçınma n=30, 0,167, κ 0,053. Üç boyut da rubrik §5 eşiğinin (0,40) altında.
+- Uyuşmazlığın yönü: uydurmadan kaçınmada hakem ortalaması 1,73, insan 0,90; görsel doğrulukta hakem 0,60, insan 0,97; kanıt tutarlılığında hakem 0/2 uçlarında, insan çoğunlukla 1.
+- Karar (Öğrenci 1): morfoloji sonuçlarında hakem puanları kullanılacak.
+- Kanıt: `results/metrics/test_v3/judge/human_scores.csv`, `results/metrics/test_v3/morphology_calibration.csv`. `morphology_scores.csv` ve `morphology_summary.csv` değişmedi.

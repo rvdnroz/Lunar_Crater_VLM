@@ -124,6 +124,20 @@ def _count(parsed: Any) -> float:
     raise ValueError("sayım alanı yok")
 
 
+# Sayım sorusunda konum eşleşmesi yoktur; bu alanlar tanımsız (NaN) kalmalıdır.
+_MATCH_ONLY_FIELDS = ("tp", "fp", "fn", "precision", "recall", "f1", "n_pred", "n_hallucinated",
+                      "hallucination_rate", "mean_iou", "radius_rel_error_mean", "copy_rate")
+
+
+def _count_only(res: dict[str, Any]) -> dict[str, Any]:
+    """Sayım satırından eşleşmeye dayalı metrikleri siler (VLM ve K1 için ortak)."""
+    res = dict(res)
+    for k in _MATCH_ONLY_FIELDS:
+        res[k] = np.nan
+    res["hallucination_any"] = None
+    return res
+
+
 # ---------------------------------------------------------------------------
 # Görüntü düzeyi değerlendirme
 # ---------------------------------------------------------------------------
@@ -165,11 +179,8 @@ def evaluate_records(
                 "condition": rec.condition, "geometry_source": gs, "arm": rec.arm, "note": note}
         for pol in policies:
             if q == "count":
-                res = evaluate_image(ref, None, pred_count=count, parse_failed=not ok, parse_failure_policy=pol)
-                for k in ("tp", "fp", "fn", "precision", "recall", "f1", "n_pred", "n_hallucinated",
-                          "hallucination_rate", "mean_iou", "copy_rate"):
-                    res[k] = np.nan
-                res["hallucination_any"] = None
+                res = _count_only(evaluate_image(ref, None, pred_count=count, parse_failed=not ok,
+                                                 parse_failure_policy=pol))
             else:
                 res = evaluate_image(ref, pred, parse_failed=not ok, parse_failure_policy=pol,
                                      evidence_px=evidence, ref_top_k=SIZE_REF_TOP_K if q == "size" else None)
@@ -193,7 +204,7 @@ def evaluate_k1(reference: Mapping[str, Mapping[str, Any]], hough: Mapping[str, 
                 "arm": "K1-hough", "note": "", "policy": "empty"}
         res_loc = evaluate_image(ref, pred)
         rows.append({**base, "question_type": "location", **res_loc})
-        res_cnt = evaluate_image(ref, None, pred_count=float(len(pred)))
+        res_cnt = _count_only(evaluate_image(ref, None, pred_count=float(len(pred))))
         rows.append({**base, "question_type": "count", **res_cnt})
         size_pred = largest_k(pred, SIZE_REF_TOP_K)
         rows.append({**base, "question_type": "size", **evaluate_image(ref, size_pred, ref_top_k=SIZE_REF_TOP_K)})
