@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Colab v3 tam hat (İngilizce yer tutuculu JSON promptlar, llava-1.5-13b-hf 4bit NF4):
-#   ./colab_run.sh --smoke-only   -> 3 pilot görüntüde B0-v3 + B2-oracle-v3 (hızlı doğrulama)
-#   ./colab_run.sh --pilot-only   -> smoke + tam pilot_v3 (14 koşul) + pilot değerlendirme
-#   ./colab_run.sh                -> smoke + pilot_v3 + test_v3 Grup A-D + audit + değerlendirme
+#   ./scripts/colab_run.sh --smoke-only   -> 3 pilot görüntüde B0-v3 + B2-oracle-v3 (hızlı doğrulama)
+#   ./scripts/colab_run.sh --pilot-only   -> smoke + tam pilot_v3 (14 koşul) + pilot değerlendirme
+#   ./scripts/colab_run.sh                -> smoke + pilot_v3 + test_v3 Grup A-D + audit + değerlendirme
 set -uo pipefail
 MODE="all"
 if [[ "${1:-}" == "--smoke-only" ]]; then
@@ -52,4 +52,4 @@ done
 python -m experiments.experiment_runner --split test --out-dir $R/test_v3 --audit-only
 python -m src.evaluation.run_evaluation --records "$R/test_v3/*.jsonl" --reference data/annotations/annotations.json \
   --geometry hough=results/geometry/hough.json corrupted=results/geometry/corrupted.json --out results/metrics/test_v3
-python -m src.evaluation.report_figures --metrics results/metrics/test_v3 --out results/figures_vlm_v3
+python -m src.evaluation.report_figures --metrics results/metrics/test_v3 --out results/figures_vlm/v3

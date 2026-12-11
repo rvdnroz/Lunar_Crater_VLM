@@ -32,3 +32,9 @@ TUBITAK_2209A_Arastirma_Onerisi_Nihai*.docx
 .DS_Store
 Thumbs.db
 data/raw/
+
+# yerel, gönderilmeyen
+_yerel/
+logs/
+.qwen_deps/
+.det_deps/

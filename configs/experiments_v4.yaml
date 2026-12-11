@@ -1,0 +1,48 @@
+# v4: yalnız Hough geometrisi değişen 5 koşul (dedektör: large_arc, Öğrenci 2, origin/main 9063ab7).
+# Model, promptlar (v3.0) ve diğer ayarlar experiments.yaml ile aynıdır.
+
+prompt_version: "v3.0"
+model_config: "configs/model.yaml"
+detector_config: "configs/detector_large_pilot.yaml"
+questions:
+  - "count"
+  - "location"
+  - "size"
+  - "morphology"
+
+splits:
+  pilot:
+    manifest: "data/metadata/dataset_manifest.csv"
+    split_name: "pilot"
+    oracle_geometry: "results/geometry/pilot/oracle.json"
+    hough_geometry: "results/large_pilot/geometry/hough.json"
+    corrupted_geometry: "results/geometry/pilot/corrupted.json"
+    predictions_dir: "results/predictions/pilot_v4"
+    logs_dir: "results/logs/pilot_v4"
+    k1_output: "results/predictions/pilot_v4/k1.json"
+  test:
+    manifest: "data/metadata/dataset_manifest.csv"
+    split_name: "test"
+    oracle_geometry: "data/annotations/annotations.json"
+    hough_geometry: "results/final_detector/test/large_arc.json"
+    corrupted_geometry: "results/geometry/corrupted.json"
+    predictions_dir: "results/predictions/test_v4"
+    logs_dir: "results/logs/test_v4"
+    k1_output: "results/predictions/test_v4/k1.json"
+
+runs:
+  - run_id: "B1-hough-v4"
+    condition: "B1"
+    geometry_source: "hough"
+  - run_id: "B2-hough-v4"
+    condition: "B2"
+    geometry_source: "hough"
+  - run_id: "B3-hough-v4"
+    condition: "B3"
+    geometry_source: "hough"
+  - run_id: "B3-T-hough-v4"
+    condition: "B3-T"
+    geometry_source: "hough"
+  - run_id: "K2-hough-v4"
+    condition: "K2"
+    geometry_source: "hough"

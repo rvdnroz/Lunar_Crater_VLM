@@ -3,12 +3,12 @@
 # llava-hf/llava-1.5-13b-hf, 4bit NF4, prompt v3.0. Ayarlar configs/ altında sabittir; değiştirme.
 #
 # Kullanım:
-#   bash run_5090.sh --setup        .venv kurar (torch cu128 + requirements), sonra durur
-#   bash run_5090.sh --check        yalnızca ortam denetimi (GPU, torch, bitsandbytes, testler)
-#   bash run_5090.sh --smoke-only   denetim + 3 görüntüde B0-v3 ve B2-oracle-v3
-#   bash run_5090.sh --pilot-only   denetim + smoke + pilot_v3 (560 soru) + pilot değerlendirme
-#   bash run_5090.sh --test-only    pilot_v3 bitmiş olmalı: test_v3 Grup A-D + denetim + değerlendirme
-#   bash run_5090.sh                her şey: smoke + pilot_v3 + test_v3 + denetim + değerlendirme + grafik
+#   bash scripts/run_5090.sh --setup        .venv kurar (torch cu128 + requirements), sonra durur
+#   bash scripts/run_5090.sh --check        yalnızca ortam denetimi (GPU, torch, bitsandbytes, testler)
+#   bash scripts/run_5090.sh --smoke-only   denetim + 3 görüntüde B0-v3 ve B2-oracle-v3
+#   bash scripts/run_5090.sh --pilot-only   denetim + smoke + pilot_v3 (560 soru) + pilot değerlendirme
+#   bash scripts/run_5090.sh --test-only    pilot_v3 bitmiş olmalı: test_v3 Grup A-D + denetim + değerlendirme
+#   bash scripts/run_5090.sh                her şey: smoke + pilot_v3 + test_v3 + denetim + değerlendirme + grafik
 #
 # Her adım checkpoint'lidir (--resume varsayılan): kesilirse AYNI komutu tekrar çalıştır.
 # Ortam değişkenleri (hepsi isteğe bağlı):
@@ -21,7 +21,7 @@
 #   PRED_ROOT         tahmin kök klasörü (varsayılan results/predictions)
 #   METRICS_ROOT      metrik kök klasörü (varsayılan results/metrics)
 set -uo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 MODE="all"
 case "${1:-}" in
@@ -60,7 +60,7 @@ setup_venv() {
   python -m pip install -q torch --index-url "$TORCH_INDEX_URL" || die "torch kurulamadı ($TORCH_INDEX_URL)"
   python -m pip install -q -r requirements.txt || die "requirements kurulamadı"
   python -m pip install -q -U "bitsandbytes>=0.45" || die "bitsandbytes kurulamadı"
-  log "Kurulum tamam. Şimdi: bash run_5090.sh --check"
+  log "Kurulum tamam. Şimdi: bash scripts/run_5090.sh --check"
 }
 
 if [[ "$MODE" == "setup" ]]; then setup_venv; exit 0; fi
@@ -81,7 +81,7 @@ import sys
 import torch
 print("torch", torch.__version__, "cuda", torch.version.cuda)
 if not torch.cuda.is_available():
-    sys.exit("CUDA yok: torch CUDA sürümü kurulu mu? (bash run_5090.sh --setup)")
+    sys.exit("CUDA yok: torch CUDA sürümü kurulu mu? (bash scripts/run_5090.sh --setup)")
 name = torch.cuda.get_device_name(0)
 major, minor = torch.cuda.get_device_capability(0)
 free, total = torch.cuda.mem_get_info()
@@ -222,8 +222,8 @@ run_test() {
     --geometry hough=results/geometry/hough.json corrupted=results/geometry/corrupted.json \
     --out "$METRICS_ROOT/test_v3" 2>&1 | tee -a "$RUN_LOG"
   python -m src.evaluation.report_figures --tables "$METRICS_ROOT/test_v3" \
-    --out results/figures_vlm_v3 2>&1 | tee -a "$RUN_LOG"
-  log "test_v3 bitti: $METRICS_ROOT/test_v3/summary.csv, confirmatory_tests.csv; grafikler results/figures_vlm_v3"
+    --out results/figures_vlm/v3 2>&1 | tee -a "$RUN_LOG"
+  log "test_v3 bitti: $METRICS_ROOT/test_v3/summary.csv, confirmatory_tests.csv; grafikler results/figures_vlm/v3"
 }
 
 # ---------------------------------------------------------------- akış

@@ -31,7 +31,7 @@ Sıkı profil, VLM’ye verilen adayların kesinliğini ve sayım hatasını gö
 
 ```powershell
 $config = 'configs/detector_ring_pilot.yaml'
-$out = 'results/ring_pilot'
+$out = 'results/dedektor_gelistirme/ring_pilot'
 python -m experiments.hough_pilot --config $config --out "$out/hough"
 python -m src.vision.geometry_generator --config $config --hough-pilot "$out/hough" --out "$out/geometry"
 python -m experiments.vision_pilot --config $config --geometry "$out/geometry" --out "$out/inputs"

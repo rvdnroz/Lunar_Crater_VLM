@@ -17,7 +17,7 @@ Seçilen 1,5 eşiği, yanlış konum ipuçlarını azaltırken doğru adayları 
 
 ```powershell
 $config = 'configs/detector_precision_pilot.yaml'
-$out = 'results/precision_pilot'
+$out = 'results/dedektor_gelistirme/precision_pilot'
 python -m experiments.hough_pilot --config $config --out "$out/hough"
 python -m src.vision.geometry_generator --config $config --hough-pilot "$out/hough" --out "$out/geometry"
 python -m experiments.vision_pilot --config $config --geometry "$out/geometry" --out "$out/inputs"

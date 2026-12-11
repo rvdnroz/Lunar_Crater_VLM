@@ -23,7 +23,7 @@ Bu belge, **Lunar Crater VLM** projesinin Öğrenci 3 (VLM çıkarımı ve 14 de
 
 ---
 
-## 1. Hızlı Tek-Komut Çalıştırma (`colab_run.sh` — Önerilen)
+## 1. Hızlı Tek-Komut Çalıştırma (`scripts/colab_run.sh` — Önerilen)
 
 `colabx` veya yerel Colab proje klasöründeysen tüm hat tek betikle üç kademede çalışır:
 
@@ -130,7 +130,7 @@ python -m src.evaluation.report_figures \
 | Sorun | Çözüm |
 |---|---|
 | `CUDA out of memory` (OOM) | `--quantization 4bit` ve `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` kullan; hâlâ oluyorsa `configs/model.yaml` içinde `enable_cpu_offload: true` ve `max_memory_gpu_gib: 13.5` ayarla. |
-| Colab oturumu ortada koptu | Ortamı tekrar bağla, aynı `experiment_runner` veya `colab_run.sh` komutunu olduğu gibi yeniden çalıştır (`--resume` varsayılan olarak açıktır). |
+| Colab oturumu ortada koptu | Ortamı tekrar bağla, aynı `experiment_runner` veya `scripts/colab_run.sh` komutunu olduğu gibi yeniden çalıştır (`--resume` varsayılan olarak açıktır). |
 | K2 görüntüsüz hata verirse | `configs/model.yaml` içinde varsayılan olarak `k2_image_mode: "neutral_gray"` (224×224 nötr gri görüntü) ayarlıdır ve her satırda `k2_image_mode` alanı loglanır (M19/P05). |
 
 ---
@@ -145,4 +145,4 @@ Colab ortamında Claude'a doğrudan şu sırayı takip ettirebilirsin:
    - Eğer `parse_status == "ok"` ve model görüntülere göre değişen gerçek sayılar üretiyorsa doğrudan Adım 4'e geç.
 4. **Tam Pilot v3 çalıştır:** `bash colab_run.sh --pilot-only` (10 görüntü × 14 koşul = 560 soru).
 5. `results/metrics/pilot_v3/summary.csv` (özellikle `n_parse_failed`, `count_mae`, `micro_f1`) ve `--audit-only` çıktısını kullanıcıya raporla, **onay bekle**.
-6. Onay aldıktan sonra `bash colab_run.sh` ile `test_v3` (150 görüntü × 14 koşul = 8.400 soru), `--audit-only`, `results/metrics/test_v3` ve `results/figures_vlm_v3` çıktılarını tamamla.
+6. Onay aldıktan sonra `bash colab_run.sh` ile `test_v3` (150 görüntü × 14 koşul = 8.400 soru), `--audit-only`, `results/metrics/test_v3` ve `results/figures_vlm/v3` çıktılarını tamamla.

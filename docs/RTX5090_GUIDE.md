@@ -1,7 +1,7 @@
 # RTX 5090 Çalıştırma Rehberi (Öğrenci 3, VLM v3)
 
 Bu rehber v3 hattını (`llava-hf/llava-1.5-13b-hf`, 4bit NF4, `prompt_version: "v3.0"`) Colab yerine yerel bir
-RTX 5090 makinesinde çalıştırmak içindir. Tek giriş noktası `run_5090.sh`'tir. Drive, rclone ve tarayıcı gerekmez.
+RTX 5090 makinesinde çalıştırmak içindir. Tek giriş noktası `scripts/run_5090.sh`'tir. Drive, rclone ve tarayıcı gerekmez.
 Mevcut durum ve kurallar için önce `docs/DEVAM_NOTLARI.md` dosyasını oku.
 
 ## 1. Gereksinimler
@@ -21,8 +21,8 @@ Mevcut durum ve kurallar için önce `docs/DEVAM_NOTLARI.md` dosyasını oku.
 ```bash
 git clone -b AI https://github.com/rvdnroz/Lunar_Crater_VLM.git
 cd Lunar_Crater_VLM
-bash run_5090.sh --setup      # .venv + torch(cu128) + requirements + bitsandbytes
-bash run_5090.sh --check      # GPU, torch, bitsandbytes 4bit ve pytest (beklenen: tüm testler geçer, şu an 81 passed)
+bash scripts/run_5090.sh --setup      # .venv + torch(cu128) + requirements + bitsandbytes
+bash scripts/run_5090.sh --check      # GPU, torch, bitsandbytes 4bit ve pytest (beklenen: tüm testler geçer, şu an 81 passed)
 ```
 
 `--check` şunları doğrular: `configs/experiments.yaml` içinde `prompt_version: "v3.0"`, CUDA'nın görünmesi,
@@ -38,16 +38,16 @@ Giriş yapmadan indirme yavaş olabilir; istersen `huggingface-cli login`.
 Önerilen sıra (her adım ayrı onay noktasıdır):
 
 ```bash
-bash run_5090.sh --smoke-only   # 3 görüntü, B0-v3 + B2-oracle-v3 (birkaç dakika)
-bash run_5090.sh --pilot-only   # smoke + pilot_v3 (560 soru) + pilot değerlendirme
-bash run_5090.sh --test-only    # test_v3: 14 koşul x 150 görüntü x 4 soru = 8.400 soru, denetim, değerlendirme, grafikler
-bash run_5090.sh                # hepsi arka arkaya
+bash scripts/run_5090.sh --smoke-only   # 3 görüntü, B0-v3 + B2-oracle-v3 (birkaç dakika)
+bash scripts/run_5090.sh --pilot-only   # smoke + pilot_v3 (560 soru) + pilot değerlendirme
+bash scripts/run_5090.sh --test-only    # test_v3: 14 koşul x 150 görüntü x 4 soru = 8.400 soru, denetim, değerlendirme, grafikler
+bash scripts/run_5090.sh                # hepsi arka arkaya
 ```
 
 - Her adım checkpoint'lidir. Çalışma kesilirse (elektrik, terminal kapanması, Ctrl+C) **aynı komutu tekrar çalıştır**;
   runner satır satır (`fsync`) yazdığı için kaldığı sorudan devam eder.
 - Uzun koşuyu terminal kapansa da sürdürmek için: `tmux new -s vlm` içinde çalıştır veya
-  `nohup bash run_5090.sh --test-only > results/logs/5090/nohup.out 2>&1 &`.
+  `nohup bash scripts/run_5090.sh --test-only > results/logs/5090/nohup.out 2>&1 &`.
 - Çalışırken her 60 sn'de dosya başına satır sayısı ekrana yazılır (örn. `B0-v3=312 B1-oracle-v3=0 ...`);
   bir koşul 600 satıra (test) veya 40 satıra (pilot) ulaşınca biter. Elle de bakabilirsin:
   `wc -l results/predictions/test_v3/*.jsonl`.
@@ -64,7 +64,7 @@ bash run_5090.sh                # hepsi arka arkaya
 | `results/metrics/pilot_v3/summary.csv` | pilot özeti (`n_parse_failed`, `count_mae`, `micro_f1`, `hallucination_any_share`, `copy_rate_mean`) |
 | `results/predictions/test_v3/` | 14 koşul x 600 kayıt |
 | `results/metrics/test_v3/` | `summary.csv`, `confirmatory_tests.csv` (9 test, `p_holm`, `reject_h0`), `subgroups.csv`, `image_metrics.csv`, `results_table.md` |
-| `results/figures_vlm_v3/` | `fig_main_metrics.png`, `fig_confirmatory.png`, `fig_subgroups.png` |
+| `results/figures_vlm/v3/` | `fig_main_metrics.png`, `fig_confirmatory.png`, `fig_subgroups.png` |
 
 Kabul ölçütleri (`test_v3`):
 - Denetimde 14 koşulun hepsinde `present_unique == expected_unique == 600`, `missing=0`, `fail=0`.
@@ -72,13 +72,13 @@ Kabul ölçütleri (`test_v3`):
 - `configs/` ve `src/vlm/prompts.py` hiç değişmemiş olmalı (`git diff --stat` boş).
 
 Betik tahmin dosyalarını `results/predictions/` altına yazar. Bu klasör gitignore'da değildir; sonuçları paylaşmak
-istersen `git add results/predictions/test_v3 results/metrics/test_v3 results/figures_vlm_v3` ile ekleyebilirsin.
+istersen `git add results/predictions/test_v3 results/metrics/test_v3 results/figures_vlm/v3` ile ekleyebilirsin.
 
 ## 5. Sorun giderme
 
 | Belirti | Neden / çözüm |
 |---|---|
-| `CUDA yok` | CPU derlemeli torch kurulu. `bash run_5090.sh --setup` (cu128 indeksinden kurar) |
+| `CUDA yok` | CPU derlemeli torch kurulu. `bash scripts/run_5090.sh --setup` (cu128 indeksinden kurar) |
 | `torch bu GPU mimarisini (sm_120) desteklemiyor` | torch çok eski. `pip install -U torch --index-url https://download.pytorch.org/whl/cu128` |
 | bitsandbytes `CUDA Setup failed` / `no kernel image` | `pip install -U "bitsandbytes>=0.45"`; `python -m bitsandbytes` tanılama çıktısına bak |
 | `Boş VRAM 12 GiB altında` | `nvidia-smi` ile VRAM'i tutan işlemi kapat (masaüstü, başka model) |
@@ -87,7 +87,7 @@ istersen `git add results/predictions/test_v3 results/metrics/test_v3 results/fi
 | HF indirmesi kesiliyor | Aynı komutu tekrar çalıştır, indirme kaldığı yerden devam eder |
 | pytest tüm testleri geçmiyor | `SKIP_TESTS=1` ile geçme; hatayı oku. Gerçek model gerektirmeyen testlerdir |
 | Çıktı JSON'u bozuk (parse hatası) | `parse_status` sütununa ve `raw_response`'a bak; promptları DEĞİŞTİRME (protokol) |
-| `report_figures: unrecognized arguments: --metrics` | Doğru bayrak `--tables`. `run_5090.sh` düzeltilmiş halini kullanır. `colab_run.sh` ve `docs/COLAB_GUIDE.md` eski bayrağı içerir |
+| `report_figures: unrecognized arguments: --metrics` | Doğru bayrak `--tables`. `scripts/run_5090.sh` düzeltilmiş halini kullanır. `scripts/colab_run.sh` ve `docs/COLAB_GUIDE.md` eski bayrağı içerir |
 
 ## 6. Güvenlik ve bütünlük kuralları
 

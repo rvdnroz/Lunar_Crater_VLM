@@ -236,10 +236,10 @@ Manifestteki pilot PNG'leri `data/pilot/` altına yerleştirdikten ve bağımlı
 python -m src.vision.preprocessing
 ```
 
-Komut yalnızca manifestte `pilot` olarak işaretlenen görüntüleri işler. Tek görüntü için `--image-id` kullanın. Çıktılar `results/preprocessing/pilot/<image_id>/` altında ara PNG'ler ve `parameters.json` olarak saklanır. Ayarlar `configs/detector.yaml` dosyasındadır. Canny öncesi morfolojik kapanışı ayrı bir çıktı dizininde denemek için:
+Komut yalnızca manifestte `pilot` olarak işaretlenen görüntüleri işler. Tek görüntü için `--image-id` kullanın. Çıktılar `results/dedektor_gelistirme/preprocessing/pilot/<image_id>/` altında ara PNG'ler ve `parameters.json` olarak saklanır. Ayarlar `configs/detector.yaml` dosyasındadır. Canny öncesi morfolojik kapanışı ayrı bir çıktı dizininde denemek için:
 
 ```bash
-python -m src.vision.preprocessing --morphology-stage before_canny --out results/preprocessing/pilot_before_canny
+python -m src.vision.preprocessing --morphology-stage before_canny --out results/dedektor_gelistirme/preprocessing/pilot_before_canny
 ```
 
 ### Pilot Hough karşılaştırması
@@ -250,7 +250,7 @@ Manifestteki 10 pilot görüntü ve bunlarla aynı kimliği taşıyan LabelMe JS
 python -m experiments.hough_pilot
 ```
 
-Etiketlerin varsayılan konumu `data/annotations/labelme_pilot/`. Çıktılar `results/hough_pilot/` altında profil bazında geometri JSON'u, görüntü metrikleri, `comparison.csv` ve piksel koordinatlı `error_cases.csv` olarak kaydedilir. Tek görüntüde sabit profili kullanmak için `src.vision.crater_detector.detect_image(image_id, image, config_path)` çağrılır.
+Etiketlerin varsayılan konumu `data/annotations/labelme_pilot/`. Çıktılar `results/dedektor_gelistirme/hough_pilot/` altında profil bazında geometri JSON'u, görüntü metrikleri, `comparison.csv` ve piksel koordinatlı `error_cases.csv` olarak kaydedilir. Tek görüntüde sabit profili kullanmak için `src.vision.crater_detector.detect_image(image_id, image, config_path)` çağrılır.
 
 ### Pilot geometrik kanıt
 
@@ -270,7 +270,7 @@ Pilot geometrileri hazır olduğunda çalıştırın:
 python -m experiments.vision_pilot
 ```
 
-`results/vision_pilot/` altında koşul, geometri kaynağı ve görüntü kimliğine göre `image.png`, ilgili koşullarda `geometry.txt` ve B3 için `transforms.json` kaydedilir. B3 mozaiğinde solda ham görüntü, sağda yarıçapa göre en büyük üç adayın iki ölçekte işaretli kırpımları bulunur. Geometri metni tüm adayları içerir. Dönüşümler yarı açık piksel kenarı kutularını kullanır. Geometri merkezini mozaik dönüşümüne vermeden önce x ve y koordinatlarına 0,5 eklenir.
+`results/dedektor_gelistirme/vision_pilot/` altında koşul, geometri kaynağı ve görüntü kimliğine göre `image.png`, ilgili koşullarda `geometry.txt` ve B3 için `transforms.json` kaydedilir. B3 mozaiğinde solda ham görüntü, sağda yarıçapa göre en büyük üç adayın iki ölçekte işaretli kırpımları bulunur. Geometri metni tüm adayları içerir. Dönüşümler yarı açık piksel kenarı kutularını kullanır. Geometri merkezini mozaik dönüşümüne vermeden önce x ve y koordinatlarına 0,5 eklenir.
 
 `k1.json` sayım, konum ve en büyük üç adayın boyut kayıtlarını içerir. `k1_metrics.csv` ve `k1_subgroups.csv` aynı pilot referansıyla hesaplanır. Entegrasyon için `experiments.conditions.build_condition_input` ve `build_k1_outputs` kullanılabilir.
 
@@ -293,13 +293,13 @@ Pilot ayarları aynı 10 görüntüdeki 78 kesin referans kraterle geliştirildi
 
 | Deneme | Doğru / yanlış aday | Pilot mikro F1 | Bulgular ve sonraki karar |
 | --- | ---: | ---: | --- |
-| Özgün Hough `balanced` | 6 / 45 | 0,093 | 44 küçük referanstan yalnızca biri eşleşti. Algılama çözünürlüğü ve ön işleme yeniden denendi. [V2 raporu](results/pilot_v2/README.md) |
-| Hough V2, 3× algılama ve Canny öncesi kapanış | 12 / 33 | 0,195 | Tek yarıçap aralığı pilotta en iyi V2 sonucunu verdi. Kenar eşiğini gevşetmek doğru aday sayısını artırmadan sekiz yanlış aday ekledi. [V2 raporu](results/pilot_v2/README.md) |
-| Hough V3, geniş aday havuzu ve radyal Sobel filtresi | 14 / 35 | 0,220 | Daha düşük dairesellik eşiği ve radyal destek filtresi eşleşmeyi artırdı. Filtreler kapalıyken 127 adayın kapsadığı referans sayısı 16’da kaldı. Bu bulgu aday üretimini incelemeyi gerektirdi. [V3 raporu](results/pilot_v3/README.md) |
-| Hough V4, yarıçapa göre radyal destek | 15 / 21 | 0,263 | Yanlış aday sayısı düştü, sayım MAE’si V3’e göre 4,1’den 5,4’e yükseldi. Kaçırılan 63 kraterin 60’ı için ham havuzda IoU ≥ 0,5 aday bulunmadı. Üçü radyal filtrede elendi. Bu ölçüm, ek bir aday üreticisi denemeye gerekçe oluşturdu. [Aşama teşhisi](results/ring_pilot/README.md) |
-| Hough + halka taraması, sıkı | 27 / 39 | 0,375 | Özgün çözünürlükteki halka taraması V4’e göre 12 krater daha buldu. Geniş halka profili 33 doğru ve 56 yanlış aday verdi. Her iki profilde de yanlış adayları azaltmak için bir sonraki turda kontrast kontrolü denendi. [Halka taraması raporu](results/ring_pilot/README.md) |
-| İç/dış yönlü kontrast kontrolü | 26 / 8 | 0,464 | 1,5 oran eşiği 39 yanlış adayı sekize indirdi ve 27 doğru eşleşmenin 26’sını korudu. Daha sıkı 2,0 eşiği dört yanlış adayla birlikte doğru eşleşmeleri 22’ye düşürdü. Kalan 52 kaçırma nedeniyle kapsama odaklanan ek tarama denendi. [Kesinlik raporu](results/precision_pilot/README.md) |
-| Tüm yarıçap aralığında ek tarama | 36 / 27 | 0,511 | Mevcut adaylar korunarak 10 doğru eşleşme eklendi. Geniş sürüm 42 doğru ve 46 yanlış aday üretti. Seçilen dar sürüm dört büyük referansın tamamını kaçırdığı için büyük kraterlere yönelik geçiş denendi. [Duyarlılık raporu](results/recall_pilot/README.md) |
+| Özgün Hough `balanced` | 6 / 45 | 0,093 | 44 küçük referanstan yalnızca biri eşleşti. Algılama çözünürlüğü ve ön işleme yeniden denendi. [V2 raporu](results/dedektor_gelistirme/pilot_v2/README.md) |
+| Hough V2, 3× algılama ve Canny öncesi kapanış | 12 / 33 | 0,195 | Tek yarıçap aralığı pilotta en iyi V2 sonucunu verdi. Kenar eşiğini gevşetmek doğru aday sayısını artırmadan sekiz yanlış aday ekledi. [V2 raporu](results/dedektor_gelistirme/pilot_v2/README.md) |
+| Hough V3, geniş aday havuzu ve radyal Sobel filtresi | 14 / 35 | 0,220 | Daha düşük dairesellik eşiği ve radyal destek filtresi eşleşmeyi artırdı. Filtreler kapalıyken 127 adayın kapsadığı referans sayısı 16’da kaldı. Bu bulgu aday üretimini incelemeyi gerektirdi. [V3 raporu](results/dedektor_gelistirme/pilot_v3/README.md) |
+| Hough V4, yarıçapa göre radyal destek | 15 / 21 | 0,263 | Yanlış aday sayısı düştü, sayım MAE’si V3’e göre 4,1’den 5,4’e yükseldi. Kaçırılan 63 kraterin 60’ı için ham havuzda IoU ≥ 0,5 aday bulunmadı. Üçü radyal filtrede elendi. Bu ölçüm, ek bir aday üreticisi denemeye gerekçe oluşturdu. [Aşama teşhisi](results/dedektor_gelistirme/ring_pilot/README.md) |
+| Hough + halka taraması, sıkı | 27 / 39 | 0,375 | Özgün çözünürlükteki halka taraması V4’e göre 12 krater daha buldu. Geniş halka profili 33 doğru ve 56 yanlış aday verdi. Her iki profilde de yanlış adayları azaltmak için bir sonraki turda kontrast kontrolü denendi. [Halka taraması raporu](results/dedektor_gelistirme/ring_pilot/README.md) |
+| İç/dış yönlü kontrast kontrolü | 26 / 8 | 0,464 | 1,5 oran eşiği 39 yanlış adayı sekize indirdi ve 27 doğru eşleşmenin 26’sını korudu. Daha sıkı 2,0 eşiği dört yanlış adayla birlikte doğru eşleşmeleri 22’ye düşürdü. Kalan 52 kaçırma nedeniyle kapsama odaklanan ek tarama denendi. [Kesinlik raporu](results/dedektor_gelistirme/precision_pilot/README.md) |
+| Tüm yarıçap aralığında ek tarama | 36 / 27 | 0,511 | Mevcut adaylar korunarak 10 doğru eşleşme eklendi. Geniş sürüm 42 doğru ve 46 yanlış aday üretti. Seçilen dar sürüm dört büyük referansın tamamını kaçırdığı için büyük kraterlere yönelik geçiş denendi. [Duyarlılık raporu](results/dedektor_gelistirme/recall_pilot/README.md) |
 | Görünen yay taraması, `large_arc` | 39 / 31 | 0,527 | Büyük halkalarda görünen yay üzerinden puanlama, sınırda kesilen iki referans dahil dört büyük kraterin üçünü buldu. Bu profil VLM deneyine taşındı. [Görünen yay raporu](results/large_pilot/README.md) |
 | İkinci büyük aday, `final` | 40 / 32 | 0,533 | İlk büyük aday sınırda kesildiğinde, kuvvetli iç kontrastı olan ve tamamı görüntü içinde kalan ikinci bir adaya izin verildi. Pilotta dört büyük kraterin tamamı bulundu. Ayrılmış testte ek yanlış adayların sayısı ek doğru eşleşmeleri aştığı için bu sürüm VLM deneyinin ana profili olarak seçilmedi. [Son deneme raporu](results/final_detector/README.md) |
 

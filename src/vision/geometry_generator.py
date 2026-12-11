@@ -36,7 +36,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("data/metadata/dataset_manifest.csv"))
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
-    parser.add_argument("--hough-pilot", type=Path, default=Path("results/hough_pilot"))
+    parser.add_argument("--hough-pilot", type=Path, default=Path("results/dedektor_gelistirme/hough_pilot"))
     parser.add_argument("--out", type=Path, default=Path("results/geometry/pilot"))
     args = parser.parse_args()
     settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))

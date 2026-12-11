@@ -35,7 +35,7 @@ B0 ve B2 aynı ham görüntüyü kullanır. B2 ve B3, aynı kaynak için aynı g
 
 ```powershell
 $config = 'configs/detector_pilot_v2.yaml'
-$out = 'results/pilot_v2'
+$out = 'results/dedektor_gelistirme/pilot_v2'
 python -m experiments.hough_pilot --config $config --out "$out/hough"
 python -m src.vision.geometry_generator --config $config --hough-pilot "$out/hough" --out "$out/geometry"
 python -m experiments.vision_pilot --config $config --geometry "$out/geometry" --unfiltered-hough "$out/hough/unfiltered.json" --out "$out/inputs"

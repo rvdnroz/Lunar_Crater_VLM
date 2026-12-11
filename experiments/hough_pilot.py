@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument("--split", choices=("pilot", "development", "validation"), default="pilot")
     parser.add_argument("--labels", type=Path, default=Path("data/annotations/labelme_pilot"))
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
-    parser.add_argument("--out", type=Path, default=Path("results/hough_pilot"))
+    parser.add_argument("--out", type=Path, default=Path("results/dedektor_gelistirme/hough_pilot"))
     args = parser.parse_args()
     settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     preprocessing = PreprocessingConfig(**settings["preprocessing"])

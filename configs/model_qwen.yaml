@@ -1,0 +1,41 @@
+# Ek deney: Qwen3-VL-8B-Instruct, 4bit NF4. Üretim ayarları model.yaml ile aynıdır.
+
+model_id: "Qwen/Qwen3-VL-8B-Instruct"
+model_version: "qwen3-vl-8b-instruct-4bit"
+revision: null
+backend: "hf_llava" # "hf_llava" | "mock"
+
+# Cihaz ve hassasiyet:
+#   device: "auto" -> cuda > mps > cpu
+#   dtype:  "auto" -> cuda/mps için float16, cpu için float32
+device: "auto"
+dtype: "auto"
+
+# Nicemleme (yalnızca CUDA üzerinde bitsandbytes ile etkindir; macOS/MPS/CPU'da otomatik devre dışı)
+quantization:
+  mode: "4bit" # "auto" | "4bit" | "8bit" | "none"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "float16"
+  enable_cpu_offload: false
+  max_memory_gpu_gib: null
+
+# Deterministik üretim ayarları (M09)
+generation:
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 512
+  max_new_tokens_by_question:
+    count: 128
+    location: 768
+    size: 256
+    morphology: 512
+
+# Ayrıştırma başarısız olursa aynı komutla yeniden sorgulama sayısı (K5 / M12)
+retry_on_parse_failure: 1
+
+# K2 (yalnızca metin) koşulunda görüntü gerektiren VLM'ler için nötr görüntü ayarı (M19 / P05)
+k2_image_mode: "neutral_gray" # "none" | "neutral_gray"
+k2_neutral_size: [224, 224]
+k2_neutral_fill: 128

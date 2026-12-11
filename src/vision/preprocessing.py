@@ -81,7 +81,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("data/metadata/dataset_manifest.csv"))
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
-    parser.add_argument("--out", type=Path, default=Path("results/preprocessing/pilot"))
+    parser.add_argument("--out", type=Path, default=Path("results/dedektor_gelistirme/preprocessing/pilot"))
     parser.add_argument("--image-id", help="Yalnızca belirtilen pilot görüntüyü işle.")
     parser.add_argument("--morphology-stage", choices=("before_canny", "after_canny"))
     args = parser.parse_args()

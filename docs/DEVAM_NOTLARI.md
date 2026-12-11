@@ -13,7 +13,7 @@ Bu dosya, çalışmayı başka bir makinede (RTX 5090) kaldığı yerden sürdü
 | v3 smoke (T4) | 24/24 `parse ok`. `B0-v3` count her 3 görüntüde `10` çıktı. Kayıtlar `results/predictions/pilot_v3_smoke/` |
 | v3 pilot (T4, Colab) | **Koşu kayboldu** (kayıtlar runtime diskindeydi). Yalnızca ekran özeti elde (bkz. 3) |
 | v3 test (T4, Colab) | **Koşu kayboldu.** Grup A bitmişti (4 koşul x 600, `ok=600 fail=0`), ham kayıtlar yok |
-| Yapılacak | `pilot_v3` ve `test_v3`'ün **tamamı** RTX 5090'da yeniden. Tek komut: `bash run_5090.sh` |
+| Yapılacak | `pilot_v3` ve `test_v3`'ün **tamamı** RTX 5090'da yeniden. Tek komut: `bash scripts/run_5090.sh` |
 
 Neden 5090: T4'te ~8,9 sn/soru ile 8.960 soru ~21 saat sürüyor, Colab oturumu kopunca sonuçlar
 Drive'a yüklenmeden kayboldu (2026-12-09 ~23:35'te bağlantı kesildi, ~11,5 birim harcandı). 5090'da bellek bant genişliği
@@ -27,7 +27,7 @@ Drive'a yüklenmeden kayboldu (2026-12-09 ~23:35'te bağlantı kesildi, ~11,5 bi
 3. Test görüntülerine veya pilot sonuçlarına bakarak prompt/dedektör ayarı yapılmaz (K8 kapısı).
 4. `pilot_v3` ve `test_v3` aynı GPU'da (5090) ve aynı paket sürümleriyle koşulur. T4 smoke kayıtları analizde kullanılmaz.
 5. Onay akışı: pilot sonucunu kullanıcıya raporla. Kullanıcı daha önce tüm hattın durmadan çalışmasını istedi
-   (`bash run_5090.sh`); yine de `--pilot-only` ile başlayıp `parse_failure_rate` özetini görmek güvenli bir ön adımdır.
+   (`bash scripts/run_5090.sh`); yine de `--pilot-only` ile başlayıp `parse_failure_rate` özetini görmek güvenli bir ön adımdır.
 
 ## 3. T4'teki kayıp pilot koşusundan elde kalan bilgi
 
@@ -45,17 +45,17 @@ Kaynak: `results/logs/colab_t4_20261209/progress_lost_run.txt` (Colab ekran çı
 
 ## 4. Bilinen sorunlar
 
-- `colab_run.sh` ve `docs/COLAB_GUIDE.md`, son adımda `report_figures --metrics` kullanıyor; doğru bayrak `--tables`.
-  Colab hattı bu adımda düşerdi. `run_5090.sh` düzeltilmiş halini kullanır. Colab dosyalarına dokunulmadı.
-- Colab'da çıktı yalnızca `experiment_runner` çağrısı bitince basıldığı için ilerleme görünmez. `run_5090.sh` her dakika
+- `scripts/colab_run.sh` ve `docs/COLAB_GUIDE.md`, son adımda `report_figures --metrics` kullanıyor; doğru bayrak `--tables`.
+  Colab hattı bu adımda düşerdi. `scripts/run_5090.sh` düzeltilmiş halini kullanır. Colab dosyalarına dokunulmadı.
+- Colab'da çıktı yalnızca `experiment_runner` çağrısı bitince basıldığı için ilerleme görünmez. `scripts/run_5090.sh` her dakika
   dosya başına satır sayısını yazdırarak bunu giderir.
 - Colab hattında sonuçlar yalnızca koşu bitince Drive'a yüklenir; uzun oturumda runtime kaybı tüm işi götürür.
   5090 hattı sonuçları doğrudan yerel diske satır satır `fsync` ile yazar.
 
 ## 5. Sıradaki adımlar
 
-1. 5090'da `bash run_5090.sh --setup`, `--check`, `--smoke-only` (T4 smoke ile `count` değerlerini karşılaştır).
-2. `bash run_5090.sh --pilot-only`: `results/metrics/pilot_v3/summary.csv` içindeki `n_parse_failed` ve `parse_failure_rate` özetini rapora yaz.
-3. `bash run_5090.sh --test-only`: denetim tablosu (14 koşul x 600), `summary.csv`, `confirmatory_tests.csv` (p_holm, reject_h0).
-4. Sonuçları `docs/PROGRESS.md` dosyasına işle; `results/predictions/test_v3`, `results/metrics/*_v3`, `results/figures_vlm_v3` çıktılarını commit'le.
+1. 5090'da `bash scripts/run_5090.sh --setup`, `--check`, `--smoke-only` (T4 smoke ile `count` değerlerini karşılaştır).
+2. `bash scripts/run_5090.sh --pilot-only`: `results/metrics/pilot_v3/summary.csv` içindeki `n_parse_failed` ve `parse_failure_rate` özetini rapora yaz.
+3. `bash scripts/run_5090.sh --test-only`: denetim tablosu (14 koşul x 600), `summary.csv`, `confirmatory_tests.csv` (p_holm, reject_h0).
+4. Sonuçları `docs/PROGRESS.md` dosyasına işle; `results/predictions/test_v3`, `results/metrics/*_v3`, `results/figures_vlm/v3` çıktılarını commit'le.
 5. Karar bekleyen: K2 ≈ B3 bulgusunun (görüntü katkısı yok) makaledeki yorumu ve `copy_rate` (D21) kontrolü.

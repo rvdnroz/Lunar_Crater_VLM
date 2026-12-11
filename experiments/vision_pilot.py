@@ -22,7 +22,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/detector.yaml"))
     parser.add_argument("--geometry", type=Path, default=Path("results/geometry/pilot"))
     parser.add_argument("--unfiltered-hough", type=Path, help="B2 için kenar eşiği uygulanmamış Hough kayıtları.")
-    parser.add_argument("--out", type=Path, default=Path("results/vision_pilot"))
+    parser.add_argument("--out", type=Path, default=Path("results/dedektor_gelistirme/vision_pilot"))
     args = parser.parse_args()
     settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     mosaic_config = MosaicConfig(**settings["multiscale"])
