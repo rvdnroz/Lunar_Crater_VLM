@@ -33,7 +33,7 @@
 
 ### Bilinen sorunlar
 
-1. **Tekrar döngüsü.** Doğru geometri verilen LLaVA konum cevaplarının 150'de 56–63'ü yarıda kesildi. Kesilen 178 cevabın 175'inde model aynı kraterleri tekrar tekrar yazıyor (ortanca: verilen 21, farklı yazılan 10). Neden token sınırı değil, model davranışıdır. v3.1 pilotu (sınır 2048) bunu düzeltmedi.
+1. **Tekrar döngüsü.** Doğru geometri verilen LLaVA konum cevaplarının 150'de 56–63'ü yarıda kesildi. Kesilen 178 cevabın 175'inde model aynı kraterleri tekrar tekrar yazıyor (ortanca: verilen 21, farklı yazılan 10). Neden token sınırı değil, model davranışıdır. v3.1 pilotu (sınır 2048) bunu düzeltmedi. Tekrarsız duyarlılık analizi: `results/metrics/test_v3_tekrarsiz/` (B3-oracle F1 0,393 → 0,443; test kararları aynı). Qwen oracle cevaplarındaki kesilmenin nedeni ise token sınırıdır (150'de 56–60).
 2. **İlk Hough profili zayıf.** v3'te kullanılan `results/geometry/hough.json`, `balanced` profilinden üretildi (test F1 0,084).
 3. **124 basamaklı sayım.** v3 B0'da tek bir yanıt sayım ortalamasını bozuyor. Duyarlılık analizi: `results/metrics/test_v3_duyarlilik/`.
 4. **Etiket tutarlılığı %41** (hedef %80).

@@ -165,3 +165,8 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - En yoğun pilot görüntüsü (29 krater), B2-oracle: 68 öğe yazıldı, 13'ü farklı, liste kapanmadı.
 - test_v3 teşhisi: B2/B3/K2-oracle'da kesilen 178 konum cevabının 175'i tekrar döngüsü. Önceki "token sınırı" açıklaması yanlıştı.
 - Karar: asıl sonuç v3.
+
+## 2026-12-11 — Tekrarsız duyarlılık analizi
+
+- `experiments/dedup_sensitivity.py`, `results/metrics/test_v3_tekrarsiz/`. 3.750 birebir tekrar silindi.
+- B3-oracle F1 0,393 → 0,443; 9 doğrulayıcı testte karar aynı. Rapor notu: `docs/ARA_RAPOR_v3.md`.

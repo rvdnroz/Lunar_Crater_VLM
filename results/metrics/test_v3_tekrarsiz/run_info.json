@@ -1,0 +1,25 @@
+{
+  "reference": "data/annotations/annotations.json",
+  "reference_sha256": "b91204b76cb2495ed17a3ebb03a9ea66bada84b5da443f181c5ebcb9b0ec205e",
+  "records": {
+    "/tmp/tmpbkhfwzth/B0-v3.jsonl": "f76262c2cc2c0e97da87e703804797b8a3f6b825218459d745586db6cd3d44f4",
+    "/tmp/tmpbkhfwzth/B1-corrupted-v3.jsonl": "84d36d3fbe201c70bd6d8115eef575769527d6ffed00f3e6de3a8da257f3cbf7",
+    "/tmp/tmpbkhfwzth/B1-hough-v3.jsonl": "58c4cf232266e11e247ccd5d8fba88a5c64f9aeb5a31a849ea6971467cc5aaef",
+    "/tmp/tmpbkhfwzth/B1-oracle-v3.jsonl": "e988278a9614e1a565355fa11d8460da99021b56ef55d84b0d826223c2f871c6",
+    "/tmp/tmpbkhfwzth/B2-corrupted-v3.jsonl": "1b375af6ac5a21f4f1e2ee4875cd0b3343786a521e2669809bface6682d1201f",
+    "/tmp/tmpbkhfwzth/B2-hough-v3.jsonl": "6e0353c411ced42c4e0fe88a0c540dacb15327b469484be90477e31a52d0905d",
+    "/tmp/tmpbkhfwzth/B2-oracle-v3.jsonl": "dadb54f4e1c56513cd352f23536354dab2074b8a01e77321a3e2601a1ca9303a",
+    "/tmp/tmpbkhfwzth/B3-T-hough-v3.jsonl": "d06b3c28cac727447ba7232aec04712a8b76f46b21c5b7721cab11366061cf13",
+    "/tmp/tmpbkhfwzth/B3-corrupted-v3.jsonl": "da2acb9879442044ce0f7b7755ce5564b755cf3916a97a091c69f58803bc8cca",
+    "/tmp/tmpbkhfwzth/B3-hough-v3.jsonl": "59819a3e6f2840983734146b4a36a9af1948bc12993e9c9c9ca1350ce0ce66f1",
+    "/tmp/tmpbkhfwzth/B3-oracle-v3.jsonl": "49db9d9b6d7d02130da9f2d5ba753ab1787d019a2a81869037fde9d7677d58ea",
+    "/tmp/tmpbkhfwzth/K2-corrupted-v3.jsonl": "3bfe54397010d865c8882f00daf4efb1d6f133cd1d1f901cc17f7e1116e22fed",
+    "/tmp/tmpbkhfwzth/K2-hough-v3.jsonl": "81e848ea6e4fb0dd19bf102b2b4810c049f3a11cd4b9de81dd7bc26e666a9ebf",
+    "/tmp/tmpbkhfwzth/K2-oracle-v3.jsonl": "46ea3f856291a1b48c3e9152a52901f721b393816ff1452d96dbe76e13c74489"
+  },
+  "geometry": {
+    "hough": "results/geometry/hough.json",
+    "corrupted": "results/geometry/corrupted.json"
+  },
+  "skipped_tests": []
+}

@@ -56,6 +56,23 @@ Görüntü başına F1 ortalaması (makro; üstteki mikro F1'den farklıdır).
 - Bozulmuş geometri krater sayısını değiştirmiyor; H3b sayım üzerinden bozulmayı ölçemiyor.
 - Bulgular tek bir model ve tek bir prompt sürümü içindir.
 
+## Ek duyarlılık analizi: tekrar döngüsü (sonradan yapıldı)
+
+LLaVA uzun krater listelerinde aynı öğeleri tekrar yazıyor. test_v3'te B2/B3/K2-oracle'da yarıda kesilen 178 konum cevabının 175'i böyle. Birebir aynı (x, y, r) öğeleri silinince (toplam 3.750 öğe):
+
+| Koşul | Konum mikro F1 (asıl) | Tekrarsız |
+|---|---:|---:|
+| B2-oracle | 0,379 | 0,427 |
+| B3-oracle | 0,393 | 0,443 |
+| K2-oracle | 0,355 | 0,407 |
+| B3-hough | 0,067 | 0,069 |
+
+- B3-oracle'da kesinlik 0,50 → 0,72; duyarlılık değişmiyor (0,32). Konum listesinden sayım hatası artıyor (6,9 → 9,8), çünkü eksik kraterler görünür oluyor.
+- 9 doğrulayıcı testin hiçbirinde karar değişmiyor.
+- Asıl sonuç v3 tablolarıdır. Üretim: `python -m experiments.dedup_sensitivity`, çıktı `results/metrics/test_v3_tekrarsiz/`.
+
+**Qwen için not:** B2/B3/K2-oracle konum cevaplarının 150'de 56–60'ı yarıda kesildi. Burada neden tekrar değil, 768 token sınırıdır (yalnız 1 cevapta döngü). Qwen oracle skorları bu yüzden olduğundan düşük olabilir.
+
 ## Kanıt
 
 - `results/predictions/test_v3/`, `results/metrics/test_v3/`, `results/figures_vlm/v3/`
