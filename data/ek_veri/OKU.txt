@@ -1,0 +1,18 @@
+KRATER ETİKETLEME
+
+Sıra: önce parca_1 (40 görüntü). Zaman kalırsa parca_2 (40 görüntü).
+
+Araç: Roboflow, kutu (bounding box) aracı. Sınıf adı: crater
+Auto Label KULLANMAYIN.
+
+Kurallar (docs/ANNOTATION_GUIDE.md ile aynı):
+1. Kutuyu kraterin kenar sırtına oturtun. Dış gölgeyi katmayın.
+2. Çapı 8 pikselden küçük kraterleri etiketlemeyin.
+3. Kenarının en az yarısı görünmeyen krateri etiketlemeyin.
+4. Emin değilseniz etiketlemeyin.
+5. Örtüşen kraterlerin her birine ayrı kutu çizin.
+6. Krater yoksa görüntüyü "null" olarak işaretleyin.
+7. Yakınlaştırın (en az %200). Görüntüyü kırpmayın, döndürmeyin.
+
+Dışa aktarma: YOLO formatı (YOLOv8), ön işleme ve veri artırma KAPALI.
+İndirilen zip dosyasını bu klasöre koyun.

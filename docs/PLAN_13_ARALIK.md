@@ -122,4 +122,6 @@ results/
 
 İlerleme paneli: `python src/izleme/izle.py <log_dizini>`
 
-**Depoda olmayanlar:** model ağırlıkları, indirilen açık veri setleri, `logs/`, etiketleme klasörü.
+**Ek veri:** `data/ek_veri/` (dış etiketli setler ve etiketlenecek 80 görüntü; kaynaklar `docs/DIS_VERI_KAYNAKLARI.md`).
+
+**Depoda olmayanlar:** model ağırlıkları, `logs/`.

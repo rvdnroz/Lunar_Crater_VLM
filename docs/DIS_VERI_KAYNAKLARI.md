@@ -1,6 +1,14 @@
 # Dış veri kaynakları (yalnız ek deney: CNN dedektörü)
 
-Bu veriler depoda tutulmaz. Asıl deneylerde kullanılmaz.
+Kopyaları `data/ek_veri/` altındadır. Asıl deneylerde kullanılmaz.
+
+| Klasör | İçerik |
+|---|---|
+| `data/ek_veri/hazir_veri/el_etiketli/` | 767 görüntü, 12.507 kutu (elle etiketli) |
+| `data/ek_veri/hazir_veri/robbins/` | 3.000 görüntü, 121.214 kutu (katalogdan otomatik) |
+| `data/ek_veri/parca_1/`, `parca_2/` | 40 + 40 etiketsiz görüntü; kurallar `data/ek_veri/OKU.txt` |
+
+Atıf zorunludur: R. Del Prete (doi:10.5281/zenodo.10807399, CC BY 4.0); Robbins (2019), doi:10.1029/2018JE005592; görüntüler NASA/GSFC/Arizona State University. Ayrıntı her veri klasörünün `README.md` dosyasında.
 
 | Veri | Bağlantı | Lisans (kaynağın beyanı) |
 |---|---|---|

@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path.home() / "Desktop" / "krater_etiketleme"
+ROOT = Path(__file__).resolve().parents[1] / "data" / "ek_veri"
 OUT = ROOT / "onizleme"
 CELL, COLS, ROWS = 360, 5, 4
 

@@ -38,3 +38,7 @@ _yerel/
 logs/
 .qwen_deps/
 .det_deps/
+
+# ek veri: yeniden üretilebilen dosyalar
+data/ek_veri/**/*.cache
+data/ek_veri/onizleme/**/*.jpg

@@ -23,7 +23,7 @@ from torchvision.transforms.functional import to_tensor
 from src.izleme.izlem import Izlem
 from src.evaluation.matching import match_iou
 
-ROOT = Path.home() / "Desktop" / "krater_etiketleme"
+ROOT = Path(__file__).resolve().parents[1] / "data" / "ek_veri"
 SIZE, BATCH, SEED = 640, 12, 2209
 CONFS = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 

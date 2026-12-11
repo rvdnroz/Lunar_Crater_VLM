@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from src.dataset.lucid import extract_images, assign_strata
 
-OUT = Path.home() / "Desktop" / "krater_etiketleme"
+OUT = Path(__file__).resolve().parents[1] / "data" / "ek_veri"
 SEED, N_PARTS, PER_PART = 2209, 2, 40
 
 pool = pd.read_csv("data/metadata/candidate_pool.csv")

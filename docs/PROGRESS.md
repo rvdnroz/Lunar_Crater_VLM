@@ -152,3 +152,8 @@ Açık yöntem kararları (P01, P02, P06, P07'nin alt grup kısmı) `docs/EXPERI
 - 2100/2100 cevap puanlandı, hakem hatası 0, boş cevap 0. Görsel doğruluk (0–2): B0 0,99; B3-oracle 1,09; K2-oracle 1,05; B3-hough 0,15.
 - "Uydurmadan kaçınma" 1,6–2,0 aralığında sıkışık. "Kanıtla tutarlılık" oracle'da 1,8–1,95, Hough ve bozulmuşta 0,3–0,5: hakem kanıtla tutarlılığı referansa uygunlukla karıştırıyor olabilir (doğrulanmadı).
 - İnsan kalibrasyonu yapılmadan bu puanlar raporda kullanılmaz. Kanıt: `results/metrics/test_v3/morphology_summary.csv`, `results/metrics/test_v3/judge/`.
+
+## 2026-12-11 — Ek veri depoya eklendi
+
+- `data/ek_veri/`: 767 el etiketli, 3.000 Robbins görüntüsü, 80 etiketsiz görüntü. Kaynak ve lisans: `docs/DIS_VERI_KAYNAKLARI.md`.
+- Dedektör betikleri artık bu klasörü okur.
